@@ -1,5 +1,5 @@
-@font-face{font-family:Cairo;src:url(fonts/cairo-ar.woff2) format('woff2');font-weight:200 1000;font-display:swap}
-@font-face{font-family:Baloo;src:url(fonts/baloo-ar.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Cairo;src:url(fonts/23-cairo-ar.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Baloo;src:url(fonts/24-baloo-ar.woff2) format('woff2');font-weight:400 800;font-display:swap}
 
 :root{
   --cream:#fdf8ee; --card:#ffffff; --deep:#0e3a3a; --deep2:#134c4a;
