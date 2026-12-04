@@ -401,12 +401,14 @@
         if (i >= audioScenes.length) { ai = 0; aReset('خلصت القصة. 🌟'); return; }
         ai = i; var sc = audioScenes[i]; aClear(); sc.classList.add('speaking');
         try { sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
-        au.src = base + sc.getAttribute('data-audio');
+        au.src = base + sc.getAttribute('data-audio') + '?v=1'; note.textContent = 'جاري التحميل... (المشهد ' + ar(i + 1) + ')';
         var pr = au.play();
-        if (pr && pr.catch) pr.catch(function () { ai = 0; aReset('الصوت ما اشتغلش. جرّب تدوس ابدأ تاني أو افتح الصفحة من كروم أو سفاري.'); });
+        if (pr && pr.catch) pr.catch(function (e) { ai = 0; aReset('الصوت ما اشتغلش (' + (e && e.name ? e.name : 'خطأ') + '). جرّب تدوس ابدأ تاني، ولو فاتح من واتساب أو فيسبوك افتح الرابط من كروم أو سفاري، وتأكد إن الجهاز مش صامت.'); });
       };
+      au.addEventListener('playing', function () { if (aplay) note.textContent = '🔊 شغّال دلوقتي: المشهد ' + ar(ai + 1) + ' من ' + ar(audioScenes.length); });
+      au.addEventListener('waiting', function () { if (aplay && !apaused) note.textContent = 'جاري التحميل...'; });
       au.addEventListener('ended', function () { if (aplay) aGo(ai + 1); });
-      au.addEventListener('error', function () { if (aplay) { ai = 0; aReset('ملف الصوت مش بيفتح. اتأكد من النت وجرّب تاني.'); } });
+      au.addEventListener('error', function () { if (aplay) { var c = au.error ? au.error.code : 0; ai = 0; aReset('ملف الصوت مش بيفتح (كود ' + c + '). اتأكد من النت وجرّب تاني.'); } });
       bPlay.addEventListener('click', function () {
         if (!aplay) { aplay = true; apaused = false; bPlay.textContent = 'وقفة'; bStop.hidden = false; note.textContent = 'بنقرأ القصة...'; aGo(ai); }
         else if (!apaused) { apaused = true; au.pause(); bPlay.textContent = 'كمّل'; note.textContent = 'وقفنا مؤقتًا.'; }
@@ -414,7 +416,7 @@
       });
       bStop.addEventListener('click', function () { ai = 0; aReset(); });
       window.addEventListener('pagehide', function () { try { au.pause(); } catch (e) {} });
-      note.textContent = 'صوت حقيقي مسجّل للقصة، مشهد بمشهد.';
+      note.textContent = /FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat/i.test(navigator.userAgent) ? 'لو الصوت مش شغّال، افتح الرابط من كروم أو سفاري (الثلاث نقط ثم فتح في المتصفح).' : 'صوت حقيقي مسجّل للقصة، مشهد بمشهد.';
     } else if (!hasSpeech) {
       bPlay.disabled = true; bPlay.style.opacity = '.5';
       note.textContent = 'المتصفح ده مش بيدعم الاستماع. افتح الصفحة من كروم أو سفاري وهتلاقي الزرار شغال.';
