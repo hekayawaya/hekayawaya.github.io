@@ -304,4 +304,57 @@
       bar.appendChild(b);
     });
   }
+
+  /* ---------- 5) قصص ذات صلة ---------- */
+  if (isStory) {
+    var REL = [
+    ['nuh','نوح والسفينة','p'],
+    ['hud','هود وقوم عاد','p'],
+    ['salih','سيدنا صالح والناقة','p'],
+    ['ibrahim','سيدنا إبراهيم والنار','p'],
+    ['yusuf','يوسف والبئر','p'],
+    ['yusuf2','يوسف في السجن وحلم الملك','p'],
+    ['ayyub','أيوب والصبر','p'],
+    ['yunus','سيدنا يونس والحوت','p'],
+    ['musafirawn','موسى والبحر','p'],
+    ['dawudjalut','داود وجالوت','p'],
+    ['sulayman','سليمان والنملة','p'],
+    ['bilqis','بلقيس وهدهد سليمان','p'],
+    ['zakariyya','زكريا ودعاؤه الهادي','p'],
+    ['maryam','مريم والنخلة','p'],
+    ['idris','إدريس الصدّيق اللي رفعه ربنا','p'],
+    ['ilyas','إلياس وقومه وصنم بعل','p'],
+    ['alfil','أصحاب الفيل','q'],
+    ['alkahf','أصحاب الكهف','q'],
+    ['jannatain','أصحاب الجنتين','q'],
+    ['qarun','قارون والكنز','q'],
+    ['lukman','لقمان وهو بينصح ابنه','q'],
+    ['ummmusa','أم موسى والنهر','q']
+    ];
+    var idx = -1;
+    for (var i = 0; i < REL.length; i++) { if (REL[i][0] === slug) { idx = i; break; } }
+    var mainEl = document.querySelector('main');
+    if (idx >= 0 && mainEl && !document.querySelector('.related')) {
+      var cat = REL[idx][2], same = [], other = [];
+      for (var k = 1; k < REL.length; k++) {
+        var it = REL[(idx + k) % REL.length];
+        if (it[0] === slug) continue;
+        (it[2] === cat ? same : other).push(it);
+      }
+      var picks = same.slice(0, 3).concat(other.slice(0, 1));
+      var sec = el('section', 'wrap related');
+      sec.setAttribute('aria-labelledby', 'related-h');
+      sec.appendChild(el('h2', null, 'قصص ذات صلة'));
+      var ul = el('ul', 'rel-list');
+      picks.forEach(function (it) {
+        var li = el('li');
+        var a = el('a', null, it[1]);
+        a.href = it[0] + '.html';
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      mainEl.appendChild(sec);
+    }
+  }
 })();
