@@ -399,7 +399,7 @@
     var ttl = el('span', 'l-title', '🎧 اسمع القصة');
     var bPlay = el('button', 'l-play', 'ابدأ'); bPlay.type = 'button';
     var bStop = el('button', 'l-stop', 'إيقاف'); bStop.type = 'button'; bStop.hidden = true;
-    var note = el('p', 'l-note', 'الصوت بيطلع من تليفونك أو متصفحك، فبيعتمد على إن فيه صوت عربي متسطّب عندك.');
+    var note = el('p', 'l-note', 'الصوت بيطلع من تليفونك أو متصفحك، فبيعتمد على إن فيه صوت عربي مثبّت عندك.');
     lbox.appendChild(ttl); lbox.appendChild(bPlay); lbox.appendChild(bStop); lbox.appendChild(note);
     var clearHi = function () { Array.prototype.forEach.call(document.querySelectorAll('.scene.speaking'), function (x) { x.classList.remove('speaking'); }); };
     var stopAll = function () { playing = false; paused = false; synth.cancel(); clearHi(); bPlay.textContent = 'ابدأ'; bStop.hidden = true; };
