@@ -184,3 +184,8 @@ footer .nav a:hover{background:rgba(255,255,255,.1)}
   .q{padding:14px}
   .q-t{font-size:17px}
 }
+
+.cat-bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.cat-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-family:Cairo,sans-serif;font-weight:700;font-size:16px;color:var(--deep);cursor:pointer}
+.cat-btn:hover{border-color:var(--gold)}
+.cat-btn.on{background:var(--deep);color:#fff;border-color:var(--deep)}
