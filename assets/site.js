@@ -284,7 +284,7 @@
 
   /* ---------- فلتر فئات مكتبة القصص ---------- */
   var CAT = {nuh:'p',hud:'p',salih:'p',ibrahim:'p',yusuf:'p',yusuf2:'p',ayyub:'p',yunus:'p',musafirawn:'p',dawudjalut:'p',sulayman:'p',bilqis:'p',zakariyya:'p',maryam:'p',idris:'p',ilyas:'p',
-    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q'};
+    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p'};
   var bar = document.getElementById('cat-bar');
   if (bar) {
     var cards = document.querySelectorAll('#stories .card');
@@ -324,6 +324,7 @@
     ['maryam','مريم والنخلة','p'],
     ['idris','إدريس الصدّيق اللي رفعه ربنا','p'],
     ['ilyas','إلياس وقومه وصنم بعل','p'],
+    ['yahya','يحيى والحكمة من صغره','p'],
     ['alfil','أصحاب الفيل','q'],
     ['alkahf','أصحاب الكهف','q'],
     ['jannatain','أصحاب الجنتين','q'],
