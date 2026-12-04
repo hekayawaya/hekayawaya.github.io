@@ -288,6 +288,21 @@
   var bar = document.getElementById('cat-bar');
   if (bar) {
     var cards = document.querySelectorAll('#stories .card');
+    var curCat = 'all', curQ = '';
+    var norm = function (t) { return (t || '').replace(/[\u064B-\u0652\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase(); };
+    var apply = function () {
+      var q = norm(curQ.trim()), shown = 0;
+      Array.prototype.forEach.call(cards, function (card) {
+        var id = (card.getAttribute('href') || '').replace(/^stories\//, '').replace(/\.html$/, '');
+        var okCat = curCat === 'all' || CAT[id] === curCat;
+        var okQ = !q || norm(card.textContent).indexOf(q) > -1;
+        var vis = okCat && okQ;
+        card.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      });
+      var em = document.getElementById('story-empty');
+      if (em) em.style.display = shown ? 'none' : '';
+    };
     var cats = [{ k: 'all', t: 'كل القصص' }, { k: 'p', t: 'قصص الأنبياء' }, { k: 'q', t: 'قصص من القرآن' }];
     cats.forEach(function (c, ci) {
       var b = el('button', 'cat-btn' + (ci === 0 ? ' on' : '')); b.type = 'button'; b.textContent = c.t;
@@ -296,16 +311,21 @@
         var all = bar.querySelectorAll('.cat-btn');
         Array.prototype.forEach.call(all, function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
         b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
-        Array.prototype.forEach.call(cards, function (card) {
-          var id = (card.getAttribute('href') || '').replace(/^stories\//, '').replace(/\.html$/, '');
-          card.style.display = (c.k === 'all' || CAT[id] === c.k) ? '' : 'none';
-        });
+        curCat = c.k; apply();
       });
       bar.appendChild(b);
     });
+    var lab = el('label', 'story-search');
+    lab.innerHTML = '<span class="sr-only">ابحث عن قصة</span>';
+    var inp = el('input'); inp.type = 'search'; inp.placeholder = 'بتدوروا على قصة إيه؟'; inp.setAttribute('aria-label', 'ابحث عن قصة');
+    inp.addEventListener('input', function () { curQ = inp.value; apply(); });
+    lab.appendChild(inp);
+    bar.insertAdjacentElement('afterend', lab);
+    var grid = document.querySelector('#stories .grid');
+    if (grid) { var em = el('p', 'story-empty', 'ملقيناش قصة بالاسم ده. جرّبوا كلمة تانية 🌱'); em.id = 'story-empty'; em.style.display = 'none'; grid.insertAdjacentElement('afterend', em); }
   }
 
-  /* ---------- 5) قصص ذات صلة ---------- */
+/* ---------- 5) قصص ذات صلة ---------- */
   if (isStory) {
     var REL = [
     ['nuh','نوح والسفينة','p'],
