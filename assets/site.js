@@ -1,7 +1,7 @@
 /* حكاية وآية — زر التطبيق، مشاركة القصة، اختبر معلوماتك */
 (function () {
   'use strict';
-  var APP_URL = 'https://sakina-azkar.surge.sh/';
+  var APP_URL = 'https://sakina-azkar.surge.sh/Sakina.apk';
   var path = location.pathname;
   var isStory = /\/stories\/[^\/]*\.html$/.test(path);
   var slug = isStory ? path.split('/').pop().replace(/\.html$/, '') : '';
