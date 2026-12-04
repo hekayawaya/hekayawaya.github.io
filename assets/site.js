@@ -1,0 +1,284 @@
+/* حكاية وآية — زر التطبيق، مشاركة القصة، اختبر معلوماتك */
+(function () {
+  'use strict';
+  var APP_URL = 'https://sakina-azkar.surge.sh/';
+  var path = location.pathname;
+  var isStory = /\/stories\/[^\/]*\.html$/.test(path);
+  var slug = isStory ? path.split('/').pop().replace(/\.html$/, '') : '';
+  var DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  /* ---------- 1) زر تحميل التطبيق ---------- */
+  function appButton(cls) {
+    var a = el('a', cls, DL + ' <span>حمّل التطبيق</span>');
+    a.href = APP_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'حمّل تطبيق سكينة');
+    return a;
+  }
+  var nav = document.querySelector('.top .nav');
+  if (nav && !document.querySelector('.app-cta')) nav.insertAdjacentElement('afterend', appButton('btn btn-gold app-cta'));
+  var heroCta = document.querySelector('.hero-cta');
+  if (heroCta && !heroCta.querySelector('.app-cta')) heroCta.appendChild(appButton('btn btn-app app-cta'));
+  var fnav = document.querySelector('footer .nav');
+  if (fnav && !fnav.querySelector('.app-link')) {
+    var fl = el('a', 'app-link'); fl.href = APP_URL; fl.target = '_blank'; fl.rel = 'noopener'; fl.textContent = 'حمّل التطبيق';
+    fnav.appendChild(fl);
+  }
+
+  /* ---------- رابط قسم الأسئلة في القائمة ---------- */
+  var qnav = document.querySelector('.top .nav');
+  if (qnav && !qnav.querySelector('.quiz-nav')) {
+    var qa = el('a', 'quiz-nav');
+    qa.href = isStory ? '../index.html#quiz' : '#quiz';
+    qa.textContent = 'اختبر معلوماتك';
+    qnav.appendChild(qa);
+  }
+
+  /* ---------- 2) مشاركة القصة ---------- */
+  if (isStory) {
+    var art = document.querySelector('article.article');
+    if (art && !document.querySelector('.share')) {
+      var h1 = document.querySelector('h1');
+      var title = (h1 && h1.textContent ? h1.textContent : document.title).replace(/\s+/g, ' ').trim();
+      var url = location.href.split('#')[0];
+      var text = title + ' — حكاية وآية';
+      var box = el('div', 'share wrap');
+      box.appendChild(el('p', 'share-t', 'شارك القصة مع أصحابك'));
+      var row = el('div', 'share-row');
+      function sbtn(label, cls, fn) {
+        var b = el('button', 'share-btn ' + cls); b.type = 'button'; b.textContent = label;
+        b.addEventListener('click', fn); row.appendChild(b); return b;
+      }
+      if (navigator.share) {
+        sbtn('مشاركة', 'sh-native', function () {
+          navigator.share({ title: title, text: text, url: url }).catch(function () {});
+        });
+      }
+      sbtn('واتساب', 'sh-wa', function () { window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener'); });
+      sbtn('تيليجرام', 'sh-tg', function () { window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener'); });
+      sbtn('فيسبوك', 'sh-fb', function () { window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener'); });
+      var copyBtn = sbtn('انسخ الرابط', 'sh-copy', function () {
+        var done = function () { copyBtn.textContent = 'تم النسخ ✓'; setTimeout(function () { copyBtn.textContent = 'انسخ الرابط'; }, 2500); };
+        var fallback = function () {
+          var t = el('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(t);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+        else fallback();
+      });
+      box.appendChild(row);
+      art.insertAdjacentElement('afterend', box);
+    }
+  }
+
+  /* ---------- 3) اختبر معلوماتك ---------- */
+  var QUIZ = {
+    alfil: [
+      { q: 'مين اللي بعت الطيور عشان تحمي الكعبة من الجيش؟', o: ['ربنا سبحانه وتعالى', 'أبرهة', 'ملك اليمن'], a: 0 },
+      { q: 'إيه اسم الطيور اللي رمت الحجارة على الجيش؟', o: ['أبابيل', 'حمام', 'نسور'], a: 0 },
+      { q: 'الحجارة كانت من طين محروق اسمه إيه؟', o: ['سجيل', 'رمل', 'حديد'], a: 0 }
+    ],
+    alkahf: [
+      { q: 'الشباب أصحاب الكهف آمنوا بمين؟', o: ['بالله وحده', 'بالأصنام', 'بالملك'], a: 0 },
+      { q: 'الشباب اختبأوا فين؟', o: ['في الكهف', 'في الجبل', 'في البحر'], a: 0 },
+      { q: 'ربنا قال إنه زادهم إيه؟', o: ['هداية وثبّت قلوبهم', 'فلوس كتير', 'جنود'], a: 0 }
+    ],
+    ayyub: [
+      { q: 'ربنا اختبر أيوب عليه السلام بإيه؟', o: ['بمرض شديد وفقد حاجات بيحبها', 'بالسفر', 'بالحرب'], a: 0 },
+      { q: 'مين اللي فضل جنبه وخدمه بحب؟', o: ['زوجته', 'جاره', 'الملك'], a: 0 },
+      { q: 'لما ضرب الأرض برجله، إيه اللي خرج؟', o: ['نبع ماء فيه شفاء', 'كنز', 'شجرة'], a: 0 }
+    ],
+    bilqis: [
+      { q: 'مين جاب لسليمان خبر ملكة سبأ؟', o: ['الهدهد', 'النملة', 'الحمامة'], a: 0 },
+      { q: 'اسم ملكة سبأ كان إيه؟', o: ['بلقيس', 'مريم', 'آسية'], a: 0 },
+      { q: 'لما وصلها كتاب سليمان، عملت إيه؟', o: ['جمعت قومها واستشارتهم', 'رمت الكتاب', 'سابت البلد'], a: 0 }
+    ],
+    dawudjalut: [
+      { q: 'مين اللي اختاره ربنا يقود بني إسرائيل في الحرب؟', o: ['طالوت', 'جالوت', 'داود'], a: 0 },
+      { q: 'طالوت اختبر جنوده بإيه في الطريق؟', o: ['بنهر', 'بجبل', 'بباب'], a: 0 },
+      { q: 'مين الشاب الصغير اللي واجه جالوت؟', o: ['داود', 'طالوت', 'يوشع'], a: 0 }
+    ],
+    hud: [
+      { q: 'قوم عاد كانوا بيعبدوا إيه؟', o: ['أصنام', 'الشمس', 'النار'], a: 0 },
+      { q: 'مين النبي اللي بعته ربنا لهم؟', o: ['هود', 'صالح', 'نوح'], a: 0 },
+      { q: 'ربنا إداهم إيه؟', o: ['قوة في الجسم وبيوت عالية', 'سفن', 'كنوز ذهب'], a: 0 }
+    ],
+    ibrahim: [
+      { q: 'قوم إبراهيم قرروا يعملوا فيه إيه؟', o: ['يحرقوه في نار كبيرة', 'يسجنوه', 'يطردوه'], a: 0 },
+      { q: 'ربنا أمر النار تكون إيه؟', o: ['بردًا وسلامًا', 'مطر', 'رماد'], a: 0 },
+      { q: 'النار عملت فيه إيه؟', o: ['ما حرقتوش ولا آذته', 'حرقته', 'خافت منه'], a: 0 }
+    ],
+    jannatain: [
+      { q: 'جنتين الراجل كان فيهم إيه؟', o: ['عنب ونخل وزرع', 'بحر', 'جبال'], a: 0 },
+      { q: 'الراجل قال عن جنته إيه؟', o: ['إنها مش هتخلص أبدًا', 'إنها هتخلص بكرة', 'إنها مش ملكه'], a: 0 },
+      { q: 'صاحبه رد عليه إيه؟', o: ['أنا مؤمن باللي خلقك من تراب', 'أنا أغنى منك', 'مش هتكلم معاك'], a: 0 }
+    ],
+    lukman: [
+      { q: 'أول وصية لقمان قالها لابنه كانت إيه؟', o: ['ما تشركش بالله', 'ذاكر كويس', 'نام بدري'], a: 0 },
+      { q: 'لقمان قال لابنه يقيم إيه؟', o: ['الصلاة', 'المدرسة', 'السوق'], a: 0 },
+      { q: 'لقمان قال إن أقبح الأصوات هي صوت إيه؟', o: ['الحمير', 'الأسد', 'الطيور'], a: 0 }
+    ],
+    maryam: [
+      { q: 'مين كان بيرعى مريم عليها السلام في بيت العبادة؟', o: ['زكريا', 'يوسف', 'موسى'], a: 0 },
+      { q: 'لما سألها زكريا عن الأكل اللي عندها، قالت إيه؟', o: ['هو من عند ربنا', 'جيبته من السوق', 'حد جابهولي'], a: 0 },
+      { q: 'ربنا بشّر مريم بمين؟', o: ['عيسى عليه السلام', 'يحيى', 'يوسف'], a: 0 }
+    ],
+    musafirawn: [
+      { q: 'مين كان الملك الظالم في مصر؟', o: ['فرعون', 'طالوت', 'جالوت'], a: 0 },
+      { q: 'موسى قال لقومه إيه لما شافوا البحر قدامهم؟', o: ['إن معي ربي سيهديني', 'إحنا خلصنا', 'ارجعوا'], a: 0 },
+      { q: 'ربنا أمر موسى يعمل إيه بالعصا؟', o: ['يضرب البحر', 'يضرب الصخرة', 'يرفعها'], a: 0 }
+    ],
+    nuh: [
+      { q: 'نوح حمل معاه في السفينة إيه؟', o: ['من كل الحيوانات زوجين', 'حيوانات قليلة', 'مفيش حيوانات'], a: 0 },
+      { q: 'المطر كان إزاي؟', o: ['منهمر وغزير جدًا', 'خفيف', 'تلج'], a: 0 },
+      { q: 'السفينة كانت بتجري بإيه؟', o: ['بأعين الله وحفظه', 'بالريح بس', 'بالمجاذيف'], a: 0 }
+    ],
+    qarun: [
+      { q: 'ربنا أعطى قارون إيه؟', o: ['فلوس وكنوز كتير جدًا', 'سفينة', 'ملك'], a: 0 },
+      { q: 'قارون قال المال جاله إزاي؟', o: ['بعلمي وذكائي', 'من ربنا', 'من أبوه'], a: 0 },
+      { q: 'قومه نصحوه يعمل إيه بالمال؟', o: ['يدور بيه على الآخرة ويحسن للناس', 'يخبيه', 'يصرفه كله'], a: 0 }
+    ],
+    salih: [
+      { q: 'الآية اللي طلعت لقوم صالح من الصخر كانت إيه؟', o: ['ناقة عظيمة', 'جمل صغير', 'فيل'], a: 0 },
+      { q: 'صالح قالهم يعملوا إيه في الناقة؟', o: ['يسيبوها تاكل وما يمسوهاش بأذى', 'يبيعوها', 'يذبحوها'], a: 0 },
+      { q: 'قومه عملوا فيها إيه؟', o: ['عقروها', 'سابوها', 'ربوها'], a: 0 }
+    ],
+    sulayman: [
+      { q: 'النملة قالت لصحابها يدخلوا فين؟', o: ['مساكنهم', 'الشجر', 'المية'], a: 0 },
+      { q: 'سليمان عمل إيه لما سمع كلام النملة؟', o: ['تبسّم ضاحكًا', 'زعل', 'ما سمعش'], a: 0 },
+      { q: 'سليمان شكر ربنا على إيه؟', o: ['نعمته عليه وعلى والديه', 'ملكه', 'جنوده'], a: 0 }
+    ],
+    ummmusa: [
+      { q: 'ربنا أوحى لأم موسى تعمل إيه؟', o: ['ترضعه، وإذا خافت تحطه في اليم', 'تخبيه في البيت', 'تسافره'], a: 0 },
+      { q: 'الصندوق وصل فين؟', o: ['بيت فرعون', 'بيت جارها', 'جزيرة'], a: 0 },
+      { q: 'امرأة فرعون قالت عنه إيه؟', o: ['قرة عين لي ولك، لا تقتلوه', 'اقتلوه', 'ارموه في النهر'], a: 0 }
+    ],
+    yunus: [
+      { q: 'يونس لما رميوه في البحر، حصل له إيه؟', o: ['حوت كبير بلعه', 'وصل جزيرة', 'لقى سفينة تانية'], a: 0 },
+      { q: 'يونس نادى ربنا في بطن الحوت بإيه؟', o: ['لا إله إلا أنت سبحانك إني كنت من الظالمين', 'يا رب نجني', 'أستغفرك يا رب'], a: 0 },
+      { q: 'ربنا أنبت له إيه بعد ما طلع؟', o: ['شجرة يقطين تظلله', 'نخلة', 'ورد'], a: 0 }
+    ],
+    yusuf: [
+      { q: 'يوسف حكى لأبيه حلم إيه؟', o: ['أحد عشر كوكبًا والشمس والقمر ساجدين', 'بحر كبير', 'ملك بيطير'], a: 0 },
+      { q: 'إخوة يوسف عملوا فيه إيه؟', o: ['رموه في قاع بئر', 'باعوه في مصر', 'سابوه في البيت'], a: 0 },
+      { q: 'أبوه حذّره يحكي حلمه لإخواته ليه؟', o: ['عشان ممكن يعملوا له مكيدة', 'عشان ما يتكبرش', 'عشان الحلم سر'], a: 0 }
+    ],
+    yusuf2: [
+      { q: 'يوسف اتسجن ليه؟', o: ['بسبب كلام مش حقيقي وهو بريء', 'عشان سرق', 'عشان خالف القانون'], a: 0 },
+      { q: 'قبل ما يفسّر الأحلام، يوسف عرّفهم على إيه؟', o: ['ربنا وحده', 'نفسه', 'الملك'], a: 0 },
+      { q: 'الشابين اللي كانوا في السجن بيشتغلوا فين؟', o: ['قصر الملك', 'السوق', 'البحر'], a: 0 }
+    ],
+    zakariyya: [
+      { q: 'زكريا كان بيدعي ربنا يجيله إيه؟', o: ['ولد صالح يكمّل الدعوة', 'فلوس', 'صحة'], a: 0 },
+      { q: 'ربنا بشّره بولد اسمه إيه؟', o: ['يحيى', 'عيسى', 'يوسف'], a: 0 },
+      { q: 'زكريا دعا ربنا إزاي؟', o: ['بصوت هادي من غير ما حد يسمعه', 'بصوت عالي', 'وسط الناس'], a: 0 }
+    ],
+    idris: [
+      { q: 'ربنا وصف إدريس عليه السلام بإيه؟', o: ['صدّيق ونبي', 'ملك', 'تاجر'], a: 0 },
+      { q: 'ربنا قال عنه في سورة مريم إيه؟', o: ['ورفعناه مكانًا عليًّا', 'وآتيناه الملك', 'وسخرنا له الريح'], a: 0 },
+      { q: 'ربنا في سورة الأنبياء عدّه مع مين؟', o: ['الصابرين', 'الأغنياء', 'الملوك'], a: 0 }
+    ],
+    ilyas: [
+      { q: 'قوم إلياس كانوا بيعبدوا صنم اسمه إيه؟', o: ['بعل', 'هبل', 'اللات'], a: 0 },
+      { q: 'إلياس قالهم: أتدعوا بعل وتسيبوا إيه؟', o: ['أحسن الخالقين', 'الصلاة', 'الأهل'], a: 0 },
+      { q: 'ربنا قال عنه في سورة الصافات إيه؟', o: ['سلام على إل ياسين', 'إنا أعطيناك الكوثر', 'وإنه كان صدّيقًا'], a: 0 }
+    ]
+  };
+
+  if (isStory && QUIZ[slug] && !document.getElementById('quiz')) {
+    var qs = QUIZ[slug];
+    var sec = el('section', 'quiz-sec');
+    sec.id = 'quiz';
+    var wrap = el('div', 'wrap');
+    wrap.appendChild(el('h2', null, 'اختبر معلوماتك'));
+    wrap.appendChild(el('p', 'quiz-sub', 'جاوب على الأسئلة دي بعد ما تقرأ القصة. كل سؤال ليه إجابة واحدة صح.'));
+    var score = 0, answered = 0;
+    var scoreEl = el('p', 'quiz-score', '');
+    var foot = el('div', 'quiz-foot');
+    var qEls = [];
+    function refresh() {
+      scoreEl.textContent = 'نتيجتك: ' + ar(score) + ' من ' + ar(qs.length);
+      if (answered === qs.length) {
+        scoreEl.textContent += score === qs.length ? ' — برافو! كله صح 🎉' : ' — جرّب تاني، هتقدر!';
+      }
+    }
+    refresh();
+    qs.forEach(function (item, qi) {
+      var q = el('div', 'q');
+      var qt = el('p', 'q-t');
+      qt.appendChild(el('span', 'q-n', ar(qi + 1)));
+      qt.appendChild(el('span', null, item.q));
+      q.appendChild(qt);
+      var opts = el('div', 'q-opts');
+      var fb = el('p', 'q-fb', '');
+      fb.setAttribute('aria-live', 'polite');
+      var btns = [];
+      var mixed = item.o.map(function (t, i) { return { t: t, ok: i === item.a }; });
+      for (var mi = mixed.length - 1; mi > 0; mi--) {
+        var mj = Math.floor(Math.random() * (mi + 1));
+        var tmp = mixed[mi]; mixed[mi] = mixed[mj]; mixed[mj] = tmp;
+      }
+      mixed.forEach(function (opt) {
+        var b = el('button', 'opt'); b.type = 'button'; b.textContent = opt.t;
+        b.addEventListener('click', function () {
+          if (q.dataset.done) return;
+          q.dataset.done = '1'; answered++;
+          btns.forEach(function (x) { x.disabled = true; });
+          if (opt.ok) {
+            b.classList.add('ok');
+            fb.textContent = 'صح! إجابة صحيحة 👏';
+            score++;
+          } else {
+            b.classList.add('no');
+            var right = mixed.filter(function (x) { return x.ok; })[0];
+            btns.forEach(function (x, xi) { if (mixed[xi].ok) x.classList.add('ok'); });
+            fb.textContent = 'الإجابة الصح: ' + (right ? right.t : '');
+          }
+          refresh();
+        });
+        btns.push(b); opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      wrap.appendChild(q);
+      qEls.push(q);
+    });
+    var again = el('button', 'quiz-again'); again.type = 'button'; again.textContent = 'جرّب تاني';
+    again.addEventListener('click', function () {
+      score = 0; answered = 0;
+      qEls.forEach(function (q) {
+        delete q.dataset.done;
+        q.querySelectorAll('.opt').forEach(function (b) { b.disabled = false; b.classList.remove('ok', 'no'); });
+        var f = q.querySelector('.q-fb'); if (f) f.textContent = '';
+      });
+      refresh();
+    });
+    foot.appendChild(scoreEl); foot.appendChild(again);
+    wrap.appendChild(foot);
+    sec.appendChild(wrap);
+    var art2 = document.querySelector('article.article');
+    var anchor = document.querySelector('.share') || art2;
+    if (anchor) anchor.insertAdjacentElement('afterend', sec);
+    else document.body.appendChild(sec);
+  }
+
+  /* ---------- قسم الأسئلة في الصفحة الرئيسية ---------- */
+  var list = document.getElementById('quiz-list');
+  if (list) {
+    var cards = document.querySelectorAll('#stories .card');
+    if (cards.length) {
+      list.innerHTML = '';
+      Array.prototype.forEach.call(cards, function (c) {
+        var h = c.querySelector('h3');
+        var href = c.getAttribute('href') || '';
+        if (!h || !href) return;
+        var a = el('a', null, h.textContent);
+        a.href = href.replace(/^stories\//, 'stories/') + '#quiz';
+        list.appendChild(a);
+      });
+    }
+  }
+})();
