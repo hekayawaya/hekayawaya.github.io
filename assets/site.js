@@ -388,7 +388,8 @@
     var note = el('p', 'l-note', '');
     var bPlay = el('button', 'l-play', 'ابدأ'); bPlay.type = 'button';
     var bStop = el('button', 'l-stop', 'إيقاف'); bStop.type = 'button'; bStop.hidden = true;
-    lbox.appendChild(ttl); lbox.appendChild(bPlay); lbox.appendChild(bStop); lbox.appendChild(note);
+    var bRestart = el('button', 'l-restart', '↺ إعادة من البداية'); bRestart.type = 'button';
+    lbox.appendChild(ttl); lbox.appendChild(bPlay); lbox.appendChild(bStop); lbox.appendChild(bRestart); lbox.appendChild(note);
     var audioScenes = Array.prototype.slice.call(document.querySelectorAll('.scene[data-audio]'));
     var hasSpeech = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
     if (audioScenes.length) {
@@ -416,10 +417,12 @@
         else { apaused = false; var q = au.play(); if (q && q.catch) q.catch(function () {}); bPlay.textContent = 'وقفة'; note.textContent = 'بنقرأ القصة...'; }
       });
       bStop.addEventListener('click', function () { ai = 0; aReset(); });
+      bRestart.addEventListener('click', function () { ai = 0; aplay = true; apaused = false; bPlay.textContent = 'وقفة'; bStop.hidden = false; note.textContent = 'بنعيد القصة من الأول...'; aGo(0); });
       window.addEventListener('pagehide', function () { try { au.pause(); } catch (e) {} });
       note.textContent = /FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat/i.test(navigator.userAgent) ? 'لو الصوت مش شغّال، افتح الرابط من كروم أو سفاري (الثلاث نقط ثم فتح في المتصفح).' : 'صوت حقيقي مسجّل للقصة، مشهد بمشهد.';
     } else if (!hasSpeech) {
       bPlay.disabled = true; bPlay.style.opacity = '.5';
+      bRestart.disabled = true; bRestart.style.opacity = '.5';
       note.textContent = 'المتصفح ده مش بيدعم الاستماع. افتح الصفحة من كروم أو سفاري وهتلاقي الزرار شغال.';
     } else {
       var synth = window.speechSynthesis, playing = false, idx = 0, parts = [], keep = [], tok = 0, voiceMsg = '';
@@ -471,6 +474,7 @@
         else { tok++; playing = false; try { synth.cancel(); } catch (e) {} bPlay.textContent = 'كمّل'; note.textContent = 'وقفنا مؤقتًا، دوس كمّل.'; }
       });
       bStop.addEventListener('click', function () { idx = 0; stopAll(); });
+      bRestart.addEventListener('click', function () { tok++; playing = false; try { synth.cancel(); } catch (e) {} idx = 0; playing = true; bPlay.textContent = 'وقفة'; bStop.hidden = false; note.textContent = 'بنعيد القصة من الأول...'; speak(); });
       window.addEventListener('pagehide', function () { try { synth.cancel(); } catch (e) {} });
     }
   }
