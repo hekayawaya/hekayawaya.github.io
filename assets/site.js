@@ -378,4 +378,49 @@
       mainEl.appendChild(sec);
     }
   }
+
+  /* ---------- 6) استمع للقصة (صوت المتصفح، مجاني) ---------- */
+  var lbox = document.getElementById('listen');
+  if (isStory && lbox && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+    var synth = window.speechSynthesis, playing = false, paused = false, idx = 0, parts = [];
+    var hookEl = document.querySelector('.hook-intro');
+    if (hookEl) parts.push({ t: hookEl.textContent, el: null });
+    Array.prototype.forEach.call(document.querySelectorAll('.scene'), function (sc) {
+      var h = sc.querySelector('h2'), p = sc.querySelector('p');
+      parts.push({ t: (h ? h.textContent + '. ' : '') + (p ? p.textContent : ''), el: sc });
+    });
+    var pickVoice = function () {
+      var vs = synth.getVoices() || [], v = null, i;
+      for (i = 0; i < vs.length; i++) if (/^ar-EG/i.test(vs[i].lang)) { v = vs[i]; break; }
+      if (!v) for (i = 0; i < vs.length; i++) if (/^ar/i.test(vs[i].lang)) { v = vs[i]; break; }
+      return v;
+    };
+    lbox.hidden = false;
+    var ttl = el('span', 'l-title', '🎧 اسمع القصة');
+    var bPlay = el('button', 'l-play', 'ابدأ'); bPlay.type = 'button';
+    var bStop = el('button', 'l-stop', 'إيقاف'); bStop.type = 'button'; bStop.hidden = true;
+    var note = el('p', 'l-note', 'الصوت بيطلع من تليفونك أو متصفحك، فبيعتمد على إن فيه صوت عربي متسطّب عندك.');
+    lbox.appendChild(ttl); lbox.appendChild(bPlay); lbox.appendChild(bStop); lbox.appendChild(note);
+    var clearHi = function () { Array.prototype.forEach.call(document.querySelectorAll('.scene.speaking'), function (x) { x.classList.remove('speaking'); }); };
+    var stopAll = function () { playing = false; paused = false; synth.cancel(); clearHi(); bPlay.textContent = 'ابدأ'; bStop.hidden = true; };
+    var speak = function () {
+      if (!playing || idx >= parts.length) { stopAll(); return; }
+      var pt = parts[idx]; clearHi();
+      if (pt.el) { pt.el.classList.add('speaking'); try { pt.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
+      var u = new SpeechSynthesisUtterance(pt.t);
+      var v = pickVoice(); u.lang = v ? v.lang : 'ar-EG'; if (v) u.voice = v; u.rate = 0.85; u.pitch = 1.05;
+      u.onend = function () { idx++; speak(); };
+      u.onerror = function () { stopAll(); note.textContent = 'مقدرناش نشغّل الصوت على الجهاز ده. جرّب متصفح تاني أو فعّل صوت عربي من إعدادات التليفون.'; };
+      synth.speak(u);
+    };
+    bPlay.addEventListener('click', function () {
+      if (!playing) { playing = true; idx = 0; bPlay.textContent = 'وقفة'; bStop.hidden = false; speak(); }
+      else if (!paused) { paused = true; synth.pause(); bPlay.textContent = 'كمّل'; }
+      else { paused = false; synth.resume(); bPlay.textContent = 'وقفة'; }
+    });
+    bStop.addEventListener('click', stopAll);
+    window.addEventListener('pagehide', function () { synth.cancel(); });
+    if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () { if (pickVoice()) note.textContent = 'الصوت العربي شغّال من جهازك. السرعة هادية عشان الأطفال.'; };
+    if (pickVoice()) note.textContent = 'الصوت العربي شغّال من جهازك. السرعة هادية عشان الأطفال.';
+  }
 })();
