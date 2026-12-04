@@ -225,6 +225,8 @@ footer .nav a:hover{background:rgba(255,255,255,.1)}
 .listen .l-title{font-weight:800;margin-inline-end:auto}
 .listen button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:9px 18px;background:var(--gold);color:#3a2a05;cursor:pointer}
 .listen button.l-stop{background:#fff;color:var(--deep)}
+.listen button.l-restart{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);padding:7px 16px}
+.listen button.l-restart:hover{background:rgba(255,255,255,.12)}
 .listen .l-note{flex-basis:100%;font-size:14px;opacity:.85;margin:0}
 .verse-num p{counter-increment:v;position:relative;padding-inline-start:46px}
 .verse-num p::before{content:counter(v,arabic-indic);position:absolute;inset-inline-start:0;top:.55em;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#3a2a05;font:800 15px/34px Cairo,sans-serif;text-align:center}
