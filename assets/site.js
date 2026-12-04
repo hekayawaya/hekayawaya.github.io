@@ -281,4 +281,27 @@
       });
     }
   }
+
+  /* ---------- فلتر فئات مكتبة القصص ---------- */
+  var CAT = {nuh:'p',hud:'p',salih:'p',ibrahim:'p',yusuf:'p',yusuf2:'p',ayyub:'p',yunus:'p',musafirawn:'p',dawudjalut:'p',sulayman:'p',bilqis:'p',zakariyya:'p',maryam:'p',idris:'p',ilyas:'p',
+    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q'};
+  var bar = document.getElementById('cat-bar');
+  if (bar) {
+    var cards = document.querySelectorAll('#stories .card');
+    var cats = [{ k: 'all', t: 'كل القصص' }, { k: 'p', t: 'قصص الأنبياء' }, { k: 'q', t: 'قصص من القرآن' }];
+    cats.forEach(function (c, ci) {
+      var b = el('button', 'cat-btn' + (ci === 0 ? ' on' : '')); b.type = 'button'; b.textContent = c.t;
+      b.setAttribute('aria-pressed', ci === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        var all = bar.querySelectorAll('.cat-btn');
+        Array.prototype.forEach.call(all, function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+        Array.prototype.forEach.call(cards, function (card) {
+          var id = (card.getAttribute('href') || '').replace(/^stories\//, '').replace(/\.html$/, '');
+          card.style.display = (c.k === 'all' || CAT[id] === c.k) ? '' : 'none';
+        });
+      });
+      bar.appendChild(b);
+    });
+  }
 })();
