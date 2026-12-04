@@ -396,21 +396,21 @@
       /* تسجيل صوتي حقيقي: مشهد بمشهد */
       var base = (isStory ? '../' : '') + 'assets/audio/';
       var au = new Audio(); au.preload = 'auto';
-      var ai = 0, aplay = false, apaused = false;
+      var ai = 0, aplay = false, apaused = false, atok = 0;
       var aClear = function () { Array.prototype.forEach.call(document.querySelectorAll('.scene.speaking'), function (x) { x.classList.remove('speaking'); }); };
       var aReset = function (msg) { aplay = false; apaused = false; try { au.pause(); } catch (e) {} aClear(); bPlay.textContent = 'ابدأ'; bStop.hidden = true; note.textContent = msg || 'صوت حقيقي مسجّل للقصة، مشهد بمشهد.'; };
       var aGo = function (i) {
         if (i >= audioScenes.length) { ai = 0; aReset('خلصت القصة. 🌟'); return; }
-        ai = i; var sc = audioScenes[i]; aClear(); sc.classList.add('speaking');
+        ai = i; var my = ++atok; var sc = audioScenes[i]; aClear(); sc.classList.add('speaking');
         try { sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
         au.src = base + sc.getAttribute('data-audio') + '?v=1'; note.textContent = 'جاري التحميل... (المشهد ' + ar(i + 1) + ')';
         var pr = au.play();
-        if (pr && pr.catch) pr.catch(function (e) { ai = 0; aReset('الصوت ما اشتغلش (' + (e && e.name ? e.name : 'خطأ') + '). جرّب تدوس ابدأ تاني، ولو فاتح من واتساب أو فيسبوك افتح الرابط من كروم أو سفاري، وتأكد إن الجهاز مش صامت.'); });
+        if (pr && pr.catch) pr.catch(function (e) { if (my !== atok) return; if (e && e.name === 'AbortError') return; ai = 0; aReset('الصوت ما اشتغلش (' + (e && e.name ? e.name : 'خطأ') + '). جرّب تدوس ابدأ تاني، ولو فاتح من واتساب أو فيسبوك افتح الرابط من كروم أو سفاري، وتأكد إن الجهاز مش صامت.'); });
       };
       au.addEventListener('playing', function () { if (aplay) note.textContent = '🔊 شغّال دلوقتي: المشهد ' + ar(ai + 1) + ' من ' + ar(audioScenes.length); });
       au.addEventListener('waiting', function () { if (aplay && !apaused) note.textContent = 'جاري التحميل...'; });
       au.addEventListener('ended', function () { if (aplay) aGo(ai + 1); });
-      au.addEventListener('error', function () { if (aplay) { var c = au.error ? au.error.code : 0; ai = 0; aReset('ملف الصوت مش بيفتح (كود ' + c + '). اتأكد من النت وجرّب تاني.'); } });
+      au.addEventListener('error', function () { if (aplay) { var c = au.error ? au.error.code : 0; if (c === 1) return; ai = 0; aReset('ملف الصوت مش بيفتح (كود ' + c + '). اتأكد من النت وجرّب تاني.'); } });
       bPlay.addEventListener('click', function () {
         if (!aplay) { aplay = true; apaused = false; bPlay.textContent = 'وقفة'; bStop.hidden = false; note.textContent = 'بنقرأ القصة...'; aGo(ai); }
         else if (!apaused) { apaused = true; au.pause(); bPlay.textContent = 'كمّل'; note.textContent = 'وقفنا مؤقتًا.'; }
