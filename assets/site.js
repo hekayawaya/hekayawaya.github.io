@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var APP_URL = 'https://sakina-azkar.surge.sh/Sakina.apk';
+  var SHOW_APP = false; /* الزرار موقوف مؤقتًا. اقلبه لـ true لو احتجنا نرجّعه */
   var path = location.pathname;
   var isStory = /\/stories\/[^\/]*\.html$/.test(path);
   var slug = isStory ? path.split('/').pop().replace(/\.html$/, '') : '';
@@ -17,11 +18,11 @@
     a.setAttribute('aria-label', 'حمّل تطبيق سكينة');
     return a;
   }
-  var nav = document.querySelector('.top .nav');
+  var nav = SHOW_APP ? document.querySelector('.top .nav') : null;
   if (nav && !document.querySelector('.app-cta')) nav.insertAdjacentElement('afterend', appButton('btn btn-gold app-cta'));
-  var heroCta = document.querySelector('.hero-cta');
+  var heroCta = SHOW_APP ? document.querySelector('.hero-cta') : null;
   if (heroCta && !heroCta.querySelector('.app-cta')) heroCta.appendChild(appButton('btn btn-app app-cta'));
-  var fnav = document.querySelector('footer .nav');
+  var fnav = SHOW_APP ? document.querySelector('footer .nav') : null;
   if (fnav && !fnav.querySelector('.app-link')) {
     var fl = el('a', 'app-link'); fl.href = APP_URL; fl.target = '_blank'; fl.rel = 'noopener'; fl.textContent = 'حمّل التطبيق';
     fnav.appendChild(fl);
