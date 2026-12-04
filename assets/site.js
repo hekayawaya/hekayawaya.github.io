@@ -388,8 +388,34 @@
     var bPlay = el('button', 'l-play', 'ابدأ'); bPlay.type = 'button';
     var bStop = el('button', 'l-stop', 'إيقاف'); bStop.type = 'button'; bStop.hidden = true;
     lbox.appendChild(ttl); lbox.appendChild(bPlay); lbox.appendChild(bStop); lbox.appendChild(note);
+    var audioScenes = Array.prototype.slice.call(document.querySelectorAll('.scene[data-audio]'));
     var hasSpeech = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
-    if (!hasSpeech) {
+    if (audioScenes.length) {
+      /* تسجيل صوتي حقيقي: مشهد بمشهد */
+      var base = (isStory ? '../' : '') + 'assets/audio/';
+      var au = new Audio(); au.preload = 'auto';
+      var ai = 0, aplay = false, apaused = false;
+      var aClear = function () { Array.prototype.forEach.call(document.querySelectorAll('.scene.speaking'), function (x) { x.classList.remove('speaking'); }); };
+      var aReset = function (msg) { aplay = false; apaused = false; try { au.pause(); } catch (e) {} aClear(); bPlay.textContent = 'ابدأ'; bStop.hidden = true; note.textContent = msg || 'صوت حقيقي مسجّل للقصة، مشهد بمشهد.'; };
+      var aGo = function (i) {
+        if (i >= audioScenes.length) { ai = 0; aReset('خلصت القصة. 🌟'); return; }
+        ai = i; var sc = audioScenes[i]; aClear(); sc.classList.add('speaking');
+        try { sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+        au.src = base + sc.getAttribute('data-audio');
+        var pr = au.play();
+        if (pr && pr.catch) pr.catch(function () { ai = 0; aReset('الصوت ما اشتغلش. جرّب تدوس ابدأ تاني أو افتح الصفحة من كروم أو سفاري.'); });
+      };
+      au.addEventListener('ended', function () { if (aplay) aGo(ai + 1); });
+      au.addEventListener('error', function () { if (aplay) { ai = 0; aReset('ملف الصوت مش بيفتح. اتأكد من النت وجرّب تاني.'); } });
+      bPlay.addEventListener('click', function () {
+        if (!aplay) { aplay = true; apaused = false; bPlay.textContent = 'وقفة'; bStop.hidden = false; note.textContent = 'بنقرأ القصة...'; aGo(ai); }
+        else if (!apaused) { apaused = true; au.pause(); bPlay.textContent = 'كمّل'; note.textContent = 'وقفنا مؤقتًا.'; }
+        else { apaused = false; var q = au.play(); if (q && q.catch) q.catch(function () {}); bPlay.textContent = 'وقفة'; note.textContent = 'بنقرأ القصة...'; }
+      });
+      bStop.addEventListener('click', function () { ai = 0; aReset(); });
+      window.addEventListener('pagehide', function () { try { au.pause(); } catch (e) {} });
+      note.textContent = 'صوت حقيقي مسجّل للقصة، مشهد بمشهد.';
+    } else if (!hasSpeech) {
       bPlay.disabled = true; bPlay.style.opacity = '.5';
       note.textContent = 'المتصفح ده مش بيدعم الاستماع. افتح الصفحة من كروم أو سفاري وهتلاقي الزرار شغال.';
     } else {
