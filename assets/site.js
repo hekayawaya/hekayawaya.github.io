@@ -383,7 +383,7 @@
 
   /* ---------- 6) استمع للقصة (صوت المتصفح، مجاني) ---------- */
   var lbox = document.getElementById('listen');
-  if (isStory && lbox) {
+  if (isStory && lbox && document.querySelector('.scene[data-audio]')) {
     lbox.hidden = false;
     var ttl = el('span', 'l-title', '🎧 اسمع القصة');
     var note = el('p', 'l-note', '');
