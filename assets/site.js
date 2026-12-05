@@ -285,7 +285,7 @@
 
   /* ---------- فلتر فئات مكتبة القصص ---------- */
   var CAT = {nuh:'p',hud:'p',salih:'p',ibrahim:'p',yusuf:'p',yusuf2:'p',ayyub:'p',yunus:'p',musafirawn:'p',dawudjalut:'p',sulayman:'p',bilqis:'p',zakariyya:'p',maryam:'p',idris:'p',ilyas:'p',
-    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p'};
+    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p',dhulqarnayn:'q'};
   var bar = document.getElementById('cat-bar');
   if (bar) {
     var cards = document.querySelectorAll('#stories .card');
@@ -351,7 +351,8 @@
     ['jannatain','أصحاب الجنتين','q'],
     ['qarun','قارون والكنز','q'],
     ['lukman','لقمان وهو بينصح ابنه','q'],
-    ['ummmusa','أم موسى والنهر','q']
+    ['ummmusa','أم موسى والنهر','q'],
+    ['dhulqarnayn','ذو القرنين والسدّ','q']
     ];
     var idx = -1;
     for (var i = 0; i < REL.length; i++) { if (REL[i][0] === slug) { idx = i; break; } }
