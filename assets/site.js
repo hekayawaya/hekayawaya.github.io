@@ -600,10 +600,21 @@
       var qn = hnav.querySelector('.quiz-nav');
       if (qn) hnav.insertBefore(ma, qn); else hnav.appendChild(ma);
     }
+    var achHref = isStory ? '../achievements.html' : 'achievements.html';
+    if (hnav && !hnav.querySelector('.ach-nav')) {
+      var aa = el('a', 'ach-nav'); aa.href = achHref; aa.textContent = 'إنجازاتي';
+      var mn0 = hnav.querySelector('.map-nav');
+      if (mn0 && mn0.nextSibling) hnav.insertBefore(aa, mn0.nextSibling); else hnav.appendChild(aa);
+    }
     var fnav2 = document.querySelector('footer .nav');
     if (fnav2 && !fnav2.querySelector('.map-link')) {
       var ml = el('a', 'map-link'); ml.href = mapHref; ml.textContent = 'خريطة القصص';
       fnav2.insertBefore(ml, fnav2.firstChild);
+    }
+    if (fnav2 && !fnav2.querySelector('.ach-link')) {
+      var al = el('a', 'ach-link'); al.href = achHref; al.textContent = 'إنجازاتي';
+      var ml0 = fnav2.querySelector('.map-link');
+      if (ml0 && ml0.nextSibling) fnav2.insertBefore(al, ml0.nextSibling); else fnav2.insertBefore(al, fnav2.firstChild);
     }
     function stripEl() {
       var s2 = el('div', 'reward-strip');
@@ -637,6 +648,34 @@
       var hb = el('div', 'rewards-top');
       hb.appendChild(stripEl());
       homeHead.parentNode.insertBefore(hb, homeHead);
+    }
+    var achList = document.getElementById('ach-list');
+    if (achList) {
+      var ast = PROG.stats();
+      var apct = Math.round(ast.stars / ast.total * 100);
+      var setTxt = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
+      setTxt('ach-done', ar(ast.stars));
+      setTxt('ach-stars', ar(ast.stars));
+      setTxt('ach-quiz', ar(ast.quizStars));
+      setTxt('ach-pct', ar(apct) + '٪');
+      var aring = document.getElementById('ach-ring');
+      if (aring) { var AC = 2 * Math.PI * 50; aring.style.strokeDasharray = AC; aring.style.strokeDashoffset = AC * (1 - ast.stars / ast.total); }
+      var anext = null;
+      for (var ai = 0; ai < ORDER.length; ai++) { var arr = PROG.data[ORDER[ai]]; if (!(arr && arr.star)) { anext = ORDER[ai]; break; } }
+      var anx = document.getElementById('ach-next');
+      if (anx) {
+        if (anext) { anx.innerHTML = 'كمّل من هنا: <a href="stories/' + anext + '.html">' + (TITLES[anext] || '') + '</a>'; }
+        else { anx.textContent = 'مبروك! خلصت كل القصص 🎉'; }
+      }
+      var ahtml = '';
+      for (var li = 0; li < ORDER.length; li++) {
+        var asl = ORDER[li], ar2 = PROG.data[asl] || {};
+        var asc = ar2.quiz || 0;
+        var amark = ar2.star ? '⭐' : '☆';
+        var ascore = asc > 0 ? (ar(asc) + ' من ٣') : 'لسه ما جربتش';
+        ahtml += '<li class="ach-row' + (ar2.star ? ' done' : '') + '"><span class="ach-name">' + amark + ' <a href="stories/' + asl + '.html">' + (TITLES[asl] || asl) + '</a></span><span class="ach-score">' + ascore + '</span></li>';
+      }
+      achList.innerHTML = ahtml;
     }
     var rj = document.getElementById('restart-journey');
     if (rj) rj.addEventListener('click', function () {
