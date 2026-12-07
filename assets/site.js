@@ -13,11 +13,15 @@
 
   /* ---------- تقدّم الطفل والمكافآت (محفوظ على الجهاز) ---------- */
   var PKEY = 'hekaya_progress_v1';
+  var SKEY = 'hekaya_start_v1';
   var ORDER = ['nuh','hud','salih','ibrahim','yusuf','yusuf2','ayyub','yunus','musafirawn','dawudjalut','sulayman','bilqis','zakariyya','maryam','idris','ilyas','yahya','alfil','alkahf','jannatain','qarun','lukman','ummmusa','dhulqarnayn','adam','shuayb'];
   var TITLES = {nuh:'نوح والسفينة',hud:'هود وقوم عاد',salih:'صالح والناقة',ibrahim:'إبراهيم والنار',yusuf:'يوسف والبئر',yusuf2:'يوسف في السجن',ayyub:'أيوب والصبر',yunus:'يونس والحوت',musafirawn:'موسى والبحر',dawudjalut:'داود وجالوت',sulayman:'سليمان والنملة',bilqis:'بلقيس والهدهد',zakariyya:'زكريا ودعاؤه',maryam:'مريم والنخلة',idris:'إدريس الصدّيق',ilyas:'إلياس وصنم بعل',yahya:'يحيى والحكمة',alfil:'أصحاب الفيل',alkahf:'أصحاب الكهف',jannatain:'أصحاب الجنتين',qarun:'قارون والكنز',lukman:'لقمان وابنه',ummmusa:'أم موسى والنهر',dhulqarnayn:'ذو القرنين والسدّ',adam:'آدم وأول بداية',shuayb:'شعيب والميزان'};
   var PROG = (function () {
     var data = {};
     try { data = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { data = {}; }
+    var start = '';
+    try { start = localStorage.getItem(SKEY) || ''; } catch (e) { start = ''; }
+    function saveStart() { try { if (start) localStorage.setItem(SKEY, start); else localStorage.removeItem(SKEY); } catch (e) {} }
     function save() { try { localStorage.setItem(PKEY, JSON.stringify(data)); } catch (e) {} }
     function rec(sl) { if (!data[sl] || typeof data[sl] !== 'object') data[sl] = { read: false, listened: false, quiz: 0, star: false }; return data[sl]; }
     function stats() {
@@ -45,6 +49,7 @@
         if (done) lastDone = stations[i]; else if (!nextSt) nextSt = stations[i];
       }
       var target = nextSt || lastDone;
+      if (start) { for (var si = 0; si < stations.length; si++) { if (stations[si].getAttribute('data-slug') === start) { target = stations[si]; break; } } }
       var marker = svg.querySelector('.map-marker');
       if (target && marker) {
         marker.setAttribute('transform', 'translate(' + target.getAttribute('data-x') + ',' + target.getAttribute('data-y') + ')');
@@ -76,14 +81,14 @@
     function award(sl) {
       var r = rec(sl);
       if (r.star || !(r.read && r.listened)) return;
-      r.star = true; save(); paint();
+      r.star = true; save(); start = ''; saveStart(); paint();
       toast('⭐ نجمة جديدة! خلصت «' + (TITLES[sl] || 'القصة') + '»');
     }
     function readDone(sl) { var r = rec(sl); if (!r.read) { r.read = true; save(); award(sl); paint(); } }
     function listenDone(sl) { var r = rec(sl); if (!r.listened) { r.listened = true; save(); award(sl); paint(); } }
     function quizDone(sl, score) { var r = rec(sl); if (score > (r.quiz || 0)) { r.quiz = score; save(); } paint(); }
-    function resetAll() { data = {}; save(); paint(); }
-    return { stats: stats, read: readDone, listened: listenDone, quiz: quizDone, paint: paint, toast: toast, data: data, reset: resetAll };
+    function resetAll() { data = {}; save(); start = ''; saveStart(); paint(); }
+    return { stats: stats, read: readDone, listened: listenDone, quiz: quizDone, paint: paint, toast: toast, data: data, reset: resetAll, setStart: function (sl) { start = sl || ''; saveStart(); paint(); } };
   })();
 
   /* ---------- 1) زر تحميل التطبيق ---------- */
@@ -633,14 +638,23 @@
       hb.appendChild(stripEl());
       homeHead.parentNode.insertBefore(hb, homeHead);
     }
+    var rj = document.getElementById('restart-journey');
+    if (rj) rj.addEventListener('click', function () {
+      var first = document.querySelector('#story-map .station');
+      if (!first) return;
+      PROG.setStart(first.getAttribute('data-slug'));
+      PROG.toast('يلا نبدأ الرحلة من أول محطة! النجوم محفوظة ⭐');
+      var card = document.querySelector('.map-card');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     var rb = document.getElementById('reset-progress');
     var rc = document.getElementById('reset-confirm');
     if (rb && rc) {
       var ry = document.getElementById('reset-yes');
       var rn = document.getElementById('reset-no');
-      rb.addEventListener('click', function () { rc.hidden = false; rb.hidden = true; if (rn) rn.focus(); });
-      if (rn) rn.addEventListener('click', function () { rc.hidden = true; rb.hidden = false; if (rb) rb.focus(); });
-      if (ry) ry.addEventListener('click', function () { PROG.reset(); rc.hidden = true; rb.hidden = false; PROG.toast('يلا نبدأ مغامرة جديدة! ✨'); });
+      rb.addEventListener('click', function () { rc.hidden = false; rb.hidden = true; if (rj) rj.hidden = true; if (rn) rn.focus(); });
+      if (rn) rn.addEventListener('click', function () { rc.hidden = true; rb.hidden = false; if (rj) rj.hidden = false; if (rb) rb.focus(); });
+      if (ry) ry.addEventListener('click', function () { PROG.reset(); rc.hidden = true; rb.hidden = false; if (rj) rj.hidden = false; PROG.toast('مسحنا كل حاجة، يلا نبدأ من جديد ✨'); });
     }
     PROG.paint();
   })();
