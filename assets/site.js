@@ -657,6 +657,7 @@
       setTxt('ach-done', ar(ast.stars));
       setTxt('ach-stars', ar(ast.stars));
       setTxt('ach-quiz', ar(ast.quizStars));
+      setTxt('ach-total', ar(ast.stars + ast.quizStars));
       setTxt('ach-pct', ar(apct) + '٪');
       var aring = document.getElementById('ach-ring');
       if (aring) { var AC = 2 * Math.PI * 50; aring.style.strokeDasharray = AC; aring.style.strokeDashoffset = AC * (1 - ast.stars / ast.total); }
