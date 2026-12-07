@@ -11,6 +11,80 @@
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
+  /* ---------- تقدّم الطفل والمكافآت (محفوظ على الجهاز) ---------- */
+  var PKEY = 'hekaya_progress_v1';
+  var ORDER = ['nuh','hud','salih','ibrahim','yusuf','yusuf2','ayyub','yunus','musafirawn','dawudjalut','sulayman','bilqis','zakariyya','maryam','idris','ilyas','yahya','alfil','alkahf','jannatain','qarun','lukman','ummmusa','dhulqarnayn','adam','shuayb'];
+  var TITLES = {nuh:'نوح والسفينة',hud:'هود وقوم عاد',salih:'صالح والناقة',ibrahim:'إبراهيم والنار',yusuf:'يوسف والبئر',yusuf2:'يوسف في السجن',ayyub:'أيوب والصبر',yunus:'يونس والحوت',musafirawn:'موسى والبحر',dawudjalut:'داود وجالوت',sulayman:'سليمان والنملة',bilqis:'بلقيس والهدهد',zakariyya:'زكريا ودعاؤه',maryam:'مريم والنخلة',idris:'إدريس الصدّيق',ilyas:'إلياس وصنم بعل',yahya:'يحيى والحكمة',alfil:'أصحاب الفيل',alkahf:'أصحاب الكهف',jannatain:'أصحاب الجنتين',qarun:'قارون والكنز',lukman:'لقمان وابنه',ummmusa:'أم موسى والنهر',dhulqarnayn:'ذو القرنين والسدّ',adam:'آدم وأول بداية',shuayb:'شعيب والميزان'};
+  var PROG = (function () {
+    var data = {};
+    try { data = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { data = {}; }
+    function save() { try { localStorage.setItem(PKEY, JSON.stringify(data)); } catch (e) {} }
+    function rec(sl) { if (!data[sl] || typeof data[sl] !== 'object') data[sl] = { read: false, listened: false, quiz: 0, star: false }; return data[sl]; }
+    function stats() {
+      var stars = 0, quizStars = 0, read = 0;
+      for (var i = 0; i < ORDER.length; i++) { var r = data[ORDER[i]]; if (!r) continue; if (r.star) stars++; if (r.read) read++; quizStars += (r.quiz || 0); }
+      return { stars: stars, quizStars: quizStars, read: read, total: ORDER.length };
+    }
+    function toast(msg) {
+      var t = document.getElementById('hwa-toast');
+      if (!t) { t = el('div', 'toast'); t.id = 'hwa-toast'; document.body.appendChild(t); }
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 4000);
+    }
+    function paintMap() {
+      var svg = document.getElementById('story-map');
+      if (!svg) return;
+      var stations = svg.querySelectorAll('.station');
+      var st = stats(), nextSt = null, lastDone = null;
+      for (var i = 0; i < stations.length; i++) {
+        var sl = stations[i].getAttribute('data-slug');
+        var r = data[sl];
+        var done = !!(r && r.star);
+        stations[i].classList.toggle('done', done);
+        stations[i].classList.remove('current');
+        if (done) lastDone = stations[i]; else if (!nextSt) nextSt = stations[i];
+      }
+      var target = nextSt || lastDone;
+      var marker = svg.querySelector('.map-marker');
+      if (target && marker) {
+        marker.setAttribute('transform', 'translate(' + target.getAttribute('data-x') + ',' + target.getAttribute('data-y') + ')');
+        target.classList.add('current');
+        var hint = document.getElementById('map-hint');
+        if (hint) hint.textContent = nextSt ? ('كمّل من هنا: ' + (TITLES[nextSt.getAttribute('data-slug')] || '')) : 'مبروك! خلصت كل القصص 🎉';
+      }
+      var p = document.getElementById('map-count');
+      if (p) p.textContent = 'خلصت ' + ar(st.stars) + ' من ' + ar(st.total) + ' قصة';
+    }
+    function paint() {
+      var st = stats();
+      var strips = document.querySelectorAll('.reward-strip');
+      for (var i = 0; i < strips.length; i++) {
+        var a = strips[i].querySelector('[data-rs="stories"]');
+        if (a) a.textContent = '⭐ قصص خلصتها: ' + ar(st.stars) + ' من ' + ar(st.total);
+        var b = strips[i].querySelector('[data-rs="quiz"]');
+        if (b) b.textContent = '🎯 نجوم الاختبار: ' + ar(st.quizStars);
+        var bar = strips[i].querySelector('.rs-bar i');
+        if (bar) bar.style.width = Math.round(st.stars / st.total * 100) + '%';
+      }
+      var one = document.querySelector('[data-story-star]');
+      if (one && isStory) {
+        var r = data[slug];
+        one.textContent = (r && r.star) ? '⭐ خدت نجمة القصة دي' : ((r && r.read) ? '📖 قريتها — اسمع التسجيل وخد النجمة' : '📖 اقرا القصة واسمعها وخد نجمة');
+      }
+      paintMap();
+    }
+    function award(sl) {
+      var r = rec(sl);
+      if (r.star || !(r.read && r.listened)) return;
+      r.star = true; save(); paint();
+      toast('⭐ نجمة جديدة! خلصت «' + (TITLES[sl] || 'القصة') + '»');
+    }
+    function readDone(sl) { var r = rec(sl); if (!r.read) { r.read = true; save(); award(sl); paint(); } }
+    function listenDone(sl) { var r = rec(sl); if (!r.listened) { r.listened = true; save(); award(sl); paint(); } }
+    function quizDone(sl, score) { var r = rec(sl); if (score > (r.quiz || 0)) { r.quiz = score; save(); } paint(); }
+    return { stats: stats, read: readDone, listened: listenDone, quiz: quizDone, paint: paint, toast: toast, data: data };
+  })();
+
   /* ---------- 1) زر تحميل التطبيق ---------- */
   function appButton(cls) {
     var a = el('a', cls, DL + ' <span>حمّل التطبيق</span>');
@@ -187,6 +261,26 @@
       { q: 'قوم إلياس كانوا بيعبدوا صنم اسمه إيه؟', o: ['بعل', 'هبل', 'اللات'], a: 0 },
       { q: 'إلياس قالهم: أتدعوا بعل وتسيبوا إيه؟', o: ['أحسن الخالقين', 'الصلاة', 'الأهل'], a: 0 },
       { q: 'ربنا قال عنه في سورة الصافات إيه؟', o: ['سلام على إل ياسين', 'إنا أعطيناك الكوثر', 'وإنه كان صدّيقًا'], a: 0 }
+    ],
+    yahya: [
+      { q: 'ربنا نادى يحيى وقال له: خُد الكتاب بـ…', o: ['قوة', 'صوت عالي', 'هدوء'], a: 0 },
+      { q: 'ربنا إدّى يحيى إيه وهو لسه صغير؟', o: ['الحكم', 'الملك', 'الفلوس'], a: 0 },
+      { q: 'يحيى كان بار بأبوه وأمه ورحيم بالناس. صح؟', o: ['أيوه، ربنا وصفه كده', 'لأ، كان عصبي', 'لأ، كان بيخاف'], a: 0 }
+    ],
+    dhulqarnayn: [
+      { q: 'ذو القرنين كان ملك إيه؟', o: ['عادل مكّنه ربنا في الأرض', 'ظالم', 'تاجر'], a: 0 },
+      { q: 'لما وصل بين الجبلين، الناس طلبوا منه إيه؟', o: ['سدّ يوقف يأجوج ومأجوج', 'قصر كبير', 'سفينة'], a: 0 },
+      { q: 'السدّ اتبنى من إيه؟', o: ['حديد ونحاس', 'خشب وطين', 'حجر بس'], a: 0 }
+    ],
+    adam: [
+      { q: 'ربنا خلق آدم من إيه؟', o: ['طين', 'نار', 'ضوء'], a: 0 },
+      { q: 'مين اللي رفض يسجد لآدم؟', o: ['إبليس', 'الملائكة', 'آدم نفسه'], a: 0 },
+      { q: 'آدم قال إيه بعد الغلط؟', o: ['ربنا ظلمنا أنفسنا', 'أنا ماليش ذنب', 'هو اللي غلط'], a: 0 }
+    ],
+    shuayb: [
+      { q: 'سيدنا شعيب اتبعت لأهل مين؟', o: ['مَديَن', 'مصر', 'بابل'], a: 0 },
+      { q: 'قوم شعيب كانوا بيعملوا إيه غلط في البيع؟', o: ['ينقصوا المكيال والميزان', 'يبيعوا بلاش', 'يقفلوا السوق'], a: 0 },
+      { q: 'شعيب قال لهم: أوفوا المكيال والميزان بـ…', o: ['القسط (العدل)', 'السرعة', 'الزيادة'], a: 0 }
     ]
   };
 
@@ -239,6 +333,7 @@
             btns.forEach(function (x, xi) { if (mixed[xi].ok) x.classList.add('ok'); });
             fb.textContent = 'الإجابة الصح: ' + (right ? right.t : '');
           }
+          if (answered === qs.length) { PROG.quiz(slug, score); }
           refresh();
         });
         btns.push(b); opts.appendChild(b);
@@ -403,7 +498,7 @@
       var aClear = function () { Array.prototype.forEach.call(document.querySelectorAll('.scene.speaking'), function (x) { x.classList.remove('speaking'); }); };
       var aReset = function (msg) { aplay = false; apaused = false; try { au.pause(); } catch (e) {} aClear(); bPlay.textContent = 'ابدأ'; bStop.hidden = true; note.textContent = msg || 'صوت حقيقي مسجّل للقصة، مشهد بمشهد.'; };
       var aGo = function (i) {
-        if (i >= audioScenes.length) { ai = 0; aReset('خلصت القصة. 🌟'); return; }
+        if (i >= audioScenes.length) { ai = 0; PROG.listened(slug); aReset('خلصت القصة. 🌟'); return; }
         ai = i; var my = ++atok; var sc = audioScenes[i]; aClear(); sc.classList.add('speaking');
         try { sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
         au.src = base + sc.getAttribute('data-audio') + '?v=1'; note.textContent = 'جاري التحميل... (المشهد ' + ar(i + 1) + ')';
@@ -451,7 +546,7 @@
       var stopAll = function (msg) { tok++; playing = false; try { synth.cancel(); } catch (e) {} clearHi(); keep = []; bPlay.textContent = idx > 0 && idx < parts.length ? 'كمّل' : 'ابدأ'; bStop.hidden = true; note.textContent = msg || voiceMsg; };
       var speak = function () {
         if (!playing) return;
-        if (idx >= parts.length) { idx = 0; stopAll('خلصت القصة. 🌟'); return; }
+        if (idx >= parts.length) { idx = 0; PROG.listened(slug); stopAll('خلصت القصة. 🌟'); return; }
         var pt = parts[idx], my = tok; clearHi();
         if (pt.el) { pt.el.classList.add('speaking'); try { pt.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
         var u = new SpeechSynthesisUtterance(pt.t);
@@ -481,4 +576,54 @@
       window.addEventListener('pagehide', function () { try { synth.cancel(); } catch (e) {} });
     }
   }
+
+  /* ---------- روابط الخريطة، شريط المكافآت، ومتابعة القراءة ---------- */
+  (function () {
+    var mapHref = isStory ? '../map.html' : 'map.html';
+    var hnav = document.querySelector('.top .nav');
+    if (hnav && !hnav.querySelector('.map-nav')) {
+      var ma = el('a', 'map-nav'); ma.href = mapHref; ma.textContent = 'خريطة القصص';
+      var qn = hnav.querySelector('.quiz-nav');
+      if (qn) hnav.insertBefore(ma, qn); else hnav.appendChild(ma);
+    }
+    var fnav2 = document.querySelector('footer .nav');
+    if (fnav2 && !fnav2.querySelector('.map-link')) {
+      var ml = el('a', 'map-link'); ml.href = mapHref; ml.textContent = 'خريطة القصص';
+      fnav2.insertBefore(ml, fnav2.firstChild);
+    }
+    function stripEl() {
+      var s2 = el('div', 'reward-strip');
+      s2.innerHTML = '<span class="rs-item" data-rs="stories"></span><span class="rs-bar"><i></i></span><span class="rs-item" data-rs="quiz"></span><a class="rs-link" href="' + mapHref + '">الخريطة</a>';
+      return s2;
+    }
+    if (isStory && !document.querySelector('.rewards-top')) {
+      var art = document.querySelector('article.article');
+      if (art) {
+        var box = el('div', 'wrap rewards-top');
+        box.appendChild(stripEl());
+        art.parentNode.insertBefore(box, art);
+        var listen = document.getElementById('listen');
+        if (listen && listen.parentNode) {
+          var starbox = el('div', 'story-star');
+          var sp = el('span'); sp.setAttribute('data-story-star', '');
+          starbox.appendChild(sp);
+          listen.parentNode.insertBefore(starbox, listen.nextSibling);
+        }
+      }
+      var endEl = document.querySelector('.moral') || document.querySelector('.verse');
+      if (endEl && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (ents) {
+          for (var i = 0; i < ents.length; i++) { if (ents[i].isIntersecting) { PROG.read(slug); io.disconnect(); } }
+        }, { threshold: 0.6 });
+        io.observe(endEl);
+      }
+    }
+    var homeHead = document.querySelector('#stories .sec-head');
+    if (homeHead && !document.querySelector('.rewards-top')) {
+      var hb = el('div', 'rewards-top');
+      hb.appendChild(stripEl());
+      homeHead.parentNode.insertBefore(hb, homeHead);
+    }
+    PROG.paint();
+  })();
 })();
