@@ -305,3 +305,14 @@ footer .nav a:hover{background:rgba(255,255,255,.1)}
 .ach-name a{color:inherit;text-decoration:none}
 .ach-score{font-weight:800;color:#8a6a20;white-space:nowrap;font-size:12.5px}
 .ach-row.done .ach-score{color:#134c4a}
+@media (max-width:480px){
+  .top{position:static}
+  .top .wrap{padding-top:7px;padding-bottom:7px}
+  .top .nav{gap:9px;font-size:12.5px;justify-content:center}
+  .brand{font-size:17px}
+  .rewards-top{position:static;margin:4px 0 0}
+  .reward-strip{flex-wrap:nowrap;gap:7px;padding:7px 10px;font-size:11px;border-radius:12px}
+  .reward-strip .rs-item{font-size:11px;gap:3px}
+  .reward-strip .rs-bar{display:none}
+  .reward-strip .rs-link{font-size:11px}
+}
