@@ -611,6 +611,13 @@
       var ml = el('a', 'map-link'); ml.href = mapHref; ml.textContent = 'خريطة القصص';
       fnav2.insertBefore(ml, fnav2.firstChild);
     }
+    if (fnav2 && !fnav2.querySelector('.hub-p-link')) {
+      var hp = el('a', 'hub-p-link'); hp.href = isStory ? '../prophets.html' : 'prophets.html'; hp.textContent = 'قصص الأنبياء';
+      var hq = el('a', 'hub-q-link'); hq.href = isStory ? '../quran-stories.html' : 'quran-stories.html'; hq.textContent = 'قصص من القرآن';
+      var an1 = fnav2.querySelector('.ach-link');
+      if (an1 && an1.nextSibling) { fnav2.insertBefore(hp, an1.nextSibling); fnav2.insertBefore(hq, hp.nextSibling); }
+      else { fnav2.insertBefore(hq, fnav2.firstChild); fnav2.insertBefore(hp, fnav2.firstChild); }
+    }
     if (fnav2 && !fnav2.querySelector('.ach-link')) {
       var al = el('a', 'ach-link'); al.href = achHref; al.textContent = 'إنجازاتي';
       var ml0 = fnav2.querySelector('.map-link');
