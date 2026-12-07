@@ -82,7 +82,8 @@
     function readDone(sl) { var r = rec(sl); if (!r.read) { r.read = true; save(); award(sl); paint(); } }
     function listenDone(sl) { var r = rec(sl); if (!r.listened) { r.listened = true; save(); award(sl); paint(); } }
     function quizDone(sl, score) { var r = rec(sl); if (score > (r.quiz || 0)) { r.quiz = score; save(); } paint(); }
-    return { stats: stats, read: readDone, listened: listenDone, quiz: quizDone, paint: paint, toast: toast, data: data };
+    function resetAll() { data = {}; save(); paint(); }
+    return { stats: stats, read: readDone, listened: listenDone, quiz: quizDone, paint: paint, toast: toast, data: data, reset: resetAll };
   })();
 
   /* ---------- 1) زر تحميل التطبيق ---------- */
@@ -291,6 +292,11 @@
     var wrap = el('div', 'wrap');
     wrap.appendChild(el('h2', null, 'اختبر معلوماتك'));
     wrap.appendChild(el('p', 'quiz-sub', 'جاوب على الأسئلة دي بعد ما تقرأ القصة. كل سؤال ليه إجابة واحدة صح.'));
+    var bestScore = (PROG.data[slug] && PROG.data[slug].quiz) || 0;
+    var bestEl = el('p', 'quiz-best', '');
+    if (bestScore > 0) { bestEl.textContent = 'أعلى نتيجة ليك في القصة دي: ' + ar(bestScore) + ' من ' + ar(qs.length) + ' ⭐'; }
+    bestEl.hidden = !(bestScore > 0);
+    wrap.appendChild(bestEl);
     var score = 0, answered = 0;
     var scoreEl = el('p', 'quiz-score', '');
     var foot = el('div', 'quiz-foot');
@@ -333,7 +339,10 @@
             btns.forEach(function (x, xi) { if (mixed[xi].ok) x.classList.add('ok'); });
             fb.textContent = 'الإجابة الصح: ' + (right ? right.t : '');
           }
-          if (answered === qs.length) { PROG.quiz(slug, score); }
+          if (answered === qs.length) {
+            PROG.quiz(slug, score);
+            if (score > bestScore) { bestScore = score; bestEl.textContent = 'أعلى نتيجة ليك في القصة دي: ' + ar(score) + ' من ' + ar(qs.length) + ' ⭐'; bestEl.hidden = false; }
+          }
           refresh();
         });
         btns.push(b); opts.appendChild(b);
@@ -623,6 +632,15 @@
       var hb = el('div', 'rewards-top');
       hb.appendChild(stripEl());
       homeHead.parentNode.insertBefore(hb, homeHead);
+    }
+    var rb = document.getElementById('reset-progress');
+    var rc = document.getElementById('reset-confirm');
+    if (rb && rc) {
+      var ry = document.getElementById('reset-yes');
+      var rn = document.getElementById('reset-no');
+      rb.addEventListener('click', function () { rc.hidden = false; rb.hidden = true; if (rn) rn.focus(); });
+      if (rn) rn.addEventListener('click', function () { rc.hidden = true; rb.hidden = false; if (rb) rb.focus(); });
+      if (ry) ry.addEventListener('click', function () { PROG.reset(); rc.hidden = true; rb.hidden = false; PROG.toast('يلا نبدأ مغامرة جديدة! ✨'); });
     }
     PROG.paint();
   })();
