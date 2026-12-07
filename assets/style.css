@@ -307,12 +307,15 @@ footer .nav a:hover{background:rgba(255,255,255,.1)}
 .ach-row.done .ach-score{color:#134c4a}
 @media (max-width:480px){
   .top{position:static}
-  .top .wrap{padding-top:7px;padding-bottom:7px}
-  .top .nav{gap:9px;font-size:12.5px;justify-content:center}
-  .brand{font-size:17px}
+  .top .wrap{flex-wrap:nowrap;align-items:center;gap:10px;padding:6px 12px}
+  .top .nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:11px;font-size:12.5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .top .nav::-webkit-scrollbar{display:none}
+  .top .nav a{white-space:nowrap}
+  .brand{font-size:16px;flex:0 0 auto}
   .rewards-top{position:static;margin:4px 0 0}
-  .reward-strip{flex-wrap:nowrap;gap:7px;padding:7px 10px;font-size:11px;border-radius:12px}
-  .reward-strip .rs-item{font-size:11px;gap:3px}
+  .reward-strip{flex-wrap:nowrap;gap:5px;padding:6px 9px;font-size:10px;border-radius:12px}
+  .reward-strip .rs-item{font-size:10px;gap:2px}
   .reward-strip .rs-bar{display:none}
-  .reward-strip .rs-link{font-size:11px}
+  .reward-strip .rs-link{font-size:10px}
+}
 }
