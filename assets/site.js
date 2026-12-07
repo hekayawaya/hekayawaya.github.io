@@ -285,7 +285,7 @@
 
   /* ---------- فلتر فئات مكتبة القصص ---------- */
   var CAT = {nuh:'p',hud:'p',salih:'p',ibrahim:'p',yusuf:'p',yusuf2:'p',ayyub:'p',yunus:'p',musafirawn:'p',dawudjalut:'p',sulayman:'p',bilqis:'p',zakariyya:'p',maryam:'p',idris:'p',ilyas:'p',
-    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p',dhulqarnayn:'q',adam:'p'};
+    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p',dhulqarnayn:'q',adam:'p',shuayb:'p'};
   var bar = document.getElementById('cat-bar');
   if (bar) {
     var cards = document.querySelectorAll('#stories .card');
@@ -353,7 +353,8 @@
     ['lukman','لقمان وهو بينصح ابنه','q'],
     ['ummmusa','أم موسى والنهر','q'],
     ['dhulqarnayn','ذو القرنين والسدّ','q'],
-    ['adam','سيدنا آدم وأول بداية','p']
+    ['adam','سيدنا آدم وأول بداية','p'],
+    ['shuayb','سيدنا شعيب والميزان','p']
     ];
     var idx = -1;
     for (var i = 0; i < REL.length; i++) { if (REL[i][0] === slug) { idx = i; break; } }
