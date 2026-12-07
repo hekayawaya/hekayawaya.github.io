@@ -265,3 +265,12 @@ footer .nav a:hover{background:rgba(255,255,255,.1)}
   .reward-strip{border-radius:18px;padding:10px 12px;font-size:13px}
   .map-card{border-radius:18px}
 }
+.map-reset{margin:22px auto 10px;text-align:center;max-width:520px}
+.reset-btn{background:none;border:1.5px solid #cfd9d4;color:#6b7d78;border-radius:999px;padding:9px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.reset-btn:hover{border-color:#a9b8b2;color:#42574f}
+.reset-confirm{background:#fdf8ee;border:1.5px solid #e6dcc4;border-radius:18px;padding:14px 16px;margin-top:10px}
+.reset-confirm p{margin:0 0 10px;font-size:14px;font-weight:700;color:#5b4a22}
+.reset-confirm .rs-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.reset-yes{background:#c0492f;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.reset-no{background:#134c4a;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.quiz-best{margin:0 0 10px;font-size:14px;font-weight:800;color:#6b4b06}
