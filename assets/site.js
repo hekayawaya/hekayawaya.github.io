@@ -14,8 +14,8 @@
   /* ---------- تقدّم الطفل والمكافآت (محفوظ على الجهاز) ---------- */
   var PKEY = 'hekaya_progress_v1';
   var SKEY = 'hekaya_start_v1';
-  var ORDER = ['nuh','hud','salih','ibrahim','yusuf','yusuf2','ayyub','yunus','musafirawn','dawudjalut','sulayman','bilqis','zakariyya','maryam','idris','ilyas','yahya','alfil','alkahf','jannatain','qarun','lukman','ummmusa','dhulqarnayn','adam','shuayb'];
-  var TITLES = {nuh:'نوح والسفينة',hud:'هود وقوم عاد',salih:'صالح والناقة',ibrahim:'إبراهيم والنار',yusuf:'يوسف والبئر',yusuf2:'يوسف في السجن',ayyub:'أيوب والصبر',yunus:'يونس والحوت',musafirawn:'موسى والبحر',dawudjalut:'داود وجالوت',sulayman:'سليمان والنملة',bilqis:'بلقيس والهدهد',zakariyya:'زكريا ودعاؤه',maryam:'مريم والنخلة',idris:'إدريس الصدّيق',ilyas:'إلياس وصنم بعل',yahya:'يحيى والحكمة',alfil:'أصحاب الفيل',alkahf:'أصحاب الكهف',jannatain:'أصحاب الجنتين',qarun:'قارون والكنز',lukman:'لقمان وابنه',ummmusa:'أم موسى والنهر',dhulqarnayn:'ذو القرنين والسدّ',adam:'آدم وأول بداية',shuayb:'شعيب والميزان'};
+  var ORDER = ['nuh','hud','salih','ibrahim','yusuf','yusuf2','ayyub','yunus','musafirawn','dawudjalut','sulayman','bilqis','zakariyya','maryam','idris','ilyas','yahya','alfil','alkahf','jannatain','qarun','lukman','ummmusa','dhulqarnayn','adam','shuayb','ismail'];
+  var TITLES = {nuh:'نوح والسفينة',hud:'هود وقوم عاد',salih:'صالح والناقة',ibrahim:'إبراهيم والنار',yusuf:'يوسف والبئر',yusuf2:'يوسف في السجن',ayyub:'أيوب والصبر',yunus:'يونس والحوت',musafirawn:'موسى والبحر',dawudjalut:'داود وجالوت',sulayman:'سليمان والنملة',bilqis:'بلقيس والهدهد',zakariyya:'زكريا ودعاؤه',maryam:'مريم والنخلة',idris:'إدريس الصدّيق',ilyas:'إلياس وصنم بعل',yahya:'يحيى والحكمة',alfil:'أصحاب الفيل',alkahf:'أصحاب الكهف',jannatain:'أصحاب الجنتين',qarun:'قارون والكنز',lukman:'لقمان وابنه',ummmusa:'أم موسى والنهر',dhulqarnayn:'ذو القرنين والسدّ',adam:'آدم وأول بداية',shuayb:'شعيب والميزان',ismail:'إسماعيل والكبش'};
   var PROG = (function () {
     var data = {};
     try { data = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { data = {}; }
@@ -287,6 +287,11 @@
       { q: 'سيدنا شعيب اتبعت لأهل مين؟', o: ['مَديَن', 'مصر', 'بابل'], a: 0 },
       { q: 'قوم شعيب كانوا بيعملوا إيه غلط في البيع؟', o: ['ينقصوا المكيال والميزان', 'يبيعوا بلاش', 'يقفلوا السوق'], a: 0 },
       { q: 'شعيب قال لهم: أوفوا المكيال والميزان بـ…', o: ['القسط (العدل)', 'السرعة', 'الزيادة'], a: 0 }
+    ],
+    ismail: [
+      { q: 'سيدنا إبراهيم دعا ربنا وقال إيه؟', o: ['رب هب لي من الصالحين', 'رب ارزقني مال كتير', 'رب اجعلني ملك'], a: 0 },
+      { q: 'الابن رد على أبوه في الحلم بإيه؟', o: ['افعل ما تؤمر', 'لا، مش هعمل كده', 'خلينا نستنى شوية'], a: 0 },
+      { q: 'ربنا فدى سيدنا إسماعيل بإيه؟', o: ['بذبح عظيم (كبش)', 'بمال كتير', 'بسفينة كبيرة'], a: 0 }
     ]
   };
 
@@ -394,7 +399,7 @@
 
   /* ---------- فلتر فئات مكتبة القصص ---------- */
   var CAT = {nuh:'p',hud:'p',salih:'p',ibrahim:'p',yusuf:'p',yusuf2:'p',ayyub:'p',yunus:'p',musafirawn:'p',dawudjalut:'p',sulayman:'p',bilqis:'p',zakariyya:'p',maryam:'p',idris:'p',ilyas:'p',
-    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p',dhulqarnayn:'q',adam:'p',shuayb:'p'};
+    alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p',dhulqarnayn:'q',adam:'p',shuayb:'p',ismail:'p'};
   var bar = document.getElementById('cat-bar');
   if (bar) {
     var cards = document.querySelectorAll('#stories .card');
@@ -463,7 +468,8 @@
     ['ummmusa','أم موسى والنهر','q'],
     ['dhulqarnayn','ذو القرنين والسدّ','q'],
     ['adam','سيدنا آدم وأول بداية','p'],
-    ['shuayb','سيدنا شعيب والميزان','p']
+    ['shuayb','سيدنا شعيب والميزان','p'],
+    ['ismail','سيدنا إسماعيل والكبش','p']
     ];
     var idx = -1;
     for (var i = 0; i < REL.length; i++) { if (REL[i][0] === slug) { idx = i; break; } }
