@@ -12,8 +12,8 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
 #bar .mid{flex:1;min-width:0;text-align:center;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eafff9}
 #bar button,#bar a.act{background:rgba(255,255,255,.13);border:0;color:#eafff9;font:inherit;font-size:13px;font-weight:800;border-radius:9px;padding:5px 9px;cursor:pointer;text-decoration:none;line-height:1}
 #bar .off{opacity:.35;pointer-events:none}
-#frame{position:fixed;inset:36px 0 0 0;width:100%;border:0;background:#fff}
-#pick{position:fixed;inset:36px 0 0 0;z-index:40;background:#0b2b3a;overflow:auto;padding:10px;display:none;grid-template-columns:1fr 1fr;gap:8px;box-sizing:border-box}
+#frame{position:fixed;top:36px;left:0;width:100%;height:calc(100vh - 36px);border:0;background:#fff;display:block}
+#pick{position:fixed;top:36px;left:0;right:0;bottom:0;z-index:40;background:#0b2b3a;overflow:auto;padding:10px;display:none;grid-template-columns:1fr 1fr;gap:8px;box-sizing:border-box}
 #pick.on{display:grid}
 #pick a{display:block;background:rgba(255,255,255,.1);color:#eafff9;text-decoration:none;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:800;line-height:1.35}
 #pick a.here{background:#e9b23c;color:#3a2a05}
