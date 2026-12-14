@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة كنوز المعرفة — حكاية وآية</title>
+<meta name="description" content="رحلة كنوز المعرفة في حكاية وآية: خريطة محطات، كل محطة قصة من قصص القرآن للأطفال، وفي كل قصة ٣ نجوم: تسمعها، تقراها، وتجاوب في التحدي.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e3a3a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/23-cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/24-baloo-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<style>
+/* ===== رحلة كنوز المعرفة — صفحة المعاينة ===== */
+body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f7efd9 100%);min-height:100vh;overflow-x:hidden}
+.adv-top{position:sticky;top:0;z-index:30;background:rgba(253,248,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.adv-top .row{display:flex;align-items:center;gap:8px;padding:9px 10px;max-width:560px;margin:0 auto}
+.adv-brand{display:flex;align-items:center;gap:7px;font-family:Baloo,Cairo,sans-serif;font-weight:800;font-size:17px;color:var(--deep);white-space:nowrap}
+.adv-brand .mk{width:32px;height:32px;border-radius:10px;background:var(--deep);display:grid;place-items:center;flex:0 0 auto}
+.adv-chip{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:800;font-size:14px;color:#6b4b06;white-space:nowrap;box-shadow:0 2px 8px rgba(14,58,58,.06)}
+.adv-list{display:inline-flex;align-items:center;gap:4px;background:var(--deep);color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;white-space:nowrap;min-height:36px}
+.adv-hero{max-width:560px;margin:0 auto;padding:20px 14px 4px;text-align:center}
+.adv-hero h1{font-size:29px;margin:0 0 6px;color:var(--deep)}
+.adv-hero h1 .sun{display:inline-block;transform:translateY(2px)}
+.adv-hero p{color:#3f5654;font-size:15px;line-height:1.75;margin:0 auto 14px;max-width:22em}
+.adv-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:330px;min-height:56px;border:0;border-radius:999px;background:var(--gold);color:#3a2a05;font-family:Baloo,Cairo,sans-serif;font-weight:800;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(233,178,60,.4);animation:advbob 2.6s ease-in-out infinite}
+@keyframes advbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.adv-prog{margin:12px 0 0;font-size:14px;font-weight:700;color:#4d6664}
+.adv-mapwrap{max-width:560px;margin:0 auto;padding:6px 6px 0}
+.adv-mapwrap svg{display:block;width:100%;height:auto;overflow:visible}
+/* محطة */
+.st{cursor:pointer}
+.st .st-c{transition:filter .15s ease}
+.st:active .st-c{filter:brightness(.94)}
+.st .st-n{font-family:Baloo,Cairo,sans-serif;font-weight:800;font-size:17px;fill:#fff;pointer-events:none}
+.st .st-l{font-family:Cairo,sans-serif;font-weight:700;font-size:11.5px;fill:#28403f;text-anchor:middle;pointer-events:none}
+.st.done .st-l{fill:#5a4207}
+.st.done .st-n{fill:#5a4207}
+.st.lock .st-n{fill:#f4f7f6}
+.st.lock .st-l{fill:#7d8c8a}
+.st .st-mini{pointer-events:none}
+.st-halo{animation:advpulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes advpulse{0%,100%{opacity:.28;transform:scale(.9)}50%{opacity:.62;transform:scale(1.06)}}
+.st-here{animation:advbob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.adv-go,.st-halo,.st-here{animation:none}}
+/* أوسمة */
+.adv-badges{max-width:560px;margin:6px auto 0;padding:0 14px 26px}
+.adv-badges h2{font-size:17px;margin:0 0 8px;color:var(--deep)}
+.adv-brow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.adv-badge{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:82px;padding:9px 6px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 3px 10px rgba(14,58,58,.05)}
+.adv-badge .bi{font-size:22px;filter:grayscale(1);opacity:.45;line-height:1.2}
+.adv-badge .bt{font-size:11px;font-weight:800;color:#4d6664;text-align:center;line-height:1.3}
+.adv-badge.on{background:var(--gold-soft);border-color:#eccf8f}
+.adv-badge.on .bi{filter:none;opacity:1}
+.adv-badge.on .bt{color:#6b4b06}
+.adv-note{max-width:560px;margin:0 auto;padding:0 14px 34px;text-align:center;color:#5d6f6d;font-size:12.5px;font-weight:700}
+/* شيت المحطة */
+.sh-back{position:fixed;inset:0;background:rgba(8,30,30,.42);z-index:40}
+.sh{position:fixed;inset-inline:0;bottom:0;z-index:41;background:var(--cream);border-radius:26px 26px 0 0;padding:16px 16px 22px;max-width:560px;margin:0 auto;box-shadow:0 -12px 40px rgba(8,30,30,.28);transform:translateY(102%);transition:transform .22s ease}
+.sh.open{transform:translateY(0)}
+.sh-x{position:absolute;inset-inline-end:12px;top:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#4d6664}
+.sh-no{display:inline-block;background:var(--gold-soft);color:#6b4b06;font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.sh h2{font-size:22px;margin:0 0 10px;padding-inline-end:46px}
+.sh-stars{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.sh-stars li{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:700;font-size:15px;color:#7d8c8a}
+.sh-stars li .ico{font-size:19px;line-height:1;filter:grayscale(1);opacity:.55}
+.sh-stars li .v{margin-inline-start:auto;font-size:13px;font-weight:800}
+.sh-stars li.on{background:#fffaf0;border-color:#eccf8f;color:#5a4207}
+.sh-stars li.on .ico{filter:none;opacity:1}
+.sh-stars li.on .v{color:#b8860b}
+.sh-main{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--deep);color:#fff;font-family:Baloo,Cairo,sans-serif;font-weight:800;font-size:19px;box-shadow:0 8px 18px rgba(14,58,58,.22)}
+.sh-links{display:flex;gap:8px;margin-top:10px}
+.sh-links a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--deep)}
+.sh-hint{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#4d6664;text-align:center;line-height:1.7}
+/* توست */
+.adv-toast{position:fixed;inset-inline:0;bottom:26px;z-index:60;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
+.adv-toast span{background:var(--deep);color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(8,30,30,.3);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;text-align:center}
+.adv-toast.on span{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body class="adv">
+<a class="skip" href="#main">تخطي للمحتوى</a>
+
+<header class="adv-top">
+  <div class="row">
+    <a class="adv-brand" href="index.html"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 3.2a8.8 8.8 0 1 0 5.3 13.4A7.3 7.3 0 0 1 15.5 3.2Z" fill="#e9b23c"/><circle cx="18.6" cy="5.4" r="1.5" fill="#fdf8ee"/></svg></span> حكاية وآية</a>
+    <span class="adv-chip" id="starChip">⭐ ٠ / ٠</span>
+    <a class="adv-list" href="index.html#stories">القصص كلها</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="adv-hero">
+    <h1><span class="sun">🌞</span> رحلة كنوز المعرفة</h1>
+    <p>امشي مع «آية» من محطة لمحطة. كل قصة فيها ٣ نجوم: تسمعها 🎧، تقراها 📖، وتجاوب في التحدي 🎯.</p>
+    <button class="adv-go" id="goBtn" type="button">يلا نبدأ الرحلة</button>
+    <p class="adv-prog" id="progLine"></p>
+  </div>
+
+  <div class="adv-mapwrap">
+    <svg id="map" viewBox="0 0 360 600" role="img" aria-label="خريطة الرحلة: محطات القصص"></svg>
+  </div>
+
+  <section class="adv-badges" aria-labelledby="badgesT">
+    <h2 id="badgesT">أوسمة الرحلة</h2>
+    <div class="adv-brow" id="badges"></div>
+  </section>
+
+  <p class="adv-note">نجومك محفوظة على جهازك، تقفل الصفحة وترجع تكمل من نفس المكان.</p>
+</main>
+
+<div class="sh-back" id="shBack" hidden></div>
+<div class="sh" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
+  <button class="sh-x" id="shX" type="button" aria-label="اقفل">✕</button>
+  <span class="sh-no" id="shNo"></span>
+  <h2 id="shTitle"></h2>
+  <ul class="sh-stars" id="shStars"></ul>
+  <a class="sh-main" id="shMain" href="#">افتح القصة</a>
+  <div class="sh-links">
+    <a id="shListen" href="#">🎧 اسمع</a>
+    <a id="shQuiz" href="#">🎯 التحدي</a>
+  </div>
+  <p class="sh-hint" id="shHint"></p>
+</div>
+
+<div class="adv-toast" id="toast" aria-live="polite"><span></span></div>
+
+<noscript><p style="text-align:center;padding:16px">خريطة الرحلة محتاجة الجافاسكريبت. تقدر تفتح <a href="index.html#stories">كل القصص من هنا</a>.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var PKEY = 'hekaya_progress_v1';
+  var PER = 3, TOP = 84, ROW = 176, XS_R = [298, 180, 62], XS_L = [62, 180, 298];
+
+  /* نفس ترتيب الخريطة الحالية — بيستخدم كخطة احتياطية لو ملف الخريطة مش متاح */
+  var FALLBACK = [['nuh','نوح والسفينة'],['hud','هود وقوم عاد'],['salih','صالح والناقة'],['ibrahim','إبراهيم والنار'],['yusuf','يوسف والبئر'],['yusuf2','يوسف في السجن'],['ayyub','أيوب والصبر'],['yunus','يونس والحوت'],['musafirawn','موسى والبحر'],['dawudjalut','داود وجالوت'],['sulayman','سليمان والنملة'],['bilqis','بلقيس والهدهد'],['zakariyya','زكريا ودعاؤه'],['maryam','مريم والنخلة'],['idris','إدريس الصدّيق'],['ilyas','إلياس وصنم بعل'],['yahya','يحيى والحكمة'],['alfil','أصحاب الفيل'],['alkahf','أصحاب الكهف'],['jannatain','أصحاب الجنتين'],['qarun','قارون والكنز'],['lukman','لقمان وابنه'],['ummmusa','أم موسى والنهر'],['dhulqarnayn','ذو القرنين والسدّ'],['adam','آدم وأول بداية'],['shuayb','شعيب والميزان'],['ismail','إسماعيل والكبش'],['musakhidr','موسى ورحلة الصبر'],['isa','عيسى وكلام المهد'],['baqara','بقرة بني إسرائيل'],['sabt','أصحاب السبت'],['isa2','مائدة من السما']];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var STARS = [{ k: 'listened', ico: '🎧', t: 'سمعت القصة للآخر' },
+               { k: 'read',     ico: '📖', t: 'قريت القصة' },
+               { k: 'quiz',     ico: '🎯', t: 'جاوبت صح في التحدي' }];
+
+  var stations = [];   /* {slug,title,href,cat} */
+  var data = {};
+  var current = 0;
+
+  /* ---------- الحفظ ---------- */
+  function load() {
+    try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function rec(slug) { return data[slug] || {}; }
+  function flags(slug) {
+    var r = rec(slug);
+    return {
+      listened: !!(r.listened || r.star),
+      read: !!(r.read || r.star),
+      quiz: (r.quiz || 0) > 0
+    };
+  }
+  function starsOf(slug) { var f = flags(slug); return (f.listened ? 1 : 0) + (f.read ? 1 : 0) + (f.quiz ? 1 : 0); }
+  function isDone(i) { return i >= 0 && i < stations.length && starsOf(stations[i].slug) === 3; }
+  function isOpen(i) { return i === 0 || isDone(i - 1) || starsOf(stations[i].slug) > 0; }
+
+  /* ---------- قراءة المحطات من خريطة الموقع (بتكبر لوحدها مع كل قصة جديدة) ---------- */
+  function fromMap(doc) {
+    var out = [], list = doc.querySelectorAll('a.station');
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i], slug = a.getAttribute('data-slug');
+      if (!slug) continue;
+      var lab = a.querySelector('.st-label'), title = slug;
+      if (lab) {
+        var parts = [];
+        for (var j = 0; j < lab.childNodes.length; j++) {
+          var n = lab.childNodes[j];
+          var tx = n.textContent.replace(/\s+/g, ' ').trim();
+          if (tx) parts.push(tx);
+        }
+        if (parts.length) title = parts.join(' ');
+      }
+      var c = a.querySelector('.st-circle');
+      var fill = (c && (c.getAttribute('fill') || '')).toLowerCase();
+      out.push({ slug: slug, title: title, href: a.getAttribute('href') || ('stories/' + slug + '.html'), cat: fill === '#e2703f' ? 'q' : 'p' });
+    }
+    return out;
+  }
+  function fallbackList() {
+    return FALLBACK.map(function (x) { return { slug: x[0], title: x[1], href: 'stories/' + x[0] + '.html', cat: 'p' }; });
+  }
+
+  /* ---------- الرسم ---------- */
+  function pos(i) {
+    var row = Math.floor(i / PER), col = i % PER;
+    var xs = (row % 2 === 0) ? XS_R : XS_L;
+    return { x: xs[col], y: TOP + row * ROW };
+  }
+  function pathD(pts) {
+    if (!pts.length) return '';
+    var d = 'M ' + pts[0].x + ' ' + pts[0].y;
+    for (var i = 1; i < pts.length; i++) {
+      var p = pts[i - 1], q = pts[i], mx = (p.x + q.x) / 2;
+      d += ' C ' + mx + ' ' + p.y + ', ' + mx + ' ' + q.y + ', ' + q.x + ' ' + q.y;
+    }
+    return d;
+  }
+  function wrapLines(t, max, n) {
+    var w = t.split(/\s+/), lines = [], cur = '';
+    for (var i = 0; i < w.length; i++) {
+      var cand = cur ? cur + ' ' + w[i] : w[i];
+      if (cand.length > max && cur) { lines.push(cur); cur = w[i]; } else { cur = cand; }
+      if (lines.length === n) break;
+    }
+    if (cur && lines.length < n) lines.push(cur);
+    if (lines.length === n && w.join(' ').length > lines.join(' ').length + 1) {
+      lines[n - 1] = lines[n - 1].replace(/.$/, '…');
+    }
+    return lines.slice(0, n);
+  }
+  function starPath(cx, cy, r) {
+    var d = '', i, a, rr;
+    for (i = 0; i < 10; i++) {
+      a = -Math.PI / 2 + i * Math.PI / 5;
+      rr = i % 2 ? r * 0.45 : r;
+      d += (i ? ' L ' : 'M ') + (cx + Math.cos(a) * rr).toFixed(2) + ' ' + (cy + Math.sin(a) * rr).toFixed(2);
+    }
+    return d + ' Z';
+  }
+  function miniStars(i, x, y, slug) {
+    var f = flags(slug), out = '', k;
+    var vals = [f.listened, f.read, f.quiz];
+    for (k = 0; k < 3; k++) {
+      var cx = x - 16 + k * 16, on = vals[k];
+      out += '<path class="st-mini" d="' + starPath(cx, y, 6.4) + '" fill="' + (on ? '#e9b23c' : '#ffffff') + '" stroke="' + (on ? '#b8860b' : '#a9b7b5') + '" stroke-width="1.3" stroke-linejoin="round" opacity="' + (on ? 1 : .95) + '"/>';
+    }
+    return out;
+  }
+
+  function render() {
+    var svg = $('map');
+    var n = stations.length;
+    var rows = Math.max(1, Math.ceil(n / PER));
+    var H = TOP + (rows - 1) * ROW + 132;
+    svg.setAttribute('viewBox', '0 0 360 ' + H);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', 'خريطة الرحلة: ' + ar(n) + ' محطة');
+
+    var pts = [], i;
+    for (i = 0; i < n; i++) pts.push(pos(i));
+
+    var s = '';
+    /* خلفية */
+    s += '<defs>'
+      + '<linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6e9ee"/><stop offset=".55" stop-color="#e4f2e2"/><stop offset="1" stop-color="#f6efd8"/></linearGradient>'
+      + '<radialGradient id="gsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff5cf"/><stop offset="1" stop-color="#ffd977" stop-opacity="0"/></radialGradient>'
+      + '<radialGradient id="ggold" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e9b23c"/></radialGradient>'
+      + '<filter id="gsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0e3a3a" flood-opacity=".22"/></filter>'
+      + '</defs>';
+    s += '<rect width="360" height="' + H + '" fill="url(#gsky)" rx="0"/>';
+    s += '<circle cx="54" cy="44" r="44" fill="url(#gsun)"/><circle cx="54" cy="44" r="19" fill="#ffe9a8"/>';
+    s += '<g fill="#ffffff" opacity=".8"><ellipse cx="152" cy="26" rx="26" ry="9"/><ellipse cx="176" cy="20" rx="16" ry="7"/><ellipse cx="248" cy="22" rx="18" ry="6.5"/></g>';
+    s += '<path d="M0 ' + (H - 70) + 'c44-26 88-26 132 0 46-30 96-30 148 0 32-20 62-20 80-8v78H0Z" fill="#a8d8b4" opacity=".55"/>';
+    s += '<path d="M0 ' + (H - 34) + 'c58-22 112-22 176 0 60-20 122-20 184 0v34H0Z" fill="#8cc9a0" opacity=".65"/>';
+
+    /* الشجر */
+    var trees = [[14, 0.9], [346, 1.0], [10, 0.95], [350, 0.9], [14, 0.85], [346, 0.95], [12, 0.9], [348, 0.85]];
+    for (i = 0; i < Math.min(trees.length, rows); i++) {
+      var ty = TOP + i * ROW - 24, tx = trees[i][0], ts = trees[i][1];
+      s += '<g transform="translate(' + tx + ',' + ty + ') scale(' + ts + ')" opacity=".85"><rect x="-2.5" y="0" width="5" height="15" rx="2.5" fill="#8a5a30"/><circle cx="0" cy="-6" r="12" fill="#4fae74"/><circle cx="-8" cy="1" r="8.5" fill="#5cb982"/><circle cx="8" cy="1" r="8.5" fill="#5cb982"/></g>';
+    }
+
+    /* الطريق */
+    s += '<path d="' + pathD(pts) + '" fill="none" stroke="#e6cf9d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
+    s += '<path d="' + pathD(pts) + '" fill="none" stroke="#d9a24b" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 11" opacity=".95"/>';
+
+    /* المحطات */
+    for (i = 0; i < n; i++) {
+      var st = stations[i], p = pos(i), open = isOpen(i), done = isDone(i);
+      var base = done ? '#e9b23c' : (st.cat === 'q' ? '#e2703f' : '#134c4a');
+      var fill = done ? 'url(#ggold)' : (open ? base : '#c3cfcd');
+      var stroke = done ? '#b8860b' : (open ? '#0b2b3a' : '#a3b1af');
+      var cls = 'st ' + (done ? 'done' : (open ? 'open' : 'lock'));
+      s += '<a class="' + cls + '" href="' + esc(open ? st.href : '#') + '" data-i="' + i + '" data-slug="' + esc(st.slug) + '" aria-label="' + (open ? 'محطة ' + ar(i + 1) + ': ' + esc(st.title) : 'محطة ' + ar(i + 1) + ' مقفولة: ' + esc(st.title)) + '">';
+      if (open && !done) s += '<circle class="st-halo" cx="' + p.x + '" cy="' + p.y + '" r="31" fill="#ffe9a8"/>';
+      if (done) s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="28" fill="#ffe9a8" opacity=".55"/>';
+      s += '<circle class="st-c" cx="' + p.x + '" cy="' + p.y + '" r="24" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5" filter="url(#gsh)"/>';
+      s += '<text class="st-n" x="' + p.x + '" y="' + (p.y + 6) + '" text-anchor="middle">' + ar(i + 1) + '</text>';
+      if (!open) {
+        s += '<g transform="translate(' + (p.x + 17) + ',' + (p.y - 17) + ')"><circle r="9" fill="#7d8c8a" stroke="#fff" stroke-width="1.6"/><path d="M-3.4 -1.2v-2.6a3.4 3.4 0 0 1 6.8 0v2.6" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="-4.2" y="-1.2" width="8.4" height="6.4" rx="1.6" fill="#fff"/></g>';
+      }
+      s += miniStars(i, p.x, p.y + 34, st.slug);
+      var lines = wrapLines(st.title, 13, 2);
+      for (var L = 0; L < lines.length; L++) {
+        s += '<text class="st-l" x="' + p.x + '" y="' + (p.y + 56 + L * 12) + '">' + esc(lines[L]) + '</text>';
+      }
+      s += '</a>';
+    }
+
+    /* آية (اليعسوب) جنب المحطة الحالية */
+    var cp = pos(current);
+    var fx = cp.x + (cp.x >= 180 ? -42 : 42), fy = cp.y - 30;
+    s += '<g transform="translate(' + fx + ',' + fy + ')" aria-hidden="true">'
+      + '<circle r="15" fill="#fff7d6" opacity=".75"/>'
+      + '<g class="st-here">'
+      + '<ellipse cx="-8" cy="-3" rx="5.5" ry="4" fill="#ffe28a" opacity=".85"/><ellipse cx="8" cy="-3" rx="5.5" ry="4" fill="#ffe28a" opacity=".85"/>'
+      + '<ellipse cx="0" cy="1" rx="6.5" ry="5.5" fill="#f6c86a"/><circle cx="0" cy="-2" r="4.6" fill="#7a5320"/>'
+      + '<circle cx="-1.6" cy="-3.2" r="1.15" fill="#fff"/><circle cx="1.6" cy="-3.2" r="1.15" fill="#fff"/>'
+      + '<path d="M-1.2 -6.6c0-2 2.4-2 2.4 0" fill="none" stroke="#7a5320" stroke-width="1"/>'
+      + '</g></g>';
+
+    /* الصندوق في آخر الطريق */
+    var last = pos(n - 1);
+    var cy2 = last.y + 84;
+    var chestOpen = n > 0 && isDone(n - 1);
+    s += '<g transform="translate(' + last.x + ',' + cy2 + ')" aria-hidden="true" opacity="' + (chestOpen ? 1 : .55) + '">'
+      + '<rect x="-17" y="-8" width="34" height="20" rx="4" fill="#b5762f" stroke="#7a4a17" stroke-width="2"/>'
+      + '<rect x="-17" y="-8" width="34" height="7" rx="3.5" fill="#d79b46" stroke="#7a4a17" stroke-width="2"/>'
+      + '<rect x="-3.5" y="-6" width="7" height="9" rx="1.6" fill="#f2c25c" stroke="#7a4a17" stroke-width="1.4"/>'
+      + (chestOpen ? '<path d="M-12 -22l3 5 5-2-2 5 5 3-5 2 1 5-5-3-4 4 1-5-5-2 5-2-2-5 5 2Z" fill="#ffe08a" opacity=".95"/>' : '')
+      + '</g>';
+
+    svg.innerHTML = s;
+
+    /* ضغطة */
+    var links = svg.querySelectorAll('a.st');
+    for (i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (ev) {
+        var idx = +this.getAttribute('data-i');
+        if (!isOpen(idx)) {
+          ev.preventDefault();
+          toast('المحطة دي لسه مقفولة 😊 كمّل المحطة ' + ar(current + 1) + ' الأول');
+          return;
+        }
+        ev.preventDefault();
+        openSheet(idx);
+      });
+    }
+  }
+
+  /* ---------- العدادات والأوسمة ---------- */
+  function paint() {
+    var total = stations.length * 3, got = 0, doneN = 0, i;
+    for (i = 0; i < stations.length; i++) { got += starsOf(stations[i].slug); if (isDone(i)) doneN++; }
+    current = 0;
+    for (i = 0; i < stations.length; i++) { if (!isDone(i)) { current = i; break; } }
+    if (doneN === stations.length && stations.length) current = stations.length - 1;
+
+    $('starChip').textContent = '⭐ ' + ar(got) + ' / ' + ar(total);
+    $('progLine').textContent = doneN
+      ? 'خلصت ' + ar(doneN) + ' من ' + ar(stations.length) + ' محطة، وجمعت ' + ar(got) + ' نجمة.'
+      : 'لسه في البداية — أول محطة مفتوحة ومستنياك.';
+    $('goBtn').textContent = got ? (doneN === stations.length ? 'شوف الرحلة كاملة 🏆' : 'كمّل من المحطة ' + ar(current + 1)) : 'يلا نبدأ الرحلة';
+
+    var ms = [[3, '🧭', 'المستكشف'], [10, '🎁', 'صندوق المفاجآت'], [25, '📚', 'القاري الذكي'], [50, '🏅', 'بطل الحكايات']];
+    var bh = '';
+    for (i = 0; i < ms.length; i++) {
+      bh += '<div class="adv-badge' + (got >= ms[i][0] ? ' on' : '') + '"><span class="bi">' + ms[i][1] + '</span><span class="bt">' + ms[i][2] + '<br>' + ar(ms[i][0]) + ' نجمة</span></div>';
+    }
+    if (doneN === stations.length && stations.length) {
+      bh += '<div class="adv-badge on"><span class="bi">🏆</span><span class="bt">بطل حكاية وآية<br>كل المحطات</span></div>';
+    }
+    $('badges').innerHTML = bh;
+  }
+
+  /* ---------- شيت المحطة ---------- */
+  var sheet = $('sheet'), back = $('shBack'), lastFocus = null;
+
+  function openSheet(i) {
+    var st = stations[i], f = flags(st.slug), got = starsOf(st.slug);
+    lastFocus = document.activeElement;
+    $('shNo').textContent = 'المحطة ' + ar(i + 1) + ' من ' + ar(stations.length);
+    $('shTitle').textContent = st.title;
+    var rows = '';
+    for (var k = 0; k < 3; k++) {
+      var on = k === 0 ? f.listened : k === 1 ? f.read : f.quiz;
+      rows += '<li class="' + (on ? 'on' : '') + '"><span class="ico">' + STARS[k].ico + '</span><span>' + STARS[k].t + '</span><span class="v">' + (on ? '⭐ خدتها' : 'لسه') + '</span></li>';
+    }
+    $('shStars').innerHTML = rows;
+    $('shMain').href = st.href;
+    $('shMain').textContent = got === 3 ? 'افتح القصة تاني' : 'افتح القصة';
+    $('shListen').href = st.href + '#listen';
+    $('shQuiz').href = st.href + '#quiz';
+
+    var hint;
+    if (got === 3) hint = 'المحطة دي خلصت 🎉 المحطة اللي بعدها اتفتحت.';
+    else {
+      var miss = [];
+      if (!f.listened) miss.push('تسمع القصة');
+      if (!f.read) miss.push('تقرا القصة');
+      if (!f.quiz) miss.push('تجاوب صح في التحدي');
+      hint = 'ناقصك ' + miss.join(' و') + ' عشان تاخد الـ٣ نجوم.';
+    }
+    $('shHint').textContent = hint;
+
+    sheet.hidden = false; back.hidden = false;
+    requestAnimationFrame(function () { sheet.classList.add('open'); });
+    $('shX').focus();
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    back.hidden = true;
+    setTimeout(function () { sheet.hidden = true; }, 220);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $('shX').addEventListener('click', closeSheet);
+  back.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+  $('goBtn').addEventListener('click', function () { openSheet(current); });
+
+  /* ---------- توست ---------- */
+  var tEl = $('toast'), tTok = 0;
+  function toast(msg) {
+    var my = ++tTok;
+    tEl.firstElementChild.textContent = msg;
+    tEl.classList.add('on');
+    setTimeout(function () { if (my === tTok) tEl.classList.remove('on'); }, 2800);
+  }
+
+  /* ---------- الإقلاع ---------- */
+  function boot(list) {
+    stations = list && list.length ? list : fallbackList();
+    data = load();
+    paint();
+    render();
+    /* تحديث لو رجع من صفحة قصة */
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { data = load(); paint(); render(); } });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { data = load(); paint(); render(); } });
+    var hm = /^#m(\d+)$/.exec(location.hash || '');
+    if (hm) { var hi = Math.min(stations.length - 1, Math.max(0, parseInt(hm[1], 10) - 1)); if (isOpen(hi)) openSheet(hi); }
+  }
+
+  if (window.fetch && location.protocol !== 'file:') {
+    fetch('map.html', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (h) { var d = new DOMParser().parseFromString(h, 'text/html'); boot(fromMap(d)); })
+      .catch(function () { boot(fallbackList()); });
+  } else {
+    boot(fallbackList());
+  }
+})();
+</script>
+</body>
+</html>
