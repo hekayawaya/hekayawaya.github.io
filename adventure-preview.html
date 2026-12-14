@@ -714,7 +714,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   }
 
   /* ---------- احتفال الصندوق ---------- */
-  var party = $('party'), partyCb = null;
+  var party = $('party'), partyCb = null, partyNext = null;
   function celebrate(slug, cb) {
     partyCb = cb || null;
     var cel = loadCel();
@@ -725,6 +725,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     $('partySub').textContent = allDone ? 'كل المحطات خلصت وجمعت كل النجوم.' : 'المحطة دي بقت كاملة: سمعت، قريت، وجاوبت صح.';
     var pIdx = -1, pi;
     for (pi = 0; pi < stations.length; pi++) if (stations[pi].slug === slug) { pIdx = pi; break; }
+    partyNext = (pIdx >= 0 && pIdx + 1 < stations.length) ? pIdx + 1 : null;
     var pt = $('partyTease'), ptt = $('partyTeaseTxt'), pb = $('partyBtn');
     pt.hidden = true; pb.textContent = 'يلا نكمّل';
     nextTease(pIdx, function (t) {
@@ -747,8 +748,9 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   $('partyBtn').addEventListener('click', function () {
     party.classList.remove('on');
     setTimeout(function () { party.hidden = true; }, 250);
-    var f = partyCb; partyCb = null;
-    if (f) setTimeout(f, 280);
+    var f = partyCb, nx = partyNext;
+    partyCb = null; partyNext = null;
+    setTimeout(function () { if (f) f(); if (nx != null) openSheet(nx); }, 280);
   });
 
   /* ---------- توست ---------- */
