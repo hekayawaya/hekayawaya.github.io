@@ -284,9 +284,8 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   ];
 
   var stations = [], data = {}, celebrated = [], current = 0, QUIZ = null, quizState = null;
-  /* نسخة تجريبية لصفحة القصة — المحطة ١ بس دلوقتي */
-  var STORY_TEST = { nuh: 'stories/nuh-adventure.html' };
-  function storyHref(st) { return STORY_TEST[st.slug] || st.href; }
+  /* بروفة: كل المحطات بتفتح صفحة القصة الحقيقية جوه صفحة البروفة، من غير أي تعديل على صفحات الموقع */
+  function storyHref(st) { return 'adventure-rehearsal.html?s=' + encodeURIComponent(st.slug); }
 
   /* ---------- الحفظ ---------- */
   function load() { try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -589,7 +588,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     var st = stations[i];
     loadQuizData().then(function (q) {
       var qs = q && q[st.slug];
-      if (!qs || !qs.length) { location.href = storyHref(st) + '#quiz'; return; }
+      if (!qs || !qs.length) { location.href = storyHref(st) + '&q=1'; return; }
       startQuiz(i, qs);
     });
   }
