@@ -129,6 +129,7 @@
   </div>
 </footer>
 <style>
+body{padding-bottom:66px}
 .advdock{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
 .advdock .d{display:flex;align-items:center;gap:9px;background:#0e3a3a;color:#fff;border-radius:999px;padding:8px 15px;box-shadow:0 12px 30px rgba(8,30,30,.35);font-family:Cairo,sans-serif;font-weight:800;font-size:13px}
 .advdock .s{width:25px;height:25px}
@@ -179,14 +180,25 @@
 </div>
 <script>
 (function () {
-  var PKEY = 'hekaya_progress_v1', SLUG = 'nuh';
+  var PKEY = 'hekaya_progress_v1', SLUG = 'nuh-adventure', MAPSLUG = 'nuh';
   var slots = [].slice.call(document.querySelectorAll('#advDock .s'));
   var dockTxt = document.getElementById('advDockTxt');
   var toastEl = document.getElementById('advToast'), tEl = toastEl.firstElementChild, tok = 0;
   var cliff = document.getElementById('advCliff'), cliffShown = false, prev = null;
 
   function cur() {
-    try { var d = JSON.parse(localStorage.getItem(PKEY) || '{}'); return d[SLUG] || {}; } catch (e) { return {}; }
+    try {
+      var d = JSON.parse(localStorage.getItem(PKEY) || '{}'), r = d[SLUG] || {}, m = d[MAPSLUG] || {};
+      /* نخلي الخريطة تشوف نفس التقدم: ننسخ نجوم المحطة على مفتاح المحطة الأصلي */
+      var merged = {
+        read: !!(r.read || m.read),
+        listened: !!(r.listened || m.listened),
+        quiz: Math.max(r.quiz || 0, m.quiz || 0),
+        star: !!(r.star || m.star)
+      };
+      if (JSON.stringify(merged) !== JSON.stringify(m)) { d[MAPSLUG] = merged; localStorage.setItem(PKEY, JSON.stringify(d)); }
+      return merged;
+    } catch (e) { return {}; }
   }
   function starsOf(r) { return [!!r.listened, !!r.read, (r.quiz || 0) > 0]; }
   function toast(msg) {
