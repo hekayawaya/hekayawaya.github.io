@@ -96,6 +96,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 .party-card{background:var(--cream);border-radius:26px;padding:18px 18px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(8,30,30,.35)}
 .party-card h2{font-size:22px;margin:6px 0 4px;color:var(--deep)}
 .party-card p{margin:0 0 14px;font-size:14.5px;font-weight:700;color:#4d6664}
+.party-card .pb:focus{outline:none}.party-card .pb:focus-visible{outline:3px solid rgba(14,58,58,.35);outline-offset:2px}
 .party-card .pb{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--gold);color:#3a2a05;font-family:Baloo,Cairo,sans-serif;font-weight:800;font-size:18px;cursor:pointer}
 .chest{width:170px;height:130px;display:block;margin:0 auto}
 .chest .lid{transform-box:fill-box;transform-origin:50% 100%;animation:lidopen 1s cubic-bezier(.3,1.4,.6,1) .18s forwards}
@@ -171,6 +172,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
       <g>
         <ellipse cx="85" cy="72" rx="42" ry="16" fill="#fff3c4"/>
         <rect x="35" y="72" width="100" height="44" rx="7" fill="#b5762f" stroke="#7a4a17" stroke-width="3"/>
+        <rect x="42" y="77" width="86" height="12" rx="6" fill="#ffd977" opacity=".85"/>
         <rect x="35" y="72" width="100" height="9" rx="4" fill="#d79b46" stroke="#7a4a17" stroke-width="3"/>
         <rect x="78" y="86" width="14" height="17" rx="3" fill="#f2c25c" stroke="#7a4a17" stroke-width="2.5"/>
       </g>
@@ -573,7 +575,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
       S.mixed.forEach(function (o) {
         if (!o.ok && removed === 0) {
           var b = boxBtn(o);
-          if (b && !b.disabled) { b.disabled = true; b.classList.add('no'); b.style.visibility = 'hidden'; removed = 1; }
+          if (b && !b.disabled) { b.disabled = true; b.classList.add('no'); b.style.display = 'none'; removed = 1; }
         }
       });
       $('qzFb').textContent = 'قرّبت أوي! شيلنا إجابة غلط، جرّب تاني 😊';
