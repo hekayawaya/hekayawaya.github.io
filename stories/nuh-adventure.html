@@ -209,8 +209,11 @@ body{padding-bottom:66px}
     var my = ++tok; tEl.textContent = msg; toastEl.classList.add('on');
     setTimeout(function () { if (my === tok) toastEl.classList.remove('on'); }, 2600);
   }
+  var CKEY = 'hekaya_adv_cliff_' + MAPSLUG;
+  function cliffDone() { try { return localStorage.getItem(CKEY) === '1'; } catch (e) { return false; } }
   function showCliff() {
-    if (cliffShown) return; cliffShown = true;
+    if (cliffShown || cliffDone()) return; cliffShown = true;
+    try { localStorage.setItem(CKEY, '1'); } catch (e) {}
     cliff.hidden = false; requestAnimationFrame(function () { cliff.classList.add('on'); });
   }
   document.getElementById('advCliffSkip').addEventListener('click', function () {
@@ -234,6 +237,7 @@ body{padding-bottom:66px}
     prev = { ready: !!(r.listened && r.read) };
   }
   apply(false);
+  if (cliffDone()) cliffShown = true;
   prev = { ready: !!(cur().listened && cur().read) };
   setInterval(function () { apply(true); }, 450);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) apply(true); });
