@@ -137,7 +137,7 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
       + KEY
       + '<p class="sec">' + (nx ? 'بس اللي جواها لسه سر 🤫' : 'كمّلت كل المحطات اللي موجودة لحد دلوقتي.') + '</p>'
       + (nx ? '<div class="t" id="advCliffT">المحطة اللي بعدها: ' + nx.title + '</div>' : '')
-      + (nx ? '<a class="go" target="_top" href="adventure-rehearsal.html?s=' + encodeURIComponent(nx.slug) + '">يا ترى فيها إيه؟ 👀</a>' : '')
+      + '<a class="go" id="advCliffGo" target="_top" href="' + (nx ? 'adventure-rehearsal.html?s=' + encodeURIComponent(nx.slug) : 'adventure-preview.html') + '">' + (nx ? 'يا ترى فيها إيه؟ 👀' : 'شوف الخريطة 🗺️') + '</a>'
       + '<button class="skip" id="advCliffSkip" type="button">تخطي ⏭</button>'
       + '</div>';
     d.body.appendChild(cliff);
