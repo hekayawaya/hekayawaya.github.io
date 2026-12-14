@@ -179,6 +179,10 @@ body{padding-bottom:66px}
   </div>
 </div>
 <script>
+/* نمسك مشغل الصوت بتاع الموقع عشان نقدر نتأكد إن نجمة الاستماع بتنور في مكانها */
+(function () { var A = window.Audio, all = []; if (A) { window.Audio = function (s) { var a = new A(s); all.push(a); window.__advAudio = all; return a; }; } })();
+</script>
+<script>
 (function () {
   var PKEY = 'hekaya_progress_v1', SLUG = 'nuh-adventure', MAPSLUG = 'nuh';
   var slots = [].slice.call(document.querySelectorAll('#advDock .s'));
