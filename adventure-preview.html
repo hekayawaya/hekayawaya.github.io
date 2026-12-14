@@ -129,6 +129,22 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 .chest .spark{animation:sparkfly 1.3s ease-out forwards;opacity:0}
 @keyframes sparkfly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.chest .lid,.chest .shine,.chest .spark{animation-duration:.01s;animation-delay:0s;animation-fill-mode:forwards}}
+/* لحظة نهاية المحطة */
+.end{position:fixed;inset:0;z-index:78;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 34%,#14a89f 0%,#0b5d5a 58%,#073b39 100%);opacity:0;transition:opacity .3s}
+.end.on{opacity:1}
+.end[hidden]{display:none}
+.end-card{width:100%;max-width:344px;text-align:center;color:#fff}
+.end-kicker{font-size:14px;font-weight:800;color:#9fe8e2;margin:0 0 6px}
+.end-card h2{font-size:25px;line-height:1.35;margin:0 0 10px;color:#fff}
+.end-secret{font-size:15.5px;font-weight:800;color:#ffe08a;margin:0 0 12px}
+.end-key{width:120px;height:120px;display:block;margin:0 auto 10px}
+.end-key .glow{animation:shine 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.end-key .ring{animation:shine 2.2s ease-in-out .3s infinite;transform-box:fill-box;transform-origin:center}
+.end-tease{background:rgba(255,255,255,.14);border:2px solid rgba(255,224,138,.55);border-radius:18px;padding:11px 13px;font-size:14px;font-weight:700;line-height:1.6;margin:0 0 14px}
+.end-tease b{display:block;color:#ffe08a;font-size:12.5px;margin-bottom:3px}
+.end-card .pb{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--gold);color:#3a2a05;font-family:Baloo,Cairo,sans-serif;font-weight:800;font-size:18px;cursor:pointer}
+.end-later{display:block;width:100%;margin-top:10px;background:none;border:0;color:#cdece9;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;padding:10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.end-key .glow,.end-key .ring{animation-duration:.01s}}
 /* توست */
 .adv-toast{position:fixed;inset-inline:0;bottom:26px;z-index:70;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
 .adv-toast span{background:var(--deep);color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(8,30,30,.3);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;text-align:center}
@@ -192,24 +208,51 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 <div class="party" id="party" role="dialog" aria-modal="true" aria-labelledby="partyTitle" hidden>
   <div class="party-card">
     <svg class="chest" viewBox="0 0 170 130" aria-hidden="true">
-      <ellipse class="shine" cx="85" cy="86" rx="56" ry="24" fill="#ffe9a8"/>
+      <ellipse class="shine" cx="85" cy="88" rx="58" ry="24" fill="#ffe9a8"/>
       <g class="sparks" id="sparks"></g>
       <g>
-        <ellipse cx="85" cy="72" rx="42" ry="16" fill="#fff3c4"/>
-        <rect x="35" y="72" width="100" height="44" rx="7" fill="#b5762f" stroke="#7a4a17" stroke-width="3"/>
-        <rect x="42" y="77" width="86" height="12" rx="6" fill="#ffd977" opacity=".85"/>
-        <rect x="35" y="72" width="100" height="9" rx="4" fill="#d79b46" stroke="#7a4a17" stroke-width="3"/>
-        <rect x="78" y="86" width="14" height="17" rx="3" fill="#f2c25c" stroke="#7a4a17" stroke-width="2.5"/>
+        <ellipse cx="85" cy="70" rx="40" ry="15" fill="#fff6cf"/>
+        <rect x="34" y="70" width="102" height="46" rx="8" fill="#12a39c" stroke="#0a6a66" stroke-width="3"/>
+        <rect x="41" y="76" width="88" height="11" rx="5" fill="#7fe3dc" opacity=".7"/>
+        <rect x="34" y="70" width="102" height="10" rx="4" fill="#0f8a86" stroke="#0a6a66" stroke-width="3"/>
+        <rect x="74" y="84" width="22" height="24" rx="4" fill="#ffd977" stroke="#b8860b" stroke-width="2.5"/>
+        <circle cx="85" cy="93" r="3.4" fill="#0a6a66"/>
       </g>
       <g class="lid">
-        <path d="M35 72V60a50 14 0 0 1 100 0v12Z" fill="#d79b46" stroke="#7a4a17" stroke-width="3"/>
-        <rect x="78" y="52" width="14" height="20" rx="3" fill="#f2c25c" stroke="#7a4a17" stroke-width="2.5"/>
+        <path d="M34 70V58a51 14 0 0 1 102 0v12Z" fill="#0f8a86" stroke="#0a6a66" stroke-width="3"/>
+        <path d="M40 58a45 10 0 0 1 90 0" fill="none" stroke="#7fe3dc" stroke-width="3" opacity=".6"/>
+        <rect x="74" y="48" width="22" height="24" rx="4" fill="#ffd977" stroke="#b8860b" stroke-width="2.5"/>
+      </g>
+      <g class="key" transform="translate(112 44) rotate(-24) scale(.92)">
+        <circle cx="0" cy="0" r="20" fill="#fff3c4" opacity=".55"/>
+        <circle cx="-9" cy="-9" r="7.5" fill="none" stroke="#ffd977" stroke-width="4.5"/>
+        <path d="M-4 -4l17 17M8 8l6 -6M14 14l5 -5" stroke="#ffd977" stroke-width="4.5" stroke-linecap="round" fill="none"/>
       </g>
     </svg>
     <h2 id="partyTitle">برافو! جمعت الـ٣ نجوم</h2>
     <p id="partySub">المحطة دي بقت كاملة.</p>
     <div class="tease" id="partyTease" hidden><b>المحطة اللي بعدها</b><span id="partyTeaseTxt"></span></div>
     <button class="pb" id="partyBtn" type="button">يلا نكمّل</button>
+  </div>
+</div>
+
+<div class="end" id="end" role="dialog" aria-modal="true" aria-labelledby="endTitle" hidden>
+  <div class="end-card">
+    <p class="end-kicker" id="endKicker">وصلت لآخر المحطة ١</p>
+    <h2 id="endTitle">وباب المحطة الجاية اتفتح</h2>
+    <svg class="end-key" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="ring" cx="60" cy="60" r="46" fill="none" stroke="#ffe08a" stroke-width="2" opacity=".55"/>
+      <circle class="glow" cx="60" cy="60" r="34" fill="#ffe9a8" opacity=".35"/>
+      <g transform="translate(2 2) rotate(-38 60 60)" stroke="#ffd977" stroke-width="8.5" fill="none" stroke-linecap="round">
+        <circle cx="42" cy="42" r="13"/>
+        <path d="M51 51l24 24"/>
+        <path d="M66 66l9-9M74 74l8-8"/>
+      </g>
+    </svg>
+    <p class="end-secret" id="endSecret">بس اللي جواها لسه سر 🤫</p>
+    <div class="end-tease" id="endTease" hidden><b>المحطة اللي بعدها</b><span id="endTeaseTxt"></span></div>
+    <button class="pb" id="endBtn" type="button">يا ترى فيها إيه؟ 👀</button>
+    <button class="end-later" id="endLater" type="button">بعدين</button>
   </div>
 </div>
 
@@ -222,7 +265,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   'use strict';
 
   var PKEY = 'hekaya_progress_v1';
-  var CKEY = 'hekaya_adv_celebrated_v1';
+  var CKEY = 'hekaya_adv_celebrated_v1', EKEY = 'hekaya_adv_ended_v1';
   var PER = 3, TOP = 96, ROW = 176, XS_R = [298, 180, 62], XS_L = [62, 180, 298];
 
   /* نفس ترتيب الخريطة الحالية — خطة احتياطية بس لو ملف الخريطة مش متاح */
@@ -246,6 +289,8 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   function save() { try { localStorage.setItem(PKEY, JSON.stringify(data)); } catch (e) {} }
   function loadCel() { try { var a = JSON.parse(localStorage.getItem(CKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function saveCel() { try { localStorage.setItem(CKEY, JSON.stringify(celebrated)); } catch (e) {} }
+  function loadEnded() { try { var a = JSON.parse(localStorage.getItem(EKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveEnded(a) { try { localStorage.setItem(EKEY, JSON.stringify(a)); } catch (e) {} }
   var SKEY = 'hekaya_adv_seen_v1';
   function loadSeen() { try { var o = JSON.parse(localStorage.getItem(SKEY) || 'null'); return (o && o.stars) ? o : null; } catch (e) { return null; } }
   function saveSeen(o) { try { localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} }
@@ -684,7 +729,8 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     nextTease(pIdx, function (t) {
       if (!t) return;
       pt.hidden = false;
-      ptt.textContent = t.st.title + (t.txt ? ' — ' + t.txt : '');
+      pt.querySelector('b').textContent = 'المحطة اللي بعدها: ' + t.st.title;
+      ptt.textContent = t.txt;
       pb.textContent = 'يا ترى فيها إيه؟ 👀';
     });
     var sp = $('sparks'), h = '', i2;
@@ -725,11 +771,13 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     return { v: 1, stars: st, open: maxOpen };
   }
   function computeDiff() {
-    var seen = loadSeen(), d = { first: false, gain: null, unlock: null }, i;
+    var seen = loadSeen(), d = { first: false, gain: null, unlock: null, done: null }, i;
     if (!seen) { d.first = true; return d; }
+    var ended = loadEnded();
     for (i = 0; i < stations.length; i++) {
       var sl = stations[i].slug, now = starsOf(sl), was = seen.stars[sl] || 0;
       if (now > was) d.gain = { idx: i, was: was, now: now };
+      if (now >= 2 && was < 2 && isDone(i) && ended.indexOf(sl) < 0) d.done = { idx: i };
     }
     var maxNow = -1;
     for (i = 0; i < stations.length; i++) if (isOpen(i)) maxNow = i;
@@ -807,13 +855,52 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
       var m = /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i.exec(h || '');
       var txt = m ? m[1] : '';
       txt = txt.split(/[.،]/)[0].trim();
-      if (txt.length > 92) txt = txt.slice(0, 90) + '…';
+      if (txt.indexOf(nx.title) === 0) txt = txt.slice(nx.title.length).replace(/^[\s—\-:،.]+/, '');
+      if (txt.length > 84) txt = txt.slice(0, 82).replace(/\s+\S*$/, '') + '…';
       teaseCache[nx.slug] = txt;
       cb({ st: nx, txt: txt });
     }).catch(function () { if (!done) { done = true; clearTimeout(to); cb({ st: nx, txt: '' }); } });
   }
 
+  function showEnding(idx, cb) {
+    var el = $('end'), nx = stations[idx + 1];
+    var ended = loadEnded();
+    if (ended.indexOf(stations[idx].slug) < 0) { ended.push(stations[idx].slug); saveEnded(ended); }
+    $('endKicker').textContent = 'وصلت لآخر المحطة ' + ar(idx + 1);
+    if (!nx) {
+      $('endTitle').textContent = 'وصلت لآخر محطة في الرحلة! 🏆';
+      $('endSecret').textContent = 'خلّصت كل المحطات اللي موجودة لحد دلوقتي.';
+      $('endTease').hidden = true;
+      $('endBtn').textContent = 'تمام';
+    } else {
+      $('endTitle').textContent = 'وباب المحطة ' + ar(idx + 2) + ' اتفتح';
+      $('endSecret').textContent = 'بس اللي جواها لسه سر 🤫';
+      $('endTease').hidden = true;
+      $('endBtn').textContent = 'يا ترى فيها إيه؟ 👀';
+      nextTease(idx, function (t) {
+        if (!t) return;
+        $('endTease').hidden = false;
+        $('endTease').querySelector('b').textContent = 'المحطة اللي بعدها: ' + t.st.title;
+        $('endTeaseTxt').textContent = t.txt;
+      });
+    }
+    el.hidden = false;
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    function close(go) {
+      el.classList.remove('on');
+      setTimeout(function () { el.hidden = true; }, 260);
+      var f = cb; cb = null;
+      setTimeout(function () { if (f) f(); if (go && nx) openSheet(idx + 1); }, 280);
+    }
+    $('endBtn').onclick = function () { close(true); };
+    $('endLater').onclick = function () { close(false); };
+  }
+
   function runFx(d) {
+    if (d.done) { showEnding(d.done.idx, function () { runFx2(d); }); return; }
+    runFx2(d);
+  }
+  function runFx2(d) {
     var chest = -1, i;
     for (i = 0; i < stations.length; i++) {
       if (starsOf(stations[i].slug) === 3 && celebrated.indexOf(stations[i].slug) < 0) { chest = i; break; }
