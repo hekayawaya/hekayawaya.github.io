@@ -26,7 +26,9 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 .adv-hero p{color:#3f5654;font-size:15px;line-height:1.75;margin:0 auto 12px;max-width:22em}
 .adv-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:340px;min-height:58px;border:0;border-radius:999px;background:var(--gold);color:#3a2a05;font-family:Baloo,Cairo,sans-serif;font-weight:800;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(233,178,60,.42);animation:advbob 2.6s ease-in-out infinite}
 @keyframes advbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.adv-where{margin:11px 0 0;font-size:14px;font-weight:800;color:#4d6664}
+.adv-progbar{width:100%;max-width:330px;height:11px;border-radius:999px;background:#e6ddc9;margin:13px auto 7px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(14,58,58,.12)}
+.adv-progbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#e9b23c,#f2c25c);transition:width .6s ease}
+.adv-count{margin:0;font-size:14.5px;font-weight:800;color:#3f5654}
 .adv-mapwrap{max-width:560px;margin:0 auto;padding:6px 6px 0}
 .adv-mapwrap svg{display:block;width:100%;height:auto;overflow:visible}
 /* محطة */
@@ -43,7 +45,8 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 .st-halo{animation:advpulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes advpulse{0%,100%{opacity:.28;transform:scale(.9)}50%{opacity:.62;transform:scale(1.06)}}
 .st-here{animation:advbob 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.here-pill{animation:advbob 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.here-pill{animation:advbob 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center;transition:opacity .25s}
+#map.talking .here-pill{opacity:0}
 @media (prefers-reduced-motion:reduce){.adv-go,.st-halo,.st-here,.here-pill{animation:none}}
 /* أوسمة */
 .adv-badges{max-width:560px;margin:6px auto 0;padding:0 14px 10px}
@@ -55,8 +58,24 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 .adv-badge.on{background:var(--gold-soft);border-color:#eccf8f}
 .adv-badge.on .bi{filter:none;opacity:1}
 .adv-badge.on .bt{color:#6b4b06}
-.adv-note{max-width:560px;margin:0 auto;padding:4px 16px 34px;text-align:center;color:#526a68;font-size:13px;font-weight:700;line-height:1.8}
+.adv-note{max-width:330px;margin:10px auto 0;padding:8px 12px;text-align:center;color:#526a68;font-size:12.5px;font-weight:700;line-height:1.7;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px}
 .adv-note b{color:#3f5654}
+/* حركة النجوم والمحطات */
+@keyframes stpop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+.st.gain .st-c{animation:stpop .95s ease}
+@keyframes stflash{0%{opacity:.95;transform:scale(.55)}100%{opacity:0;transform:scale(1.8)}}
+.st .flashring{transform-box:fill-box;transform-origin:center;animation:stflash 1.1s ease-out 2 both}
+@keyframes starnb{0%{transform:scale(0) rotate(-45deg);opacity:0}55%{transform:scale(1.5) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.st-mini.new{transform-box:fill-box;transform-origin:center;animation:starnb .8s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes floatup{0%{opacity:0;transform:translateY(8px)}22%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.pluspop{transform-box:fill-box;transform-origin:center;animation:floatup 2.4s ease-out .35s both}
+@keyframes avain{0%{opacity:0;transform:scale(.55) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.ava{animation:avaout .7s ease 6.5s both}
+.ava-in{transform-box:fill-box;transform-origin:center;animation:avain .45s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes avaout{to{opacity:0}}
+@keyframes talk{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.12)}}
+.avatar.talk .st-here{animation:talk .5s ease-in-out 4}
+@media (prefers-reduced-motion:reduce){.st.gain .st-c,.st .flashring,.st-mini.new,.pluspop,.ava,.ava-in,.avatar.talk .st-here{animation-duration:.01s;animation-delay:0s}}
 /* شيت */
 .sh-back{position:fixed;inset:0;background:rgba(8,30,30,.45);z-index:40}
 .sh{position:fixed;inset-inline:0;bottom:0;z-index:41;background:var(--cream);border-radius:26px 26px 0 0;padding:16px 16px 22px;max-width:560px;margin:0 auto;box-shadow:0 -12px 40px rgba(8,30,30,.28);transform:translateY(102%);transition:transform .22s ease;max-height:92vh;overflow-y:auto}
@@ -75,6 +94,10 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 .sh-alt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;margin-top:10px;border-radius:999px;background:#fff;border:2px solid var(--deep);color:var(--deep);font-family:Baloo,Cairo,sans-serif;font-weight:800;font-size:17px;width:100%;cursor:pointer}
 .sh-alt.on{background:var(--gold);border-color:var(--gold);color:#3a2a05}
 .sh-hint{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#4d6664;text-align:center;line-height:1.7}
+.sh-next{margin:8px 0 0;font-size:13px;font-weight:800;color:#8a6a1f;text-align:center;line-height:1.6}
+.tease{margin:0 0 14px;padding:10px 12px;border-radius:14px;background:#fffaf0;border:1px solid #eccf8f;text-align:start}
+.tease b{display:block;font-size:12px;color:#8a6a1f;margin-bottom:2px}
+.tease span{display:block;font-size:14px;font-weight:800;color:#3f5654;line-height:1.6}
 /* التحدي */
 .qz-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .qz-dots{display:flex;gap:5px;margin-inline-start:6px}
@@ -128,7 +151,9 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     <h1>🌞 رحلة كنوز المعرفة</h1>
     <p>امشي مع «آية» من محطة لمحطة: اسمع القصة 🎧 واقراها 📖، والمحطة اللي بعدها تفتح.</p>
     <button class="adv-go" id="goBtn" type="button">يلا نبدأ الرحلة</button>
-    <p class="adv-where" id="progLine"></p>
+    <div class="adv-progbar" role="progressbar" aria-labelledby="progLine"><i id="barFill"></i></div>
+    <p class="adv-count" id="progLine">أنهيت ٠ من ٣٢ قصة</p>
+    <p class="adv-note">نجومك محفوظة <b>على الجهاز ده وعلى المتصفح ده بس</b>. لو مسحت بيانات المتصفح أو غيّرت الجهاز، النجوم هتتمسح.</p>
   </div>
 
   <div class="adv-mapwrap" id="mapwrap">
@@ -140,7 +165,6 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     <div class="adv-brow" id="badges"></div>
   </section>
 
-  <p class="adv-note">نجومك محفوظة <b>على الجهاز ده وعلى المتصفح ده بس</b>. لو مسحت بيانات المتصفح أو غيّرت الجهاز، النجوم هتتمسح.</p>
 </main>
 
 <div class="sh-back" id="shBack" hidden></div>
@@ -153,6 +177,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   <a class="sh-main" id="shMain" href="#">افتح القصة</a>
   <button class="sh-alt" id="shQuizBtn" type="button">🎯 التحدي</button>
   <p class="sh-hint" id="shHint"></p>
+  <p class="sh-next" id="shNext"></p>
 </div>
 
 <div class="sh" id="quizSheet" role="dialog" aria-modal="true" aria-labelledby="qzQ" hidden>
@@ -183,6 +208,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     </svg>
     <h2 id="partyTitle">برافو! جمعت الـ٣ نجوم</h2>
     <p id="partySub">المحطة دي بقت كاملة.</p>
+    <div class="tease" id="partyTease" hidden><b>المحطة اللي بعدها</b><span id="partyTeaseTxt"></span></div>
     <button class="pb" id="partyBtn" type="button">يلا نكمّل</button>
   </div>
 </div>
@@ -220,6 +246,9 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   function save() { try { localStorage.setItem(PKEY, JSON.stringify(data)); } catch (e) {} }
   function loadCel() { try { var a = JSON.parse(localStorage.getItem(CKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function saveCel() { try { localStorage.setItem(CKEY, JSON.stringify(celebrated)); } catch (e) {} }
+  var SKEY = 'hekaya_adv_seen_v1';
+  function loadSeen() { try { var o = JSON.parse(localStorage.getItem(SKEY) || 'null'); return (o && o.stars) ? o : null; } catch (e) { return null; } }
+  function saveSeen(o) { try { localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} }
   function rec(slug) { return data[slug] || {}; }
   function flags(slug) {
     var r = rec(slug);
@@ -371,7 +400,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 
     /* آية (اليعسوب) جنب المحطة الحالية */
     var fx = cp.x + (cp.x >= 180 ? -46 : 46), fy = cp.y - 26;
-    s += '<g transform="translate(' + fx + ',' + fy + ')" aria-hidden="true">'
+    s += '<g class="avatar" transform="translate(' + fx + ',' + fy + ')" aria-hidden="true">'
       + '<circle r="14" fill="#fff7d6" opacity=".7"/>'
       + '<g class="st-here">'
       + '<ellipse cx="-8" cy="-3" rx="5.5" ry="4" fill="#ffe28a" opacity=".85"/><ellipse cx="8" cy="-3" rx="5.5" ry="4" fill="#ffe28a" opacity=".85"/>'
@@ -419,9 +448,9 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     if (got === 0) { go.textContent = 'يلا نبدأ الرحلة'; }
     else if (doneN === stations.length) { go.textContent = 'شوف الرحلة كاملة 🏆'; }
     else { go.textContent = 'كمّل من آخر محطة'; }
-    $('progLine').textContent = got === 0
-      ? 'أول محطة مفتوحة ومستنياك.'
-      : 'وصلت للمحطة ' + ar(current + 1) + ' — ' + stations[current].title + '، وجمعت ' + ar(got) + ' نجمة.';
+    $('progLine').textContent = 'أنهيت ' + ar(doneN) + ' من ' + ar(stations.length) + ' قصة';
+    var bar = $('barFill');
+    if (bar) bar.style.width = (stations.length ? Math.round(doneN / stations.length * 100) : 0) + '%';
 
     var ms = [[3, '🧭', 'المستكشف'], [10, '🎁', 'صندوق المفاجآت'], [25, '📚', 'القاري الذكي'], [50, '🏅', 'بطل الحكايات']];
     var bh = '';
@@ -460,6 +489,8 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     else if (!f.quiz) hint = 'المحطة خلصت واللي بعدها اتفتح 🎉 فاضل نجمة التحدي لو حبيت.';
     else hint = 'المحطة دي كاملة: ٣ نجوم ⭐';
     $('shHint').textContent = hint;
+    var nx = stations[i + 1];
+    $('shNext').textContent = nx ? 'المحطة اللي بعدها: ' + nx.title : 'دي آخر محطة في الرحلة 🏆';
 
     sheet.hidden = false; back.hidden = false;
     requestAnimationFrame(function () { sheet.classList.add('open'); });
@@ -637,14 +668,25 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   }
 
   /* ---------- احتفال الصندوق ---------- */
-  var party = $('party');
-  function celebrate(slug) {
+  var party = $('party'), partyCb = null;
+  function celebrate(slug, cb) {
+    partyCb = cb || null;
     var cel = loadCel();
     if (cel.indexOf(slug) < 0) { cel.push(slug); celebrated = cel; saveCel(); }
     var allDone = true;
     for (var i = 0; i < stations.length; i++) if (!isDone(i)) { allDone = false; break; }
     $('partyTitle').textContent = allDone ? 'خلصت الرحلة كلها! 🏆' : 'برافو! جمعت الـ٣ نجوم';
     $('partySub').textContent = allDone ? 'كل المحطات خلصت وجمعت كل النجوم.' : 'المحطة دي بقت كاملة: سمعت، قريت، وجاوبت صح.';
+    var pIdx = -1, pi;
+    for (pi = 0; pi < stations.length; pi++) if (stations[pi].slug === slug) { pIdx = pi; break; }
+    var pt = $('partyTease'), ptt = $('partyTeaseTxt'), pb = $('partyBtn');
+    pt.hidden = true; pb.textContent = 'يلا نكمّل';
+    nextTease(pIdx, function (t) {
+      if (!t) return;
+      pt.hidden = false;
+      ptt.textContent = t.st.title + (t.txt ? ' — ' + t.txt : '');
+      pb.textContent = 'يا ترى فيها إيه؟ 👀';
+    });
     var sp = $('sparks'), h = '', i2;
     for (i2 = 0; i2 < 7; i2++) {
       var ang = -Math.PI / 2 + (i2 - 3) * 0.42, dx = Math.round(Math.cos(ang) * 52), dy = Math.round(Math.sin(ang) * 46) - 10;
@@ -658,6 +700,8 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   $('partyBtn').addEventListener('click', function () {
     party.classList.remove('on');
     setTimeout(function () { party.hidden = true; }, 250);
+    var f = partyCb; partyCb = null;
+    if (f) setTimeout(f, 280);
   });
 
   /* ---------- توست ---------- */
@@ -669,27 +713,150 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     setTimeout(function () { if (my === tTok) tEl.classList.remove('on'); }, 2800);
   }
 
+  /* ---------- حركة الطفل: آية بتتكلم، النجوم بتنور، المحطة بتفتح ---------- */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  function snapshotSeen() {
+    var st = {}, maxOpen = -1, i;
+    for (i = 0; i < stations.length; i++) {
+      st[stations[i].slug] = starsOf(stations[i].slug);
+      if (isOpen(i)) maxOpen = i;
+    }
+    return { v: 1, stars: st, open: maxOpen };
+  }
+  function computeDiff() {
+    var seen = loadSeen(), d = { first: false, gain: null, unlock: null }, i;
+    if (!seen) { d.first = true; return d; }
+    for (i = 0; i < stations.length; i++) {
+      var sl = stations[i].slug, now = starsOf(sl), was = seen.stars[sl] || 0;
+      if (now > was) d.gain = { idx: i, was: was, now: now };
+    }
+    var maxNow = -1;
+    for (i = 0; i < stations.length; i++) if (isOpen(i)) maxNow = i;
+    if (maxNow > (typeof seen.open === 'number' ? seen.open : -1)) d.unlock = maxNow;
+    return d;
+  }
+  function scrollToIdx(i) {
+    var a = document.querySelector('a.st[data-i="' + i + '"]');
+    if (a) { try { a.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { a.scrollIntoView(); } }
+  }
+  function popStars(d) {
+    var a = document.querySelector('a.st[data-slug="' + stations[d.gain.idx].slug + '"]');
+    if (!a) return;
+    a.classList.add('gain');
+    var minis = a.querySelectorAll('path.st-mini'), k;
+    for (k = 0; k < minis.length; k++) {
+      if (k >= d.gain.was && k < d.gain.now) {
+        minis[k].classList.add('new');
+        minis[k].style.animationDelay = (0.12 + (k - d.gain.was) * 0.24).toFixed(2) + 's';
+      }
+    }
+    var p = pos(d.gain.idx), gained = d.gain.now - d.gain.was;
+    var outer = document.createElementNS(SVGNS, 'g');
+    outer.setAttribute('transform', 'translate(' + p.x + ',' + (p.y - 36) + ')');
+    var inner = document.createElementNS(SVGNS, 'g');
+    inner.setAttribute('class', 'pluspop');
+    inner.innerHTML = '<text text-anchor="middle" font-family="Cairo,sans-serif" font-size="13.5" font-weight="800" fill="#b8860b">+' + ar(gained) + ' ⭐</text>';
+    outer.appendChild(inner);
+    a.appendChild(outer);
+  }
+  function flashUnlock(i) {
+    var a = document.querySelector('a.st[data-i="' + i + '"]');
+    if (!a || a.querySelector('.flashring')) return;
+    var p = pos(i);
+    var c = document.createElementNS(SVGNS, 'circle');
+    c.setAttribute('class', 'flashring');
+    c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', '26');
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#ffe08a'); c.setAttribute('stroke-width', '6');
+    a.insertBefore(c, a.firstChild);
+  }
+  function speak(text, idx) {
+    var p = pos(idx), lines = String(text).split('\n'), i, maxLen = 0;
+    for (i = 0; i < lines.length; i++) maxLen = Math.max(maxLen, lines[i].length);
+    var w = Math.min(216, Math.max(104, maxLen * 6.5 + 26));
+    var h = 20 + lines.length * 16;
+    var fx = p.x + (p.x >= 180 ? -46 : 46), fy = p.y - 26;
+    var cx = Math.max(w / 2 + 6, Math.min(354 - w / 2, fx));
+    var cy = Math.max(h / 2 + 8, fy - 20 - h / 2);
+    var t = '';
+    for (i = 0; i < lines.length; i++) t += '<tspan x="0" dy="' + (i ? 16 : 0) + '">' + esc(lines[i]) + '</tspan>';
+    var g = document.createElementNS(SVGNS, 'g');
+    g.setAttribute('class', 'ava');
+    g.setAttribute('transform', 'translate(' + cx + ',' + cy + ')');
+    g.innerHTML = '<g class="ava-in">'
+      + '<rect x="' + (-w / 2) + '" y="' + (-h / 2) + '" width="' + w + '" height="' + h + '" rx="14" fill="#ffffff" stroke="#e9b23c" stroke-width="2"/>'
+      + '<text text-anchor="middle" font-family="Cairo,sans-serif" font-size="11.5" font-weight="800" fill="#3f5654" y="' + (-h / 2 + 15) + '">' + t + '</text>'
+      + '<path d="M-6 ' + (h / 2) + ' L0 ' + (h / 2 + 9) + ' L6 ' + (h / 2) + ' Z" fill="#ffffff" stroke="#e9b23c" stroke-width="2" stroke-linejoin="round"/>'
+      + '</g>';
+    $('map').appendChild(g);
+    $('map').classList.add('talking');
+    var av = $('map').querySelector('.avatar');
+    if (av) av.classList.add('talk');
+    setTimeout(function () { $('map').classList.remove('talking'); }, 6800);
+  }
+  var teaseCache = {};
+  function nextTease(idx, cb) {
+    var nx = stations[idx + 1];
+    if (!nx) { cb(null); return; }
+    if (typeof teaseCache[nx.slug] === 'string') { cb({ st: nx, txt: teaseCache[nx.slug] }); return; }
+    var done = false;
+    var to = setTimeout(function () { if (!done) { done = true; cb({ st: nx, txt: '' }); } }, 2500);
+    fetch(nx.href).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      if (done) return;
+      done = true; clearTimeout(to);
+      var m = /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i.exec(h || '');
+      var txt = m ? m[1] : '';
+      txt = txt.split(/[.،]/)[0].trim();
+      if (txt.length > 92) txt = txt.slice(0, 90) + '…';
+      teaseCache[nx.slug] = txt;
+      cb({ st: nx, txt: txt });
+    }).catch(function () { if (!done) { done = true; clearTimeout(to); cb({ st: nx, txt: '' }); } });
+  }
+
+  function runFx(d) {
+    var chest = -1, i;
+    for (i = 0; i < stations.length; i++) {
+      if (starsOf(stations[i].slug) === 3 && celebrated.indexOf(stations[i].slug) < 0) { chest = i; break; }
+    }
+    if (chest >= 0) { celebrate(stations[chest].slug, function () { afterFx(d); }); return; }
+    afterFx(d);
+  }
+  function afterFx(d) {
+    if (d.first) { speak('أهلاً! أنا آية 😊\nدوس على المحطة ١', 0); return; }
+    if (d.gain) {
+      scrollToIdx(d.gain.idx);
+      popStars(d);
+      var gained = d.gain.now - d.gain.was;
+      var msg = gained === 1 ? 'برافو! خدت نجمة ⭐' : 'برافو! خدت نجمتين ⭐⭐';
+      if (d.unlock != null) msg += '\nالجاية: ' + stations[d.unlock].title + ' 👀';
+      else if (d.unlock != null) msg += '\nوالمحطة ' + ar(d.unlock + 1) + ' فتحت 🎉';
+      speak(msg, d.gain.idx);
+      if (d.unlock != null) setTimeout(function () { flashUnlock(d.unlock); }, 700);
+    } else if (d.unlock != null) {
+      scrollToIdx(d.unlock);
+      flashUnlock(d.unlock);
+      speak('المحطة ' + ar(d.unlock + 1) + ' فتحت!\nيلا بينا 🎉', d.unlock);
+    }
+  }
+
   /* ---------- الإقلاع ---------- */
   function boot(list) {
     stations = list && list.length ? list : fallbackList();
     data = load(); celebrated = loadCel();
     paint(); render();
 
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { data = load(); paint(); render(); pendingParty(); } });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { data = load(); paint(); render(); pendingParty(); } });
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      data = load(); paint(); render();
+      var d2 = computeDiff(); saveSeen(snapshotSeen()); runFx(d2);
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { data = load(); paint(); render(); } });
 
+    var d = computeDiff();
+    saveSeen(snapshotSeen());
     var hm = /^#m(\d+)$/.exec(location.hash || '');
     if (hm) { var hi = Math.min(stations.length - 1, Math.max(0, parseInt(hm[1], 10) - 1)); if (isOpen(hi)) openSheet(hi); }
-    pendingParty();
-  }
-
-  /* لو الطفل جمع الـ٣ نجوم وهو بره الخريطة، نحتفل أول ما يرجع */
-  function pendingParty() {
-    var cel = loadCel(), i;
-    for (i = 0; i < stations.length; i++) {
-      var sl = stations[i].slug;
-      if (starsOf(sl) === 3 && cel.indexOf(sl) < 0) { celebrate(sl); return; }
-    }
+    else runFx(d);
   }
 
   if (window.fetch && location.protocol !== 'file:') {
