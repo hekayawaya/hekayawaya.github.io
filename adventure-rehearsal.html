@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بروفة المغامرة — حكاية وآية</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-apple-system,sans-serif}
+#bar{position:fixed;inset:0 0 auto 0;height:36px;display:flex;align-items:center;gap:5px;background:#0b2b3a;color:#cdece9;z-index:30;padding:0 5px;box-sizing:border-box}
+#bar .mid{flex:1;min-width:0;text-align:center;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eafff9}
+#bar button,#bar a.act{background:rgba(255,255,255,.13);border:0;color:#eafff9;font:inherit;font-size:13px;font-weight:800;border-radius:9px;padding:5px 9px;cursor:pointer;text-decoration:none;line-height:1}
+#bar .off{opacity:.35;pointer-events:none}
+#frame{position:fixed;inset:36px 0 0 0;width:100%;border:0;background:#fff}
+#pick{position:fixed;inset:36px 0 0 0;z-index:40;background:#0b2b3a;overflow:auto;padding:10px;display:none;grid-template-columns:1fr 1fr;gap:8px;box-sizing:border-box}
+#pick.on{display:grid}
+#pick a{display:block;background:rgba(255,255,255,.1);color:#eafff9;text-decoration:none;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:800;line-height:1.35}
+#pick a.here{background:#e9b23c;color:#3a2a05}
+#pick a b{display:block;font-size:10.5px;opacity:.75;font-weight:800}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="bPick" type="button" aria-label="كل المحطات">☰</button>
+  <button id="bPrev" type="button" aria-label="المحطة السابقة">›</button>
+  <span class="mid" id="mid">بروفة</span>
+  <button id="bNext" type="button" aria-label="المحطة التالية">‹</button>
+  <a class="act" href="adventure-preview.html">الخريطة</a>
+</div>
+<iframe id="frame" title="صفحة القصة" allow="autoplay; fullscreen"></iframe>
+<div id="pick"></div>
+<script>
+(function () {
+  var CSS = [
+    'body{padding-bottom:70px}',
+    '.advdock{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}',
+    '.advdock .d{display:flex;align-items:center;gap:9px;background:#0e3a3a;color:#fff;border-radius:999px;padding:8px 15px;box-shadow:0 12px 30px rgba(8,30,30,.35);font-family:Cairo,sans-serif;font-weight:800;font-size:13px}',
+    '.advdock .s{width:25px;height:25px}',
+    '.advdock .s path{fill:#2c5352;stroke:#4d6f6d;stroke-width:1.6;transition:fill .3s,stroke .3s}',
+    '.advdock .s.on path{fill:#ffd977;stroke:#e9b23c}',
+    '.advdock .s.pop{animation:apop .6s cubic-bezier(.3,1.5,.5,1)}',
+    '@keyframes apop{0%{transform:scale(.55)}55%{transform:scale(1.4)}100%{transform:scale(1)}}',
+    '.advtoast{position:fixed;inset-inline:0;bottom:74px;z-index:61;display:flex;justify-content:center;pointer-events:none;padding:0 14px}',
+    '.advtoast span{background:#fff;color:#0e3a3a;border:2px solid #e9b23c;font-family:Cairo,sans-serif;font-weight:800;font-size:14.5px;padding:10px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(8,30,30,.25);opacity:0;transform:translateY(8px);transition:.22s}',
+    '.advtoast.on span{opacity:1;transform:none}',
+    '.advcliff{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 34%,#14a89f 0%,#0b5d5a 58%,#073b39 100%);opacity:0;transition:opacity .3s;overflow:auto}',
+    '.advcliff.on{opacity:1}',
+    '.advcliff[hidden]{display:none}',
+    '.advcliff .c{max-width:332px;text-align:center;color:#fff;font-family:Cairo,sans-serif;margin:auto}',
+    '.advcliff .k{font-size:13.5px;font-weight:800;color:#9fe8e2;margin:0 0 6px}',
+    '.advcliff h2{font-size:23px;line-height:1.35;margin:0 0 8px;color:#fff}',
+    '.advcliff .sec{font-size:15px;font-weight:800;color:#ffe08a;margin:0 0 10px}',
+    '.advcliff .key{width:100px;height:100px;display:block;margin:0 auto 8px}',
+    '.advcliff .key .g{animation:apop 1.6s ease-in-out infinite}',
+    '.advcliff .t{background:rgba(255,255,255,.14);border:2px solid rgba(255,224,138,.55);border-radius:16px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.6;margin:0 0 12px}',
+    '.advcliff a.go{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:#e9b23c;color:#3a2a05;font-weight:800;font-size:17px;text-decoration:none}',
+    '.advcliff button.skip{display:block;width:100%;margin-top:8px;background:none;border:0;color:#cdece9;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;padding:10px;cursor:pointer}'
+  ].join('\n');
+
+  var STAR = '<svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9Z" stroke-linejoin="round"/></svg>';
+  var KEY = '<svg class="key" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#ffe08a" stroke-width="2" opacity=".55"/><circle class="g" cx="60" cy="60" r="34" fill="#ffe9a8" opacity=".35"/><g transform="translate(2 2) rotate(-38 60 60)" stroke="#ffd977" stroke-width="8.5" fill="none" stroke-linecap="round"><circle cx="42" cy="42" r="13"/><path d="M51 51l24 24"/><path d="M66 66l9-9M74 74l8-8"/></g></svg>';
+
+  var FB = [['nuh','نوح والسفينة'],['hud','هود وقوم عاد'],['salih','صالح والناقة'],['ibrahim','إبراهيم والنار'],['yusuf','يوسف والبئر'],['yusuf2','يوسف في السجن'],['ayyub','أيوب والصبر'],['yunus','يونس والحوت'],['musafirawn','موسى والبحر'],['dawudjalut','داود وجالوت'],['sulayman','سليمان والنملة'],['bilqis','بلقيس والهدهد'],['zakariyya','زكريا ودعاؤه'],['maryam','مريم والنخلة'],['idris','إدريس الصدّيق'],['ilyas','إلياس وصنم بعل'],['yahya','يحيى والحكمة'],['alfil','أصحاب الفيل'],['alkahf','أصحاب الكهف'],['jannatain','أصحاب الجنتين'],['qarun','قارون والكنز'],['lukman','لقمان وابنه'],['ummmusa','أم موسى والنهر'],['dhulqarnayn','ذو القرنين والسدّ'],['adam','آدم وأول بداية'],['shuayb','شعيب والميزان'],['ismail','إسماعيل والكبش'],['musakhidr','موسى ورحلة الصبر'],['isa','عيسى وكلام المهد'],['baqara','بقرة بني إسرائيل'],['sabt','أصحاب السبت'],['isa2','مائدة من السما']];
+
+  var S = [], idx = 0, ifr = document.getElementById('frame');
+  var mid = document.getElementById('mid'), bPrev = document.getElementById('bPrev'), bNext = document.getElementById('bNext');
+  var pick = document.getElementById('pick'), UI = null, tok = 0, shownCliff = false;
+  var qs = new URLSearchParams(location.search);
+  var wantQuiz = qs.get('q') === '1';
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+
+  function parse(h) {
+    var out = [], parts = String(h || '').split('<a class="station"').slice(1), i, c, href, slug, aria, t;
+    for (i = 0; i < parts.length; i++) {
+      c = parts[i];
+      href = (c.match(/href="([^"]+)"/) || [])[1] || '';
+      slug = (c.match(/data-slug="([^"]+)"/) || [])[1] || '';
+      aria = (c.match(/aria-label="([^"]*)"/) || [])[1] || '';
+      if (!slug) continue;
+      t = aria.replace(/^قصة\s+/, '').trim() || slug;
+      out.push({ slug: slug, title: t, href: href || ('stories/' + slug + '.html') });
+    }
+    return out;
+  }
+
+  function build(list) {
+    S = list && list.length > 1 ? list : FB.map(function (x) { return { slug: x[0], title: x[1], href: 'stories/' + x[0] + '.html' }; });
+    var want = qs.get('s') || S[0].slug, i = -1, k;
+    for (k = 0; k < S.length; k++) { if (S[k].slug === want) { i = k; break; } }
+    if (i < 0) i = 0;
+    pick.innerHTML = S.map(function (st, n) {
+      return '<a href="adventure-rehearsal.html?s=' + encodeURIComponent(st.slug) + '"' + (n === i ? ' class="here"' : '') + '><b>محطة ' + ar(n + 1) + '</b>' + st.title + '</a>';
+    }).join('');
+    show(i);
+  }
+
+  function show(i) {
+    idx = Math.max(0, Math.min(S.length - 1, i));
+    var st = S[idx];
+    mid.textContent = 'بروفة · محطة ' + ar(idx + 1) + ' من ' + ar(S.length) + ' · ' + st.title;
+    bPrev.className = idx === 0 ? 'off' : '';
+    bNext.className = idx === S.length - 1 ? 'off' : '';
+    UI = null; shownCliff = false;
+    try { history.replaceState(null, '', 'adventure-rehearsal.html?s=' + encodeURIComponent(st.slug)); } catch (e) {}
+    ifr.src = st.href;
+  }
+
+  /* ---------- الحقن جوه صفحة القصة الحقيقية (من غير أي تعديل على الملف نفسه) ---------- */
+  function inject() {
+    var d;
+    try { d = ifr.contentDocument; } catch (e) { return; }
+    if (!d || !d.body || !d.head) return;
+    if (d.getElementById('advDock')) return;
+    var st = S[idx], nx = S[idx + 1];
+
+    var sty = d.createElement('style'); sty.textContent = CSS; d.head.appendChild(sty);
+    d.body.style.paddingBottom = '70px';
+
+    var dock = d.createElement('div');
+    dock.className = 'advdock'; dock.id = 'advDock'; dock.setAttribute('aria-live', 'polite');
+    dock.innerHTML = '<div class="d"><span id="advDockTxt">نجوم المحطة</span>' + STAR + STAR + STAR + '</div>';
+    d.body.appendChild(dock);
+
+    var toast = d.createElement('div');
+    toast.className = 'advtoast'; toast.id = 'advToast';
+    toast.innerHTML = '<span></span>';
+    d.body.appendChild(toast);
+
+    var cliff = d.createElement('div');
+    cliff.className = 'advcliff'; cliff.id = 'advCliff'; cliff.hidden = true;
+    cliff.setAttribute('role', 'dialog'); cliff.setAttribute('aria-modal', 'true');
+    cliff.innerHTML = '<div class="c">'
+      + '<p class="k">خلصت المحطة ' + ar(idx + 1) + '</p>'
+      + '<h2>' + (nx ? 'يا ترى المحطة اللي بعدها فيها إيه؟' : 'وصلت لآخر محطة في الرحلة! 🏆') + '</h2>'
+      + KEY
+      + '<p class="sec">' + (nx ? 'بس اللي جواها لسه سر 🤫' : 'كمّلت كل المحطات اللي موجودة لحد دلوقتي.') + '</p>'
+      + (nx ? '<div class="t" id="advCliffT">المحطة اللي بعدها: ' + nx.title + '</div>' : '')
+      + (nx ? '<a class="go" target="_top" href="adventure-rehearsal.html?s=' + encodeURIComponent(nx.slug) + '">يا ترى فيها إيه؟ 👀</a>' : '')
+      + '<button class="skip" id="advCliffSkip" type="button">تخطي ⏭</button>'
+      + '</div>';
+    d.body.appendChild(cliff);
+
+    UI = {
+      d: d,
+      slots: [].slice.call(d.querySelectorAll('#advDock .s')),
+      txt: d.getElementById('advDockTxt'),
+      toast: toast, tEl: toast.firstElementChild,
+      cliff: cliff, key: 'hekaya_adv_cliff_' + st.slug
+    };
+
+    d.getElementById('advCliffSkip').addEventListener('click', function () {
+      cliff.classList.remove('on'); setTimeout(function () { cliff.hidden = true; }, 250);
+    });
+
+    try { if (localStorage.getItem(UI.key) === '1') shownCliff = true; } catch (e) {}
+
+    if (nx) tease(nx, function (txt) {
+      var t = d.getElementById('advCliffT');
+      if (t && txt) t.textContent = nx.title + ' — ' + txt;
+    });
+
+    if (wantQuiz) {
+      setTimeout(function () {
+        var q = d.getElementById('quiz');
+        if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 900);
+    }
+    paint(false);
+  }
+
+  function tease(nx, cb) {
+    var done = false, to = setTimeout(function () { if (!done) { done = true; cb(''); } }, 2500);
+    fetch(nx.href).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      if (done) return; done = true; clearTimeout(to);
+      var m = /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i.exec(h || '');
+      var txt = m ? m[1] : '';
+      txt = txt.split(/[.،]/)[0].trim();
+      if (txt.indexOf(nx.title) === 0) txt = txt.slice(nx.title.length).replace(/^[\s—\-:،.]+/, '');
+      if (txt.length > 84) txt = txt.slice(0, 82).replace(/\s+\S*$/, '') + '…';
+      cb(txt);
+    }).catch(function () { if (!done) { done = true; clearTimeout(to); cb(''); } });
+  }
+
+  function rec() {
+    try {
+      var all = JSON.parse(localStorage.getItem('hekaya_progress_v1') || '{}');
+      return all[S[idx].slug] || {};
+    } catch (e) { return {}; }
+  }
+
+  function toast(msg) {
+    if (!UI) return;
+    var my = ++tok;
+    UI.tEl.textContent = msg; UI.toast.classList.add('on');
+    setTimeout(function () { if (my === tok) UI.toast.classList.remove('on'); }, 2600);
+  }
+
+  function showCliff() {
+    if (!UI || shownCliff) return;
+    shownCliff = true;
+    try { localStorage.setItem(UI.key, '1'); } catch (e) {}
+    UI.cliff.hidden = false;
+    requestAnimationFrame(function () { UI.cliff.classList.add('on'); });
+  }
+
+  var wasReady = false;
+  function paint(announce) {
+    if (!UI) return;
+    var r = rec(), on = [!!r.listened, !!r.read, (r.quiz || 0) > 0], i, gained = [];
+    for (i = 0; i < 3; i++) {
+      if (on[i] && !UI.slots[i].classList.contains('on')) {
+        UI.slots[i].classList.add('on');
+        if (announce) { UI.slots[i].classList.add('pop'); gained.push(i); }
+      }
+    }
+    if (gained.length) {
+      var names = ['خدت نجمة الاستماع ⭐', 'خدت نجمة القراءة ⭐', 'خدت نجمة التحدي ⭐'];
+      toast(names[gained[gained.length - 1]]);
+      if (r.listened && r.read) { UI.txt.textContent = 'نجومك'; setTimeout(showCliff, 1500); }
+    }
+    var ready = !!(r.listened && r.read);
+    if (ready && !wasReady) setTimeout(showCliff, 900);
+    wasReady = ready;
+  }
+
+  ifr.addEventListener('load', function () { setTimeout(inject, 60); });
+  setInterval(function () { paint(true); }, 450);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(true); });
+
+  bPrev.addEventListener('click', function () { if (idx > 0) show(idx - 1); });
+  bNext.addEventListener('click', function () { if (idx < S.length - 1) show(idx + 1); });
+  document.getElementById('bPick').addEventListener('click', function () { pick.classList.toggle('on'); });
+  pick.addEventListener('click', function (e) { if (e.target.tagName === 'A') { /* full nav */ } });
+
+  fetch('map.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) { build(parse(h)); }).catch(function () { build(null); });
+})();
+</script>
+</body>
+</html>
