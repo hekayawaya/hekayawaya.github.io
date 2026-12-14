@@ -490,9 +490,10 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 
     $('starChip').textContent = '⭐ ' + ar(got) + ' / ' + ar(total);
     var go = $('goBtn');
-    if (got === 0) { go.textContent = 'يلا نبدأ الرحلة'; }
-    else if (doneN === stations.length) { go.textContent = 'شوف الرحلة كاملة 🏆'; }
-    else { go.textContent = 'كمّل من آخر محطة'; }
+    if (doneN === stations.length && stations.length) { go.textContent = 'شوف الرحلة كاملة 🏆'; }
+    else if (doneN > 0) { go.textContent = 'كمّل من آخر محطة'; }
+    else if (got > 0) { go.textContent = 'كمّل المحطة ' + ar(current + 1); }
+    else { go.textContent = 'يلا نبدأ الرحلة'; }
     $('progLine').textContent = 'أنهيت ' + ar(doneN) + ' من ' + ar(stations.length) + ' قصة';
     var bar = $('barFill');
     if (bar) bar.style.width = (stations.length ? Math.round(doneN / stations.length * 100) : 0) + '%';
