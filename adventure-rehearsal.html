@@ -234,6 +234,9 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
   document.getElementById('bPick').addEventListener('click', function () { pick.classList.toggle('on'); });
   pick.addEventListener('click', function (e) { if (e.target.tagName === 'A') { /* full nav */ } });
 
+  /* خطاف للاختبار الآلي (صفحة بروفة noindex) */
+  window.__reh = { show: show, list: function () { return S; }, idx: function () { return idx; } };
+
   fetch('map.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) { build(parse(h)); }).catch(function () { build(null); });
 })();
 </script>
