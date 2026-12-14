@@ -233,6 +233,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     <p id="partySub">المحطة دي بقت كاملة.</p>
     <div class="tease" id="partyTease" hidden><b>المحطة اللي بعدها</b><span id="partyTeaseTxt"></span></div>
     <button class="pb" id="partyBtn" type="button">يلا نكمّل</button>
+    <button class="end-later" id="partySkip" type="button">تخطي ⏭</button>
   </div>
 </div>
 
@@ -252,7 +253,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     <p class="end-secret" id="endSecret">بس اللي جواها لسه سر 🤫</p>
     <div class="end-tease" id="endTease" hidden><b>المحطة اللي بعدها</b><span id="endTeaseTxt"></span></div>
     <button class="pb" id="endBtn" type="button">يا ترى فيها إيه؟ 👀</button>
-    <button class="end-later" id="endLater" type="button">بعدين</button>
+    <button class="end-later" id="endLater" type="button">تخطي ⏭</button>
   </div>
 </div>
 
@@ -283,6 +284,9 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   ];
 
   var stations = [], data = {}, celebrated = [], current = 0, QUIZ = null, quizState = null;
+  /* نسخة تجريبية لصفحة القصة — المحطة ١ بس دلوقتي */
+  var STORY_TEST = { nuh: 'stories/nuh-adventure.html' };
+  function storyHref(st) { return STORY_TEST[st.slug] || st.href; }
 
   /* ---------- الحفظ ---------- */
   function load() { try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -412,7 +416,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
       var fill = done ? 'url(#ggold)' : (open ? base : '#c3cfcd');
       var stroke = done ? '#b8860b' : (open ? '#0b2b3a' : '#a3b1af');
       var cls = 'st ' + (done ? 'done' : (open ? 'open' : 'lock'));
-      s += '<a class="' + cls + '" href="' + esc(open ? st.href : '#') + '" data-i="' + i + '" data-slug="' + esc(st.slug) + '" aria-label="' + (open ? 'محطة ' + ar(i + 1) + ': ' + esc(st.title) : 'محطة ' + ar(i + 1) + ' مقفولة: ' + esc(st.title)) + '">';
+      s += '<a class="' + cls + '" href="' + esc(open ? storyHref(st) : '#') + '" data-i="' + i + '" data-slug="' + esc(st.slug) + '" aria-label="' + (open ? 'محطة ' + ar(i + 1) + ': ' + esc(st.title) : 'محطة ' + ar(i + 1) + ' مقفولة: ' + esc(st.title)) + '">';
       if (open && !done) s += '<circle class="st-halo" cx="' + p.x + '" cy="' + p.y + '" r="31" fill="#ffe9a8"/>';
       if (done) s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="28" fill="#ffe9a8" opacity=".55"/>';
       s += '<circle class="st-c" cx="' + p.x + '" cy="' + p.y + '" r="24" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5" filter="url(#gsh)"/>';
@@ -471,7 +475,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
         var idx = +this.getAttribute('data-i');
         if (!isOpen(idx)) {
           ev.preventDefault();
-          toast('المحطة دي لسه مقفولة 😊 خلّص المحطة ' + ar(current + 1) + ' الأول');
+          toast('المحطة دي لسه مستخبية 🌙 خلّص المحطة ' + ar(current + 1) + ' وهتلاقي بابها اتفتح');
           return;
         }
         ev.preventDefault();
@@ -521,7 +525,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
       rows += '<li class="' + (on ? 'on' : '') + '"><span class="ico">' + ROWS[k].ico + '</span><span>' + ROWS[k].t + '</span><span class="v">' + (on ? '⭐ خدتها' : 'لسه') + '</span></li>';
     }
     $('shStars').innerHTML = rows;
-    $('shMain').href = st.href;
+    $('shMain').href = storyHref(st);
     $('shMain').textContent = (f.read && f.listened) ? 'افتح القصة تاني' : 'افتح القصة';
     var qb = $('shQuizBtn');
     qb.textContent = f.quiz ? '🎯 العب التحدي تاني' : '🎯 التحدي';
@@ -585,7 +589,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     var st = stations[i];
     loadQuizData().then(function (q) {
       var qs = q && q[st.slug];
-      if (!qs || !qs.length) { location.href = st.href + '#quiz'; return; }
+      if (!qs || !qs.length) { location.href = storyHref(st) + '#quiz'; return; }
       startQuiz(i, qs);
     });
   }
@@ -697,7 +701,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     var qzOk = (r.quiz || 0) > 0;
     var box = $('qzOpts');
     box.innerHTML = '<p class="qz-fb ' + (qzOk ? 'good' : 'hint') + '" style="font-size:17px;min-height:0">'
-      + (qzOk ? 'نتيجتك ' + ar(S.score) + ' من ' + ar(S.qs.length) + ' — خدت نجمة التحدي 🎯' : 'نتيجتك ' + ar(S.score) + ' من ' + ar(S.qs.length) + '. محاولة حلوة، جرّب تاني بعدين 💪')
+      + (qzOk ? 'برافو! خدت نجمة التحدي 🎯' : 'قربت خالص… جرّب تاني بعدين 💪')
       + '</p>';
     $('qzQ').textContent = 'خلص التحدي';
     $('qzFb').textContent = '';
@@ -745,6 +749,12 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     requestAnimationFrame(function () { party.classList.add('on'); });
     $('partyBtn').focus();
   }
+  $('partySkip').addEventListener('click', function () {
+    party.classList.remove('on');
+    setTimeout(function () { party.hidden = true; }, 200);
+    var f = partyCb; partyCb = null; partyNext = null;
+    if (f) setTimeout(f, 200);
+  });
   $('partyBtn').addEventListener('click', function () {
     party.classList.remove('on');
     setTimeout(function () { party.hidden = true; }, 250);
