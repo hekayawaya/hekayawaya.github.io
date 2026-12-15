@@ -63,6 +63,38 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
 
   var FB = [['nuh','نوح والسفينة'],['hud','هود وقوم عاد'],['salih','صالح والناقة'],['ibrahim','إبراهيم والنار'],['yusuf','يوسف والبئر'],['yusuf2','يوسف في السجن'],['ayyub','أيوب والصبر'],['yunus','يونس والحوت'],['musafirawn','موسى والبحر'],['dawudjalut','داود وجالوت'],['sulayman','سليمان والنملة'],['bilqis','بلقيس والهدهد'],['zakariyya','زكريا ودعاؤه'],['maryam','مريم والنخلة'],['idris','إدريس الصدّيق'],['ilyas','إلياس وصنم بعل'],['yahya','يحيى والحكمة'],['alfil','أصحاب الفيل'],['alkahf','أصحاب الكهف'],['jannatain','أصحاب الجنتين'],['qarun','قارون والكنز'],['lukman','لقمان وابنه'],['ummmusa','أم موسى والنهر'],['dhulqarnayn','ذو القرنين والسدّ'],['adam','آدم وأول بداية'],['shuayb','شعيب والميزان'],['ismail','إسماعيل والكبش'],['musakhidr','موسى ورحلة الصبر'],['isa','عيسى وكلام المهد'],['baqara','بقرة بني إسرائيل'],['sabt','أصحاب السبت'],['isa2','مائدة من السما']];
 
+  var NS = 'adv_rehearsal::';
+  var LIVE_KEY = 'hekaya_progress_v1', REH_KEY = NS + 'progress_v1';
+  var shimTimer = null;
+
+  /* نمنع صفحة القصة المدمجة من لمس بيانات الموقع الحقيقي: نستبدل localStorage جواها بمساحة البروفة */
+  function installShim(w) {
+    try {
+      if (!w || w.__advShim) return true;
+      var real = window.localStorage;
+      function k(key) { return key === LIVE_KEY ? REH_KEY : NS + key; }
+      var shim = {
+        getItem: function (key) { try { return real.getItem(k(key)); } catch (e) { return null; } },
+        setItem: function (key, v) { try { real.setItem(k(key), String(v)); } catch (e) {} },
+        removeItem: function (key) { try { real.removeItem(k(key)); } catch (e) {} },
+        clear: function () {},
+        key: function () { return null; },
+        get length() { return 0; }
+      };
+      Object.defineProperty(w, 'localStorage', { configurable: true, get: function () { return shim; } });
+      w.__advShim = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function shimTick() {
+    var w, href = '';
+    try { w = ifr.contentWindow; } catch (e) { return; }
+    if (!w) return;
+    try { href = w.location.href; } catch (e) { return; }
+    if (!href || href === 'about:blank') return;
+    if (installShim(w) && shimTimer) { clearInterval(shimTimer); shimTimer = null; }
+  }
+
   var S = [], idx = 0, ifr = document.getElementById('frame');
   var mid = document.getElementById('mid'), bPrev = document.getElementById('bPrev'), bNext = document.getElementById('bNext');
   var pick = document.getElementById('pick'), UI = null, tok = 0, shownCliff = false;
@@ -105,6 +137,8 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
     UI = null; shownCliff = false;
     try { history.replaceState(null, '', 'adventure-rehearsal.html?s=' + encodeURIComponent(st.slug)); } catch (e) {}
     ifr.src = st.href;
+    if (shimTimer) clearInterval(shimTimer);
+    shimTimer = setInterval(shimTick, 0);
   }
 
   /* ---------- الحقن جوه صفحة القصة الحقيقية (من غير أي تعديل على الملف نفسه) ---------- */
@@ -112,6 +146,15 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
     var d;
     try { d = ifr.contentDocument; } catch (e) { return; }
     if (!d || !d.body || !d.head) return;
+    if (!ifr.contentWindow.__advShim) {
+      var ban = document.createElement('div');
+      ban.id = 'advBlocked';
+      ban.style.cssText = 'position:fixed;inset:0;z-index:99;background:#0e3a3a;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Cairo,sans-serif;font-weight:800;font-size:15px;line-height:1.8';
+      ban.textContent = 'البروفة متوقفة هنا: حماية بيانات الموقع الحقيقي ما اشتغلتش على الصفحة دي. مفيش أي حاجة اتسجلت.';
+      document.body.appendChild(ban);
+      try { ifr.src = 'about:blank'; } catch (e) {}
+      return;
+    }
     if (d.getElementById('advDock')) return;
     var st = S[idx], nx = S[idx + 1];
 
@@ -147,7 +190,7 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
       slots: [].slice.call(d.querySelectorAll('#advDock .s')),
       txt: d.getElementById('advDockTxt'),
       toast: toast, tEl: toast.firstElementChild,
-      cliff: cliff, key: 'hekaya_adv_cliff_' + st.slug
+      cliff: cliff, key: NS + 'cliff_' + st.slug
     };
 
     d.getElementById('advCliffSkip').addEventListener('click', function () {
@@ -185,7 +228,7 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
 
   function rec() {
     try {
-      var all = JSON.parse(localStorage.getItem('hekaya_progress_v1') || '{}');
+      var all = JSON.parse(localStorage.getItem(REH_KEY) || '{}');
       return all[S[idx].slug] || {};
     } catch (e) { return {}; }
   }
@@ -208,7 +251,7 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
   var wasReady = false;
   function paint(announce) {
     if (!UI) return;
-    var r = rec(), on = [!!r.listened, !!r.read, (r.quiz || 0) > 0], i, gained = [];
+    var r = rec(), on = [!!r.listened, !!r.read, !!r.qstar], i, gained = [];
     for (i = 0; i < 3; i++) {
       if (on[i] && !UI.slots[i].classList.contains('on')) {
         UI.slots[i].classList.add('on');
