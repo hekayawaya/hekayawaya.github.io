@@ -169,6 +169,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     <button class="adv-go" id="goBtn" type="button">يلا نبدأ الرحلة</button>
     <div class="adv-progbar" role="progressbar" aria-labelledby="progLine"><i id="barFill"></i></div>
     <p class="adv-count" id="progLine">أنهيت ٠ من ٣٢ قصة</p>
+    <p class="adv-count" id="badgeLine" style="margin-top:6px">🏅 أول وسام بعد ٥ محطات</p>
     <p class="adv-note">نجومك محفوظة <b>على الجهاز ده وعلى المتصفح ده بس</b>. لو مسحت بيانات المتصفح أو غيّرت الجهاز، النجوم هتتمسح.</p>
   </div>
 
@@ -265,8 +266,10 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 (function () {
   'use strict';
 
-  var PKEY = 'hekaya_progress_v1';
-  var CKEY = 'hekaya_adv_celebrated_v1', EKEY = 'hekaya_adv_ended_v1';
+  /* بروفة فقط: مساحة تخزين منفصلة تمامًا عن مفتاح الموقع الحقيقي */
+  var NS = 'adv_rehearsal::';
+  var PKEY = NS + 'progress_v1';
+  var CKEY = NS + 'celebrated_v1', EKEY = NS + 'ended_v1';
   var PER = 3, TOP = 96, ROW = 176, XS_R = [298, 180, 62], XS_L = [62, 180, 298];
 
   /* نفس ترتيب الخريطة الحالية — خطة احتياطية بس لو ملف الخريطة مش متاح */
@@ -294,13 +297,38 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   function saveCel() { try { localStorage.setItem(CKEY, JSON.stringify(celebrated)); } catch (e) {} }
   function loadEnded() { try { var a = JSON.parse(localStorage.getItem(EKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function saveEnded(a) { try { localStorage.setItem(EKEY, JSON.stringify(a)); } catch (e) {} }
-  var SKEY = 'hekaya_adv_seen_v1';
+  var SKEY = NS + 'seen_v1';
   function loadSeen() { try { var o = JSON.parse(localStorage.getItem(SKEY) || 'null'); return (o && o.stars) ? o : null; } catch (e) { return null; } }
   function saveSeen(o) { try { localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} }
   function rec(slug) { return data[slug] || {}; }
   function flags(slug) {
     var r = rec(slug);
-    return { listened: !!(r.listened || r.star), read: !!(r.read || r.star), quiz: (r.quiz || 0) > 0 };
+    return { listened: !!(r.listened || r.star), read: !!(r.read || r.star), quiz: !!r.qstar };
+  }
+  var BADGES = [
+    { at: 5,  t: 'مستكشف صغير' },
+    { at: 10, t: 'جامع النجوم' },
+    { at: 15, t: 'دليل الرحلة' },
+    { at: 20, t: 'حكيم المحطات' },
+    { at: 25, t: 'فارس الكنوز' },
+    { at: 30, t: 'صايد الجواهر' }
+  ];
+  var BKEY = NS + 'badges_v1';
+  function badgesGot() { try { var a = JSON.parse(localStorage.getItem(BKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveBadges(a) { try { localStorage.setItem(BKEY, JSON.stringify(a)); } catch (e) {} }
+  function badgeAt(n) {
+    var best = null;
+    for (var i = 0; i < BADGES.length; i++) if (n >= BADGES[i].at) best = BADGES[i];
+    if (n >= stations.length && stations.length) best = { at: stations.length, t: 'بطل كنوز المعرفة' };
+    return best;
+  }
+  function paintBadge(doneN) {
+    var el = $('badgeLine'); if (!el) return;
+    var b = badgeAt(doneN);
+    if (!b) { el.textContent = '🏅 أول وسام بعد ٥ محطات'; return; }
+    el.textContent = '🏅 لقبك دلوقتي: ' + b.t;
+    var got = badgesGot();
+    if (got.indexOf(b.t) < 0) { got.push(b.t); saveBadges(got); toast('وسام جديد: ' + b.t + ' 🏅'); }
   }
   function starsOf(slug) { var f = flags(slug); return (f.listened ? 1 : 0) + (f.read ? 1 : 0) + (f.quiz ? 1 : 0); }
   /* القاعدة: المحطة تخلص وتفتح اللي بعدها بالسماع + القراءة. التحدي نجمة زيادة مش شرط. */
@@ -498,6 +526,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     else if (got > 0) { go.textContent = 'كمّل المحطة ' + ar(current + 1); }
     else { go.textContent = 'يلا نبدأ الرحلة'; }
     $('progLine').textContent = 'أنهيت ' + ar(doneN) + ' من ' + ar(stations.length) + ' قصة';
+    paintBadge(doneN);
     var bar = $('barFill');
     if (bar) bar.style.width = (stations.length ? Math.round(doneN / stations.length * 100) : 0) + '%';
 
@@ -595,7 +624,8 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
 
   function startQuiz(i, qs) {
     var st = stations[i];
-    quizState = { i: i, qs: qs, n: 0, score: 0, tries: 0 };
+    var need = qs.length >= 3 ? Math.ceil(qs.length * 2 / 3) : qs.length;
+    quizState = { i: i, qs: qs, n: 0, score: 0, tries: 0, need: Math.max(2, need) };
     $('qzNo').textContent = 'تحدي ' + st.title;
     sheet.classList.remove('open'); sheet.hidden = true;
     qzSheet.hidden = false; back.hidden = false;
@@ -695,12 +725,17 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     var S = quizState, slug = stations[S.i].slug;
     var r = data[slug];
     if (!r || typeof r !== 'object') { r = { read: false, listened: false, quiz: 0, star: false }; data[slug] = r; }
-    if (S.score > (r.quiz || 0)) { r.quiz = S.score; save(); }
+    if (S.score > (r.quiz || 0)) { r.quiz = S.score; }
+    var need = S.need || 2;
+    var earned = (r.quiz || 0) >= need;
+    if (earned) r.qstar = true;
+    save();
 
-    var qzOk = (r.quiz || 0) > 0;
+    var qzOk = earned;
     var box = $('qzOpts');
     box.innerHTML = '<p class="qz-fb ' + (qzOk ? 'good' : 'hint') + '" style="font-size:17px;min-height:0">'
-      + (qzOk ? 'برافو! خدت نجمة التحدي 🎯' : 'قربت خالص… جرّب تاني بعدين 💪')
+      + (qzOk ? 'برافو! ' + ar(S.score) + ' صح من ' + ar(S.qs.length) + ' — خدت نجمة التحدي 🎯'
+              : 'جاوبت ' + ar(S.score) + ' من ' + ar(S.qs.length) + '. عايزين ' + ar(need) + ' صح على الأقل — جرّب تاني 💪')
       + '</p>';
     $('qzQ').textContent = 'خلص التحدي';
     $('qzFb').textContent = '';
