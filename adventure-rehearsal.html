@@ -136,9 +136,43 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
     bNext.className = idx === S.length - 1 ? 'off' : '';
     UI = null; shownCliff = false;
     try { history.replaceState(null, '', 'adventure-rehearsal.html?s=' + encodeURIComponent(st.slug)); } catch (e) {}
-    ifr.src = 'stories/_frame.html?s=' + encodeURIComponent(st.slug) + '&cb=' + Date.now();
-    if (shimTimer) clearInterval(shimTimer);
-    shimTimer = setInterval(shimTick, 0);
+    loadStory(st);
+  }
+
+  /* نحمّل القصة جوه إطار about:blank بعد ما نعزل التخزين — مفيش أي قراءة أو كتابة على بيانات الموقع الحقيقي */
+  function loadStory(st) {
+    var w;
+    try { w = ifr.contentWindow; } catch (e) { return; }
+    if (!w) return;
+    installShim(w);
+    var href = st.href || ('stories/' + st.slug + '.html');
+    Promise.all([
+      fetch(href + '?cb=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }),
+      fetch('assets/site.js?cb=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; })
+    ]).then(function (res) {
+      var html = res[0], js = res[1];
+      if (!html) { blocked('مش قادر أحمّل القصة دي في البروفة.'); return; }
+      var orig = "  var path = location.pathname;\n  var isStory = /\\/stories\\/[^\\/]*\\.html$/.test(path);\n  var slug = isStory ? path.split('/').pop().replace(/\\.html$/, '') : '';";
+      var patched = "  var path = '/stories/" + st.slug + ".html';\n  var isStory = true;\n  var slug = '" + st.slug + "';";
+      if (js && js.indexOf(orig) >= 0) js = js.replace(orig, patched);
+      html = html.replace(/<head([^>]*)>/i, '<head$1><base href="' + location.origin + '/stories/">');
+      html = html.replace(/<script src="\.\.\/assets\/site\.js[^"]*"\s+defer><\/script>/i, '<script>' + js + '<\/script>');
+      try {
+        w.document.open(); w.document.write(html); w.document.close();
+      } catch (e) { blocked('البروفة متوقفة: مفيش عزل.'); return; }
+      setTimeout(inject, 80);
+      setTimeout(inject, 600);
+    }).catch(function () { blocked('مش قادر أحمّل القصة دي في البروفة.'); });
+  }
+
+  function blocked(msg) {
+    var old = document.getElementById('advBlocked');
+    if (old) old.parentNode.removeChild(old);
+    var ban = document.createElement('div');
+    ban.id = 'advBlocked';
+    ban.style.cssText = 'position:fixed;inset:0;z-index:99;background:#0e3a3a;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Cairo,sans-serif;font-weight:800;font-size:15px;line-height:1.8';
+    ban.textContent = msg || 'البروفة متوقفة هنا: حماية بيانات الموقع الحقيقي ما اشتغلتش.';
+    document.body.appendChild(ban);
   }
 
   /* ---------- الحقن جوه صفحة القصة الحقيقية (من غير أي تعديل على الملف نفسه) ---------- */
