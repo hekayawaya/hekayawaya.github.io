@@ -136,7 +136,7 @@ html,body{margin:0;height:100%;background:#0b2b3a;font-family:Cairo,system-ui,-a
     bNext.className = idx === S.length - 1 ? 'off' : '';
     UI = null; shownCliff = false;
     try { history.replaceState(null, '', 'adventure-rehearsal.html?s=' + encodeURIComponent(st.slug)); } catch (e) {}
-    ifr.src = st.href;
+    ifr.src = 'stories/_frame.html?s=' + encodeURIComponent(st.slug) + '&cb=' + Date.now();
     if (shimTimer) clearInterval(shimTimer);
     shimTimer = setInterval(shimTick, 0);
   }
