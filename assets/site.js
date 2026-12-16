@@ -14,8 +14,8 @@
  /* ---------- تقدّم الطفل والمكافآت (محفوظ على الجهاز) ---------- */
  var PKEY = 'hekaya_progress_v1';
  var SKEY = 'hekaya_start_v1';
- var ORDER = ['nuh','hud','salih','ibrahim','yusuf','yusuf2','ayyub','yunus','musafirawn','dawudjalut','sulayman','bilqis','zakariyya','maryam','idris','ilyas','yahya','alfil','alkahf','jannatain','qarun','lukman','ummmusa','dhulqarnayn','adam','shuayb','ismail','musakhidr','isa','baqara','sabt','isa2','ibrahim2','musamadyan'];
- var TITLES = {nuh:'نوح والسفينة',hud:'هود وقوم عاد',salih:'صالح والناقة',ibrahim:'إبراهيم والنار',yusuf:'يوسف والبئر',yusuf2:'يوسف في السجن',ayyub:'أيوب والصبر',yunus:'يونس والحوت',musafirawn:'موسى والبحر',dawudjalut:'داود وجالوت',sulayman:'سليمان والنملة',bilqis:'بلقيس والهدهد',zakariyya:'زكريا ودعاؤه',maryam:'مريم والنخلة',idris:'إدريس الصدّيق',ilyas:'إلياس وصنم بعل',yahya:'يحيى والحكمة',alfil:'أصحاب الفيل',alkahf:'أصحاب الكهف',jannatain:'أصحاب الجنتين',qarun:'قارون والكنز',lukman:'لقمان وابنه',ummmusa:'أم موسى والنهر',dhulqarnayn:'ذو القرنين والسدّ',adam:'آدم وأول بداية',shuayb:'شعيب والميزان',ismail:'إسماعيل والكبش',musakhidr:'موسى ورحلة الصبر',isa:'عيسى وكلام المهد',baqara:'بقرة بني إسرائيل',sabt:'أصحاب السبت',isa2:'مائدة من السما',ibrahim2:'إبراهيم والطيور الأربعة',musamadyan:'موسى في مدين'};
+ var ORDER = ['nuh','hud','salih','ibrahim','yusuf','yusuf2','ayyub','yunus','musafirawn','dawudjalut','sulayman','bilqis','zakariyya','maryam','idris','ilyas','yahya','alfil','alkahf','jannatain','qarun','lukman','ummmusa','dhulqarnayn','adam','shuayb','ismail','musakhidr','isa','baqara','sabt','isa2','ibrahim2','musamadyan','harun'];
+ var TITLES = {nuh:'نوح والسفينة',hud:'هود وقوم عاد',salih:'صالح والناقة',ibrahim:'إبراهيم والنار',yusuf:'يوسف والبئر',yusuf2:'يوسف في السجن',ayyub:'أيوب والصبر',yunus:'يونس والحوت',musafirawn:'موسى والبحر',dawudjalut:'داود وجالوت',sulayman:'سليمان والنملة',bilqis:'بلقيس والهدهد',zakariyya:'زكريا ودعاؤه',maryam:'مريم والنخلة',idris:'إدريس الصدّيق',ilyas:'إلياس وصنم بعل',yahya:'يحيى والحكمة',alfil:'أصحاب الفيل',alkahf:'أصحاب الكهف',jannatain:'أصحاب الجنتين',qarun:'قارون والكنز',lukman:'لقمان وابنه',ummmusa:'أم موسى والنهر',dhulqarnayn:'ذو القرنين والسدّ',adam:'آدم وأول بداية',shuayb:'شعيب والميزان',ismail:'إسماعيل والكبش',musakhidr:'موسى ورحلة الصبر',isa:'عيسى وكلام المهد',baqara:'بقرة بني إسرائيل',sabt:'أصحاب السبت',isa2:'مائدة من السما',ibrahim2:'إبراهيم والطيور الأربعة',musamadyan:'موسى في مدين',harun:'هارون أخو موسى'};
  var PROG = (function () {
  var data = {};
  try { data = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { data = {}; }
@@ -327,6 +327,11 @@
  { q: 'موسى راح فين بعد ما خرج من مصر؟', o: ['مَدْيَن', 'الشام', 'رجع مصر'], a: 0 },
  { q: 'عمل إيه لما لقى البنتين مستنيين على البير؟', o: ['سقى لهم الغنم', 'استنى دوره', 'مشي وسابهم'], a: 0 },
  { q: 'الدعوة اللي قالها موسى تحت الضل كانت إيه؟', o: ['يا رب إني لما أنزلت إليّ من خير فقير', 'يا رب ارزقني فلوس كتير', 'يا رب ابعد عني الناس'], a: 0 }
+ ],
+ harun: [
+ { q: 'موسى طلب من ربنا إيه في الأول؟', o: ['إنه يشرح صدره ويسهّل أمره', 'فلوس كتير', 'إنه يسافر'], a: 0 },
+ { q: 'مين اللي موسى طلب إنه يساعده؟', o: ['أخوه هارون', 'صاحبه', 'فرعون'], a: 0 },
+ { q: 'ربنا رد على موسى بإيه؟', o: ['قد أوتيت سؤلك يا موسى', 'استنى شوية', 'ما ردش'], a: 0 }
  ]
  };
 
@@ -434,7 +439,7 @@
 
  /* ---------- فلتر فئات مكتبة القصص ---------- */
  var CAT = {nuh:'p',hud:'p',salih:'p',ibrahim:'p',yusuf:'p',yusuf2:'p',ayyub:'p',yunus:'p',musafirawn:'p',dawudjalut:'p',sulayman:'p',bilqis:'p',zakariyya:'p',maryam:'p',idris:'p',ilyas:'p',
- alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p',dhulqarnayn:'q',adam:'p',shuayb:'p',ismail:'p',musakhidr:'p',isa:'p',baqara:'p',sabt:'q',isa2:'p',ibrahim2:'p',musamadyan:'p'};
+ alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p',dhulqarnayn:'q',adam:'p',shuayb:'p',ismail:'p',musakhidr:'p',isa:'p',baqara:'p',sabt:'q',isa2:'p',ibrahim2:'p',musamadyan:'p',harun:'p'};
  var bar = document.getElementById('cat-bar');
  if (bar) {
  var cards = document.querySelectorAll('#stories .card');
@@ -511,7 +516,8 @@
  ['sabt','أصحاب السبت','q'],
  ['isa2','مائدة من السما','p'],
  ['ibrahim2','إبراهيم والطيور الأربعة','p'],
- ['musamadyan','موسى في مدين','p']
+ ['musamadyan','موسى في مدين','p'],
+ ['harun','هارون أخو موسى','p']
  ];
  var idx = -1;
  for (var i = 0; i < REL.length; i++) { if (REL[i][0] === slug) { idx = i; break; } }
