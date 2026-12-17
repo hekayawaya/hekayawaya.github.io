@@ -765,7 +765,7 @@
  function recOf(sl) { return PROG.data[sl] || {}; }
  function starsOf(sl) { var r = recOf(sl); return (r.listened ? 1 : 0) + (r.read ? 1 : 0) + (((r.quiz || 0) >= 2) ? 1 : 0); }
  function doneAt(i) { return starsOf(ORDER[i]) >= 3; }
- function unlockedAt(i) { return i <= 0 ? true : doneAt(i - 1); }
+ function unlockedAt(i) { return (i <= 0 || doneAt(i) || doneAt(i - 1)) ? true : false; }
  function unlocked(sl) { var i = ORDER.indexOf(sl); return i < 0 ? true : unlockedAt(i); }
  function nextSlug() { for (var i = 0; i < ORDER.length; i++) { if (unlockedAt(i) && !doneAt(i)) return ORDER[i]; } return ORDER[ORDER.length - 1]; }
  function doneCount() { var n = 0; for (var i = 0; i < ORDER.length; i++) if (doneAt(i)) n++; return n; }
