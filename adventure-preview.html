@@ -273,7 +273,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
   var PER = 3, TOP = 96, ROW = 176, XS_R = [298, 180, 62], XS_L = [62, 180, 298];
 
   /* نفس ترتيب الخريطة الحالية — خطة احتياطية بس لو ملف الخريطة مش متاح */
-  var FALLBACK = [['nuh','نوح والسفينة'],['hud','هود وقوم عاد'],['salih','صالح والناقة'],['ibrahim','إبراهيم والنار'],['yusuf','يوسف والبئر'],['yusuf2','يوسف في السجن'],['ayyub','أيوب والصبر'],['yunus','يونس والحوت'],['musafirawn','موسى والبحر'],['dawudjalut','داود وجالوت'],['sulayman','سليمان والنملة'],['bilqis','بلقيس والهدهد'],['zakariyya','زكريا ودعاؤه'],['maryam','مريم والنخلة'],['idris','إدريس الصدّيق'],['ilyas','إلياس وصنم بعل'],['yahya','يحيى والحكمة'],['alfil','أصحاب الفيل'],['alkahf','أصحاب الكهف'],['jannatain','أصحاب الجنتين'],['qarun','قارون والكنز'],['lukman','لقمان وابنه'],['ummmusa','أم موسى والنهر'],['dhulqarnayn','ذو القرنين والسدّ'],['adam','آدم وأول بداية'],['shuayb','شعيب والميزان'],['ismail','إسماعيل والكبش'],['musakhidr','موسى ورحلة الصبر'],['isa','عيسى وكلام المهد'],['baqara','بقرة بني إسرائيل'],['sabt','أصحاب السبت'],['isa2','مائدة من السما']];
+  var FALLBACK = [['nuh','نوح والسفينة','p'],['hud','هود وقوم عاد','p'],['salih','صالح والناقة','p'],['ibrahim','إبراهيم والنار','p'],['yusuf','يوسف والبئر','p'],['yusuf2','يوسف في السجن','p'],['ayyub','أيوب والصبر','p'],['yunus','يونس والحوت','p'],['musafirawn','موسى والبحر','p'],['dawudjalut','داود وجالوت','p'],['sulayman','سليمان والنملة','p'],['bilqis','بلقيس والهدهد','p'],['zakariyya','زكريا ودعاؤه','p'],['maryam','مريم والنخلة','p'],['idris','إدريس الصدّيق','p'],['ilyas','إلياس وصنم بعل','p'],['yahya','يحيى والحكمة','p'],['alfil','أصحاب الفيل','q'],['alkahf','أصحاب الكهف','q'],['jannatain','أصحاب الجنتين','q'],['qarun','قارون والكنز','q'],['lukman','لقمان وابنه','q'],['ummmusa','أم موسى والنهر','q'],['dhulqarnayn','ذو القرنين والسدّ','q'],['adam','آدم وأول بداية','p'],['shuayb','شعيب والميزان','p'],['ismail','إسماعيل والكبش','p'],['musakhidr','موسى ورحلة الصبر','p'],['isa','عيسى وكلام المهد','p'],['baqara','بقرة بني إسرائيل','p'],['sabt','أصحاب السبت','q'],['isa2','مائدة من السما','p'],['ibrahim2','إبراهيم والطيور الأربعة','p'],['musamadyan','موسى في مدين','p'],['harun','هارون أخو موسى','p'],['muminfirawn','مؤمن آل فرعون','q']];
 
   var $ = function (id) { return document.getElementById(id); };
   var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -358,7 +358,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     return out;
   }
   function fallbackList() {
-    return FALLBACK.map(function (x) { return { slug: x[0], title: x[1], href: 'stories/' + x[0] + '.html', cat: 'p' }; });
+    return FALLBACK.map(function (x) { return { slug: x[0], title: x[1], href: 'stories/' + x[0] + '.html', cat: x[2] || 'p' }; });
   }
 
   /* ---------- رسم الخريطة ---------- */
@@ -993,14 +993,7 @@ body.adv{background:linear-gradient(180deg,#bfe6ea 0%,#d9f0e4 30%,#eef3d9 62%,#f
     else runFx(d);
   }
 
-  if (window.fetch && location.protocol !== 'file:') {
-    fetch('map.html', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-      .then(function (h) { boot(fromMap(new DOMParser().parseFromString(h, 'text/html'))); })
-      .catch(function () { boot(fallbackList()); });
-  } else {
-    boot(fallbackList());
-  }
+  boot(fallbackList());
 })();
 </script>
 </body>
