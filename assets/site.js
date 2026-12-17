@@ -776,7 +776,10 @@
  })();
 
  /* ---------- المغامرة: ٣ نجوم لكل قصة، والمحطات بتتفتح بالترتيب ---------- */
+ /* دلوقتي الخريطة الجديدة بتشتغل على صفحة البروفة بس، لحد ما محمد يراجعها.
+    صفحات الموقع الحقيقي بترجع لسلوكها القديم (شريط النجوم بس). */
  (function () {
+ if (!/adventure-(preview|rehearsal)\.html$/.test(location.pathname)) return;
  function recOf(sl) { return PROG.data[sl] || {}; }
  function starsOf(sl) { var r = recOf(sl); return (r.listened ? 1 : 0) + (r.read ? 1 : 0) + (((r.quiz || 0) >= 2) ? 1 : 0); }
  function completeOf(sl) { var r = recOf(sl); return !!(r.listened && r.read); }
