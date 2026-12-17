@@ -91,6 +91,11 @@
  return { stats: stats, read: readDone, listened: listenDone, quiz: quizDone, paint: paint, toast: toast, data: data, reset: resetAll, setStart: function (sl) { start = sl || ''; saveStart(); paint(); } };
  })();
 
+ /* ---------- نموذج الـ٣ نجوم: اسمع + اقرا + اختبار ---------- */
+ function advStars(sl) { var r = PROG.data[sl] || {}; return (r.listened ? 1 : 0) + (r.read ? 1 : 0) + (((r.quiz || 0) >= 2) ? 1 : 0); }
+ function advDone(sl) { return advStars(sl) >= 3; }
+ function advNextSlug() { for (var i = 0; i < ORDER.length; i++) { if (!advDone(ORDER[i])) return ORDER[i]; } return ORDER[ORDER.length - 1]; }
+
  /* ---------- 1) زر تحميل التطبيق ---------- */
  function appButton(cls) {
  var a = el('a', cls, DL + ' حمّل التطبيق ');
@@ -713,17 +718,19 @@
  var achList = document.getElementById('ach-list');
  if (achList) {
  var ast = PROG.stats();
- var apct = Math.round(ast.stars / ast.total * 100);
+ var aDone = 0, aListenRead = 0, aQuiz = 0;
+ for (var q0 = 0; q0 < ORDER.length; q0++) { var r0 = PROG.data[ORDER[q0]] || {}; if (advDone(ORDER[q0])) aDone++; aListenRead += (r0.listened ? 1 : 0) + (r0.read ? 1 : 0); aQuiz += (((r0.quiz || 0) >= 2) ? 1 : 0); }
+ var aTotal = aListenRead + aQuiz;
+ var apct = Math.round(aDone / ast.total * 100);
  var setTxt = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
- setTxt('ach-done', ar(ast.stars));
- setTxt('ach-stars', ar(ast.stars));
- setTxt('ach-quiz', ar(ast.quizStars));
- setTxt('ach-total', ar(ast.stars + ast.quizStars));
+ setTxt('ach-done', ar(aDone));
+ setTxt('ach-stars', ar(aListenRead));
+ setTxt('ach-quiz', ar(aQuiz));
+ setTxt('ach-total', ar(aTotal));
  setTxt('ach-pct', ar(apct) + '٪');
  var aring = document.getElementById('ach-ring');
- if (aring) { var AC = 2 * Math.PI * 50; aring.style.strokeDasharray = AC; aring.style.strokeDashoffset = AC * (1 - ast.stars / ast.total); }
- var anext = null;
- for (var ai = 0; ai < ORDER.length; ai++) { var arr = PROG.data[ORDER[ai]]; if (!(arr && arr.star)) { anext = ORDER[ai]; break; } }
+ if (aring) { var AC = 2 * Math.PI * 50; aring.style.strokeDasharray = AC; aring.style.strokeDashoffset = AC * (1 - aDone / ast.total); }
+ var anext = advNextSlug();
  var anx = document.getElementById('ach-next');
  if (anx) {
  if (anext) { anx.innerHTML = 'كمّل من هنا: ' + (TITLES[anext] || '') + ' '; }
@@ -733,8 +740,10 @@
  for (var li = 0; li < ORDER.length; li++) {
  var asl = ORDER[li], ar2 = PROG.data[asl] || {};
  var asc = ar2.quiz || 0;
- var amark = ar2.star ? '⭐' : '☆';
- var ascore = asc > 0 ? (ar(asc) + ' من ٣') : 'لسه ما جربتش';
+ var ast3 = advStars(asl);
+ var amark = '';
+ for (var m3 = 0; m3 < 3; m3++) amark += (m3 < ast3 ? '⭐' : '☆');
+ var ascore = asc > 0 ? ('اختبار ' + ar(asc) + ' من ٣') : 'لسه ما جربتش الاختبار';
  ahtml += ' ' + amark + ' ' + (TITLES[asl] || asl) + ' ' + ascore + ' ';
  }
  achList.innerHTML = ahtml;
