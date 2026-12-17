@@ -58,7 +58,7 @@
  if (hint) hint.textContent = nextSt ? ('كمّل من هنا: ' + (TITLES[nextSt.getAttribute('data-slug')] || '')) : 'مبروك! خلصت كل القصص 🎉';
  }
  var p = document.getElementById('map-count');
- if (p) p.textContent = 'خلصت ' + ar(st.stars) + ' من ' + ar(st.total) + ' قصة';
+ if (p) { var dn = 0; for (var di = 0; di < ORDER.length; di++) { var dr = data[ORDER[di]]; if (dr && dr.read && dr.listened) dn++; } p.textContent = 'خلصت ' + ar(dn) + ' من ' + ar(st.total) + ' محطة'; }
  }
  function paint() {
  var st = stats();
@@ -93,7 +93,7 @@
 
  /* ---------- نموذج الـ٣ نجوم: اسمع + اقرا + اختبار ---------- */
  function advStars(sl) { var r = PROG.data[sl] || {}; return (r.listened ? 1 : 0) + (r.read ? 1 : 0) + (((r.quiz || 0) >= 2) ? 1 : 0); }
- function advDone(sl) { return advStars(sl) >= 3; }
+ function advDone(sl) { var r = PROG.data[sl] || {}; return !!(r.listened && r.read); }
  function advNextSlug() { for (var i = 0; i < ORDER.length; i++) { if (!advDone(ORDER[i])) return ORDER[i]; } return ORDER[ORDER.length - 1]; }
 
  /* ---------- 1) زر تحميل التطبيق ---------- */
@@ -779,7 +779,8 @@
  (function () {
  function recOf(sl) { return PROG.data[sl] || {}; }
  function starsOf(sl) { var r = recOf(sl); return (r.listened ? 1 : 0) + (r.read ? 1 : 0) + (((r.quiz || 0) >= 2) ? 1 : 0); }
- function doneAt(i) { return starsOf(ORDER[i]) >= 3; }
+ function completeOf(sl) { var r = recOf(sl); return !!(r.listened && r.read); }
+ function doneAt(i) { return completeOf(ORDER[i]); }
  function unlockedAt(i) { return (i <= 0 || doneAt(i) || doneAt(i - 1)) ? true : false; }
  function unlocked(sl) { var i = ORDER.indexOf(sl); return i < 0 ? true : unlockedAt(i); }
  function nextSlug() { for (var i = 0; i < ORDER.length; i++) { if (unlockedAt(i) && !doneAt(i)) return ORDER[i]; } return ORDER[ORDER.length - 1]; }
@@ -792,7 +793,7 @@
  var a = sts[i], sl = a.getAttribute('data-slug'), idx = ORDER.indexOf(sl), st = starsOf(sl), un = unlockedAt(idx);
  a.setAttribute('data-stars', st);
  a.classList.toggle('locked', !un);
- a.classList.toggle('done', st >= 3);
+ a.classList.toggle('done', completeOf(sl));
  a.classList.toggle('current', sl === ns && st < 3 && un);
  var pips = a.querySelectorAll('.pip');
  for (var k = 0; k < pips.length; k++) pips[k].classList.toggle('on', k < st);
@@ -814,9 +815,9 @@
  if (txt) txt.textContent = '— ' + (r.listened ? 'سمعت ✅' : 'اسمع') + ' · ' + (r.read ? 'قريت ✅' : 'اقرا') + ' · ' + (((r.quiz || 0) >= 2) ? 'اختبار ✅' : 'جاوب الاختبار');
  var i = ORDER.indexOf(slug), nx = ORDER[i + 1], box = document.querySelector('.adv-next a');
  if (!box) return;
- if (st >= 3 && nx) { box.href = nx + '.html'; box.textContent = 'المحطة الجاية: ' + (TITLES[nx] || ''); box.classList.remove('off'); }
- else if (st >= 3) { box.textContent = 'مبروك! خلصت كل القصص 🎉'; box.removeAttribute('href'); box.classList.add('off'); }
- else { box.textContent = 'كمّل الـ٣ نجوم عشان تفتح المحطة الجاية'; box.removeAttribute('href'); box.classList.add('off'); }
+ if (completeOf(slug) && nx) { box.href = nx + '.html'; box.textContent = 'المحطة الجاية: ' + (TITLES[nx] || ''); box.classList.remove('off'); }
+ else if (completeOf(slug)) { box.textContent = 'مبروك! خلصت كل القصص 🎉'; box.removeAttribute('href'); box.classList.add('off'); }
+ else { box.textContent = 'اسمَع واقرا عشان تفتح المحطة الجاية — والاختبار نجمة زيادة'; box.removeAttribute('href'); box.classList.add('off'); }
  }
  function storyBar() {
  if (!isStory) return;
