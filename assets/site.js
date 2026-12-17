@@ -14,8 +14,48 @@
  /* ---------- تقدّم الطفل والمكافآت (محفوظ على الجهاز) ---------- */
  var PKEY = 'hekaya_progress_v1';
  var SKEY = 'hekaya_start_v1';
- var ORDER = ['nuh','hud','salih','ibrahim','yusuf','yusuf2','ayyub','yunus','musafirawn','dawudjalut','sulayman','bilqis','zakariyya','maryam','idris','ilyas','yahya','alfil','alkahf','jannatain','qarun','lukman','ummmusa','dhulqarnayn','adam','shuayb','ismail','musakhidr','isa','baqara','sabt','isa2','ibrahim2','musamadyan','harun','muminfirawn'];
- var TITLES = {nuh:'نوح والسفينة',hud:'هود وقوم عاد',salih:'صالح والناقة',ibrahim:'إبراهيم والنار',yusuf:'يوسف والبئر',yusuf2:'يوسف في السجن',ayyub:'أيوب والصبر',yunus:'يونس والحوت',musafirawn:'موسى والبحر',dawudjalut:'داود وجالوت',sulayman:'سليمان والنملة',bilqis:'بلقيس والهدهد',zakariyya:'زكريا ودعاؤه',maryam:'مريم والنخلة',idris:'إدريس الصدّيق',ilyas:'إلياس وصنم بعل',yahya:'يحيى والحكمة',alfil:'أصحاب الفيل',alkahf:'أصحاب الكهف',jannatain:'أصحاب الجنتين',qarun:'قارون والكنز',lukman:'لقمان وابنه',ummmusa:'أم موسى والنهر',dhulqarnayn:'ذو القرنين والسدّ',adam:'آدم وأول بداية',shuayb:'شعيب والميزان',ismail:'إسماعيل والكبش',musakhidr:'موسى ورحلة الصبر',isa:'عيسى وكلام المهد',baqara:'بقرة بني إسرائيل',sabt:'أصحاب السبت',isa2:'مائدة من السما',ibrahim2:'إبراهيم والطيور الأربعة',musamadyan:'موسى في مدين',harun:'هارون أخو موسى',muminfirawn:'مؤمن آل فرعون'};
+ var STORIES = [
+  ['nuh','نوح والسفينة','p'],
+  ['hud','هود وقوم عاد','p'],
+  ['salih','صالح والناقة','p'],
+  ['ibrahim','إبراهيم والنار','p'],
+  ['yusuf','يوسف والبئر','p'],
+  ['yusuf2','يوسف في السجن','p'],
+  ['ayyub','أيوب والصبر','p'],
+  ['yunus','يونس والحوت','p'],
+  ['musafirawn','موسى والبحر','p'],
+  ['dawudjalut','داود وجالوت','p'],
+  ['sulayman','سليمان والنملة','p'],
+  ['bilqis','بلقيس والهدهد','p'],
+  ['zakariyya','زكريا ودعاؤه','p'],
+  ['maryam','مريم والنخلة','p'],
+  ['idris','إدريس الصدّيق','p'],
+  ['ilyas','إلياس وصنم بعل','p'],
+  ['yahya','يحيى والحكمة','p'],
+  ['alfil','أصحاب الفيل','q'],
+  ['alkahf','أصحاب الكهف','q'],
+  ['jannatain','أصحاب الجنتين','q'],
+  ['qarun','قارون والكنز','q'],
+  ['lukman','لقمان وابنه','q'],
+  ['ummmusa','أم موسى والنهر','q'],
+  ['dhulqarnayn','ذو القرنين والسدّ','q'],
+  ['adam','آدم وأول بداية','p'],
+  ['shuayb','شعيب والميزان','p'],
+  ['ismail','إسماعيل والكبش','p'],
+  ['musakhidr','موسى ورحلة الصبر','p'],
+  ['isa','عيسى وكلام المهد','p'],
+  ['baqara','بقرة بني إسرائيل','p'],
+  ['sabt','أصحاب السبت','q'],
+  ['isa2','مائدة من السما','p'],
+  ['ibrahim2','إبراهيم والطيور الأربعة','p'],
+  ['musamadyan','موسى في مدين','p'],
+  ['harun','هارون أخو موسى','p'],
+  ['muminfirawn','مؤمن آل فرعون','q']
+ ];
+ /* ORDER و TITLES و CAT كلهم متولّدين من STORIES، فمصدر الحقيقة واحد. */
+ var ORDER = (function () { var a = []; for (var i = 0; i < STORIES.length; i++) a.push(STORIES[i][0]); return a; })();
+ var TITLES = (function () { var o = {}; for (var i = 0; i < STORIES.length; i++) o[STORIES[i][0]] = STORIES[i][1]; return o; })();
+ 
  var PROG = (function () {
  var data = {};
  try { data = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { data = {}; }
@@ -448,8 +488,7 @@
  }
 
  /* ---------- فلتر فئات مكتبة القصص ---------- */
- var CAT = {nuh:'p',hud:'p',salih:'p',ibrahim:'p',yusuf:'p',yusuf2:'p',ayyub:'p',yunus:'p',musafirawn:'p',dawudjalut:'p',sulayman:'p',bilqis:'p',zakariyya:'p',maryam:'p',idris:'p',ilyas:'p',
- alfil:'q',alkahf:'q',jannatain:'q',qarun:'q',lukman:'q',ummmusa:'q',yahya:'p',dhulqarnayn:'q',adam:'p',shuayb:'p',ismail:'p',musakhidr:'p',isa:'p',baqara:'p',sabt:'q',isa2:'p',ibrahim2:'p',musamadyan:'p',harun:'p',muminfirawn:'q'};
+  var CAT = (function () { var o = {}; for (var i = 0; i < STORIES.length; i++) o[STORIES[i][0]] = STORIES[i][2]; return o; })();
  var bar = document.getElementById('cat-bar');
  if (bar) {
  var cards = document.querySelectorAll('#stories .card');
@@ -734,6 +773,8 @@
  setTxt('ach-quiz', ar(aQuiz));
  setTxt('ach-total', ar(aTotal));
  setTxt('ach-pct', ar(apct) + '٪');
+ var atile = document.querySelectorAll('.ach-tile span');
+ if (atile.length >= 4) { atile[0].textContent = 'قصة خلصتها من ' + ar(ORDER.length); atile[1].textContent = 'إجمالي النجوم من ' + ar(ORDER.length * 3); atile[2].textContent = 'نجوم اسمع واقرا من ' + ar(ORDER.length * 2); atile[3].textContent = 'نجوم الاختبار من ' + ar(ORDER.length); }
  var aring = document.getElementById('ach-ring');
  if (aring) { var AC = 2 * Math.PI * 50; aring.style.strokeDasharray = AC; aring.style.strokeDashoffset = AC * (1 - aDone / ast.total); }
  var anext = advNextSlug();
