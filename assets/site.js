@@ -759,4 +759,91 @@
  }
  PROG.paint();
  })();
+
+ /* ---------- المغامرة: ٣ نجوم لكل قصة، والمحطات بتتفتح بالترتيب ---------- */
+ (function () {
+ function recOf(sl) { return PROG.data[sl] || {}; }
+ function starsOf(sl) { var r = recOf(sl); return (r.listened ? 1 : 0) + (r.read ? 1 : 0) + (((r.quiz || 0) >= 2) ? 1 : 0); }
+ function doneAt(i) { return starsOf(ORDER[i]) >= 3; }
+ function unlockedAt(i) { return i <= 0 ? true : doneAt(i - 1); }
+ function unlocked(sl) { var i = ORDER.indexOf(sl); return i < 0 ? true : unlockedAt(i); }
+ function nextSlug() { for (var i = 0; i < ORDER.length; i++) { if (unlockedAt(i) && !doneAt(i)) return ORDER[i]; } return ORDER[ORDER.length - 1]; }
+ function doneCount() { var n = 0; for (var i = 0; i < ORDER.length; i++) if (doneAt(i)) n++; return n; }
+ function paintMapStates() {
+ var svg = document.getElementById('story-map');
+ if (!svg) return;
+ var ns = nextSlug(), sts = svg.querySelectorAll('.station');
+ for (var i = 0; i < sts.length; i++) {
+ var a = sts[i], sl = a.getAttribute('data-slug'), idx = ORDER.indexOf(sl), st = starsOf(sl), un = unlockedAt(idx);
+ a.setAttribute('data-stars', st);
+ a.classList.toggle('locked', !un);
+ a.classList.toggle('done', st >= 3);
+ a.classList.toggle('current', sl === ns && st < 3 && un);
+ var pips = a.querySelectorAll('.pip');
+ for (var k = 0; k < pips.length; k++) pips[k].classList.toggle('on', k < st);
+ }
+ var marker = svg.querySelector('.map-marker'), tgt = svg.querySelector('.station[data-slug="' + ns + '"]');
+ if (marker && tgt) marker.setAttribute('transform', 'translate(' + tgt.getAttribute('data-x') + ',' + tgt.getAttribute('data-y') + ')');
+ var hint = document.getElementById('map-hint');
+ if (hint) hint.textContent = doneCount() >= ORDER.length ? 'مبروك! خلصت كل المحطات 🎉' : ('كمّل من هنا: ' + (TITLES[ns] || ''));
+ var cnt = document.getElementById('map-count');
+ if (cnt) cnt.textContent = 'خلصت ' + ar(doneCount()) + ' من ' + ar(ORDER.length) + ' محطة';
+ }
+ function paintStory() {
+ if (!isStory) return;
+ var bar = document.getElementById('adv-bar');
+ if (!bar) return;
+ var st = starsOf(slug), b = bar.querySelectorAll('.adv-stars b'), r = recOf(slug);
+ for (var k = 0; k < b.length; k++) b[k].classList.toggle('on', k < st);
+ var txt = bar.querySelector('.adv-note');
+ if (txt) txt.textContent = '— ' + (r.listened ? 'سمعت ✅' : 'اسمع') + ' · ' + (r.read ? 'قريت ✅' : 'اقرا') + ' · ' + (((r.quiz || 0) >= 2) ? 'اختبار ✅' : 'جاوب الاختبار');
+ var i = ORDER.indexOf(slug), nx = ORDER[i + 1], box = document.querySelector('.adv-next a');
+ if (!box) return;
+ if (st >= 3 && nx) { box.href = nx + '.html'; box.textContent = 'المحطة الجاية: ' + (TITLES[nx] || ''); box.classList.remove('off'); }
+ else if (st >= 3) { box.textContent = 'مبروك! خلصت كل القصص 🎉'; box.removeAttribute('href'); box.classList.add('off'); }
+ else { box.textContent = 'كمّل الـ٣ نجوم عشان تفتح المحطة الجاية'; box.removeAttribute('href'); box.classList.add('off'); }
+ }
+ function storyBar() {
+ if (!isStory) return;
+ var art = document.querySelector('article.article');
+ if (!art || document.getElementById('adv-bar')) return;
+ var bar = el('div', 'adv-bar');
+ bar.id = 'adv-bar';
+ bar.appendChild(el('span', null, 'نجوم القصة دي:'));
+ var box = el('span', 'adv-stars');
+ for (var k = 0; k < 3; k++) box.appendChild(el('b', null, '★'));
+ bar.appendChild(box);
+ bar.appendChild(el('span', 'adv-note', ''));
+ art.parentNode.insertBefore(bar, art);
+ var next = el('div', 'adv-next');
+ next.appendChild(el('a', 'off', ''));
+ art.parentNode.insertBefore(next, art.nextSibling);
+ paintStory();
+ }
+ var lastSig = '';
+ function sig() { var s = []; for (var i = 0; i < ORDER.length; i++) s.push(starsOf(ORDER[i])); return s.join(''); }
+ function paintAll() { var s = sig(); if (s === lastSig) return; lastSig = s; paintMapStates(); paintStory(); }
+ function init() {
+ storyBar();
+ paintMapStates();
+ paintStory();
+ lastSig = sig();
+ document.addEventListener('click', function (e) {
+ var t = e.target, a = t && t.closest ? t.closest('.station') : null;
+ if (a) {
+ var sl = a.getAttribute('data-slug');
+ if (!unlocked(sl)) {
+ e.preventDefault();
+ var i = ORDER.indexOf(sl), prev = i > 0 ? TITLES[ORDER[i - 1]] : '';
+ PROG.toast('🔒 المحطة دي مقفولة — خلّص «' + prev + '» الأول');
+ return;
+ }
+ }
+ setTimeout(paintAll, 250);
+ }, true);
+ document.addEventListener('visibilitychange', function () { setTimeout(paintAll, 200); });
+ setInterval(paintAll, 700);
+ }
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+ })();
 })();
