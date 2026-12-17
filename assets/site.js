@@ -834,7 +834,7 @@
  var sl = a.getAttribute('data-slug');
  if (!unlocked(sl)) {
  e.preventDefault();
- var i = ORDER.indexOf(sl), prev = i > 0 ? TITLES[ORDER[i - 1]] : '';
+ var i = ORDER.indexOf(sl), prev = TITLES[nextSlug()] || '';
  PROG.toast('🔒 المحطة دي مقفولة — خلّص «' + prev + '» الأول');
  return;
  }
