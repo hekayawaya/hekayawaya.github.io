@@ -1,0 +1,4 @@
+# صفحات موقوفة مؤقتًا: موجودة في الريبو كأرشيف بس مش بتتنشر على الموقع
+exclude:
+  - adventure-preview.html
+  - adventure-rehearsal.html
