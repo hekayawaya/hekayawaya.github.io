@@ -14,6 +14,22 @@
  /* ---------- تقدّم الطفل والمكافآت (محفوظ على الجهاز) ---------- */
  var PKEY = 'hekaya_progress_v1';
  var SKEY = 'hekaya_start_v1';
+
+ /* ---------- مقالات: ضفناها على القائمة في كل الصفحات ---------- */
+ (function () {
+  var nav = document.querySelector('header .nav');
+  if (!nav) return;
+  var items = [['parents.html','دليل الوالدين'],['topics.html','فهرس المواضيع'],['method.html','منهجنا ومصادرنا']];
+  var prefix = /\/stories\//.test(location.pathname) ? '../' : '';
+  var anchor = nav.querySelector('a[href$="faq.html"]');
+  for (var i = items.length - 1; i >= 0; i--) {
+    if (nav.querySelector('a[href$="' + items[i][0] + '"]')) continue;
+    var a = document.createElement('a');
+    a.href = prefix + items[i][0];
+    a.textContent = items[i][1];
+    if (anchor) nav.insertBefore(a, anchor); else nav.appendChild(a);
+  }
+ })();
  var STORIES = [
   ['numrud','إبراهيم والنمرود','p'],
   ['nahl','النحل وعسل الشفاء','q'],
